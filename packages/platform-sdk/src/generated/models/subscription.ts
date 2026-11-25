@@ -858,19 +858,19 @@ export interface MessageDeliveryPayload extends IDeliveryPayload {
    */
   readonly id: string
   /**
-   *	Last seen version of the resource.
+   *	Version of the message. This is always `1`.
    *
    *
    */
   readonly version: number
   /**
-   *	Date and time (UTC) the resource was initially created.
+   *	Date and time (UTC) the message was generated.
    *
    *
    */
   readonly createdAt: string
   /**
-   *	Date and time (UTC) the resource was last modified.
+   *	Date and time (UTC) the message was last modified. This always matches the value of `createdAt`.
    *
    *
    */
@@ -883,7 +883,7 @@ export interface MessageDeliveryPayload extends IDeliveryPayload {
    */
   readonly sequenceNumber: number
   /**
-   *	Version of the resource on which the update was performed.
+   *	Version of the resource on which the change or action was performed.
    *
    *
    */
