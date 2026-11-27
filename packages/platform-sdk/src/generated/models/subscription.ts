@@ -423,7 +423,7 @@ export interface GoogleCloudPubSubDestination extends IDestination {
   readonly topic: string
 }
 /**
- *	Messages will be delivered even if the Messages Query HTTP API [is not enabled](/api/projects/messages#enable-querying-messages-via-the-api).
+ *	Messages will be delivered even if the Messages API [is not enabled](/api/projects/messages#enable-querying-messages-via-the-api).
  *
  *	For MessageSubscriptions, the format of the payload is [MessageDeliveryPayload](ctp:api:type:MessageDeliveryPayload).
  *
@@ -513,7 +513,7 @@ export interface PayloadNotIncluded {
   readonly payloadType: string
 }
 /**
- *	The PlatformFormat uses constructs that are similar to the ones used in the REST API, for example, on the [Messages Query HTTP API](/api/projects/messages).
+ *	The PlatformFormat uses constructs that are similar to the ones used in the REST API, for example, on the [Messages API](/api/projects/messages).
  *
  */
 export interface PlatformFormat extends IDeliveryFormat {
