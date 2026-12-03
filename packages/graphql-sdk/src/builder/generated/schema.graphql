@@ -1410,6 +1410,7 @@ type Attribution {
 }
 
 enum AttributionSource {
+  CustomerBriefingAgent
   Export
   Import
   IntakeAgent
@@ -10716,6 +10717,7 @@ The maximum number of ProductDiscounts that can be active at the same time is **
 type ProductDiscount implements ReferenceExpandable & Versioned {
   createdAt: DateTime!
   createdBy: Initiator
+  custom: CustomFieldsType
   description(
     """
     List of languages the client is able to understand, and which locale variant is preferred.
@@ -10756,6 +10758,9 @@ type ProductDiscount implements ReferenceExpandable & Versioned {
 }
 
 input ProductDiscountDraft {
+  """Custom Fields for the ProductDiscount."""
+  custom: CustomFieldsDraft
+
   """Description of the ProductDiscount."""
   description: [LocalizedStringItemInputType!]
 
@@ -10812,6 +10817,8 @@ input ProductDiscountUpdateAction {
   changePredicate: ChangeProductDiscountPredicate
   changeSortOrder: ChangeProductDiscountSortOrder
   changeValue: ChangeProductDiscountValue
+  setCustomField: SetProductDiscountCustomField
+  setCustomType: SetProductDiscountCustomType
   setDescription: SetProductDiscountDescription
   setKey: SetProductDiscountKey
   setValidFrom: SetProductDiscountValidFrom
@@ -16492,6 +16499,18 @@ input SetProductDefaultVariant {
 input SetProductDescription {
   description: [LocalizedStringItemInputType!]
   staged: Boolean = true
+}
+
+input SetProductDiscountCustomField {
+  name: String!
+  value: String
+}
+
+input SetProductDiscountCustomType {
+  fields: [CustomFieldInput!]
+  type: ResourceIdentifierInput
+  typeId: String
+  typeKey: String
 }
 
 input SetProductDiscountDescription {

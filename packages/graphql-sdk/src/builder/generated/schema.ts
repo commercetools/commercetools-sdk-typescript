@@ -632,7 +632,7 @@ export interface Attribution {
     __typename: 'Attribution'
 }
 
-export type AttributionSource = 'Export' | 'Import' | 'IntakeAgent' | 'ManagedCommerceMCP' | 'ProductEnrichmentAgent' | 'PromotionsAgent' | 'StarterAgent'
+export type AttributionSource = 'CustomerBriefingAgent' | 'Export' | 'Import' | 'IntakeAgent' | 'ManagedCommerceMCP' | 'ProductEnrichmentAgent' | 'PromotionsAgent' | 'StarterAgent'
 
 export type AuthenticationMode = 'ExternalAuth' | 'Password'
 
@@ -5059,6 +5059,7 @@ export interface ProductDeleted {
 export interface ProductDiscount {
     createdAt: Scalars['DateTime']
     createdBy: (Initiator | null)
+    custom: (CustomFieldsType | null)
     description: (Scalars['String'] | null)
     descriptionAllLocales: (LocalizedString[] | null)
     id: Scalars['String']
@@ -17357,6 +17358,7 @@ export interface ProductDeletedGenqlSelection{
 export interface ProductDiscountGenqlSelection{
     createdAt?: boolean | number
     createdBy?: InitiatorGenqlSelection
+    custom?: CustomFieldsTypeGenqlSelection
     description?: { __args: {
     /** List of languages the client is able to understand, and which locale variant is preferred. */
     acceptLanguage?: (Scalars['Locale'][] | null), 
@@ -17387,6 +17389,8 @@ export interface ProductDiscountGenqlSelection{
 }
 
 export interface ProductDiscountDraft {
+/** Custom Fields for the ProductDiscount. */
+custom?: (CustomFieldsDraft | null),
 /** Description of the ProductDiscount. */
 description?: (LocalizedStringItemInputType[] | null),
 /** Set to `true` to activate the ProductDiscount, set to `false` to deactivate it (even though the `predicate` matches). */
@@ -17432,7 +17436,7 @@ export interface ProductDiscountQueryResultGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface ProductDiscountUpdateAction {changeIsActive?: (ChangeProductDiscountIsActive | null),changeName?: (ChangeProductDiscountName | null),changePredicate?: (ChangeProductDiscountPredicate | null),changeSortOrder?: (ChangeProductDiscountSortOrder | null),changeValue?: (ChangeProductDiscountValue | null),setDescription?: (SetProductDiscountDescription | null),setKey?: (SetProductDiscountKey | null),setValidFrom?: (SetProductDiscountValidFrom | null),setValidFromAndUntil?: (SetProductDiscountValidFromAndUntil | null),setValidUntil?: (SetProductDiscountValidUntil | null)}
+export interface ProductDiscountUpdateAction {changeIsActive?: (ChangeProductDiscountIsActive | null),changeName?: (ChangeProductDiscountName | null),changePredicate?: (ChangeProductDiscountPredicate | null),changeSortOrder?: (ChangeProductDiscountSortOrder | null),changeValue?: (ChangeProductDiscountValue | null),setCustomField?: (SetProductDiscountCustomField | null),setCustomType?: (SetProductDiscountCustomType | null),setDescription?: (SetProductDiscountDescription | null),setKey?: (SetProductDiscountKey | null),setValidFrom?: (SetProductDiscountValidFrom | null),setValidFromAndUntil?: (SetProductDiscountValidFromAndUntil | null),setValidUntil?: (SetProductDiscountValidUntil | null)}
 
 export interface ProductDiscountValueGenqlSelection{
     type?: boolean | number
@@ -21119,6 +21123,10 @@ export interface SetProductCategoryOrderHint {categoryId: Scalars['String'],orde
 export interface SetProductDefaultVariant {staged?: (Scalars['Boolean'] | null),variant?: (ResourceIdentifierInput | null)}
 
 export interface SetProductDescription {description?: (LocalizedStringItemInputType[] | null),staged?: (Scalars['Boolean'] | null)}
+
+export interface SetProductDiscountCustomField {name: Scalars['String'],value?: (Scalars['String'] | null)}
+
+export interface SetProductDiscountCustomType {fields?: (CustomFieldInput[] | null),type?: (ResourceIdentifierInput | null),typeId?: (Scalars['String'] | null),typeKey?: (Scalars['String'] | null)}
 
 export interface SetProductDiscountDescription {description?: (LocalizedStringItemInputType[] | null)}
 
@@ -32506,6 +32514,7 @@ export const enumAttributeConstraint = {
 }
 
 export const enumAttributionSource = {
+   CustomerBriefingAgent: 'CustomerBriefingAgent' as const,
    Export: 'Export' as const,
    Import: 'Import' as const,
    IntakeAgent: 'IntakeAgent' as const,
