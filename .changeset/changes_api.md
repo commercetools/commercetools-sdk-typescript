@@ -32,6 +32,14 @@
 </details>
 
 <details>
+<summary>Removed Property(s)</summary>
+
+- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessage`
+- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessagePayload`
+
+</details>
+
+<details>
 <summary>Added Property(s)</summary>
 
 - added property `shoppingList` to type `AgentResponsesPayload`
@@ -40,8 +48,17 @@
 - added property `isPlatformClient` to type `ClientLogging`
 - added property `isPlatformClient` to type `CreatedBy`
 - added property `isPlatformClient` to type `LastModifiedBy`
+- added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessage`
+- added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessagePayload`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicy`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicyDraft`
+
+</details>
+
+<details>
+<summary>Changed Property(s)</summary>
+
+- :warning: changed property `count` of type `ReviewRatingStatistics` from type `integer` to `number`
 
 </details>
 

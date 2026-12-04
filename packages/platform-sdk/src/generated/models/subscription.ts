@@ -423,7 +423,7 @@ export interface GoogleCloudPubSubDestination extends IDestination {
   readonly topic: string
 }
 /**
- *	Messages will be delivered even if the Messages Query HTTP API [is not enabled](/api/projects/messages#enable-querying-messages-via-the-api).
+ *	Messages will be delivered even if the Messages API [is not enabled](/api/projects/messages#enable-querying-messages-via-the-api).
  *
  *	For MessageSubscriptions, the format of the payload is [MessageDeliveryPayload](ctp:api:type:MessageDeliveryPayload).
  *
@@ -513,7 +513,7 @@ export interface PayloadNotIncluded {
   readonly payloadType: string
 }
 /**
- *	The PlatformFormat uses constructs that are similar to the ones used in the REST API, for example, on the [Messages Query HTTP API](/api/projects/messages).
+ *	The PlatformFormat uses constructs that are similar to the ones used in the REST API, for example, on the [Messages API](/api/projects/messages).
  *
  */
 export interface PlatformFormat extends IDeliveryFormat {
@@ -858,19 +858,19 @@ export interface MessageDeliveryPayload extends IDeliveryPayload {
    */
   readonly id: string
   /**
-   *	Last seen version of the resource.
+   *	Version of the message. This is always `1`.
    *
    *
    */
   readonly version: number
   /**
-   *	Date and time (UTC) the resource was initially created.
+   *	Date and time (UTC) the message was generated.
    *
    *
    */
   readonly createdAt: string
   /**
-   *	Date and time (UTC) the resource was last modified.
+   *	Date and time (UTC) the message was last modified. This always matches the value of `createdAt`.
    *
    *
    */
@@ -883,7 +883,7 @@ export interface MessageDeliveryPayload extends IDeliveryPayload {
    */
   readonly sequenceNumber: number
   /**
-   *	Version of the resource on which the update was performed.
+   *	Version of the resource on which the change or action was performed.
    *
    *
    */

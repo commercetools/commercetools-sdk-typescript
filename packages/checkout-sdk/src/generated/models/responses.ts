@@ -12,6 +12,7 @@ export type Message =
   | BadInputData
   | CartEmptiedDuringCheckout
   | CartEmpty
+  | CartInvalidStateError
   | CartNotFound
   | CartWithExistingPayment
   | CheckoutCancelled
@@ -638,6 +639,7 @@ export type ResponseMessage =
   | BadInputData
   | CartEmptiedDuringCheckout
   | CartEmpty
+  | CartInvalidStateError
   | CartNotFound
   | CartWithExistingPayment
   | CheckoutCompleted
@@ -836,6 +838,33 @@ export interface CartEmpty extends IResponseMessage {
   readonly correlationId: string
   /**
    *	Contains the `cart` object with the `id` property.
+   *
+   */
+  readonly payload: any
+}
+/**
+ *	Generated when the [Cart](ctp:api:type:Cart) for the current checkout isn't in the `Active` state, for example, when the Cart is already ordered or merged.
+ *
+ */
+export interface CartInvalidStateError extends IResponseMessage {
+  readonly code: 'cart_invalid_state'
+  /**
+   *	\`error`
+   *
+   */
+  readonly severity: string
+  /**
+   *	Cart `{cartId}` is in invalid state.
+   *
+   */
+  readonly message: string
+  /**
+   *	Unique identifier of the event.
+   *
+   */
+  readonly correlationId: string
+  /**
+   *	Contains the `cart` object with the `id` and `state` properties. The `state` property contains the [CartState](ctp:api:type:CartState) of the Cart.
    *
    */
   readonly payload: any

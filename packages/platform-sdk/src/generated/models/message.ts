@@ -11300,7 +11300,7 @@ export interface OrderBusinessUnitSetMessage extends IOrderMessage {
    *
    *
    */
-  readonly oldbusinessUnit?: BusinessUnitKeyReference
+  readonly oldBusinessUnit?: BusinessUnitKeyReference
 }
 /**
  *	Generated after an Order is successfully created according to the defined schedule of a Recurring Order.
@@ -29829,7 +29829,7 @@ export interface OrderBusinessUnitSetMessagePayload extends IOrderMessagePayload
    *
    *
    */
-  readonly oldbusinessUnit?: BusinessUnitKeyReference
+  readonly oldBusinessUnit?: BusinessUnitKeyReference
 }
 /**
  *	Generated after an Order is successfully created according to the defined schedule of a Recurring Order.
