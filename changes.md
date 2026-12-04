@@ -65,6 +65,20 @@
 
 </details>
 
+<details>
+<summary>Added Resource(s)</summary>
+
+- added resource `/{projectKey}/extensions/validate`
+
+</details>
+
+<details>
+<summary>Added Method(s)</summary>
+
+- added method `apiRoot.withProjectKey().extensions().validate().post()`
+
+</details>
+
 **History changes**
 
 <details>
