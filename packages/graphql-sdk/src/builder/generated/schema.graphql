@@ -381,6 +381,7 @@ input AddProductVariant {
   prices: [ProductPriceDataInput!] = []
   sku: String
   staged: Boolean = true
+  taxClass: String
 }
 
 input AddProductVariantTailoring {
@@ -12225,9 +12226,11 @@ input ProductUpdateAction {
   setProductPriceCustomField: SetProductPriceCustomField
   setProductPriceCustomType: SetProductPriceCustomType
   setProductVariantKey: SetProductVariantKey
+  setProductVariantTaxClass: SetProductVariantTaxClass
   setSearchKeywords: SetSearchKeywords
   setSku: SetProductSku
   setTaxCategory: SetProductTaxCategory
+  setTaxClass: SetProductTaxClass
   transitionState: TransitionProductState
   unpublish: UnpublishProduct
 }
@@ -16776,10 +16779,21 @@ input SetProductTaxCategory {
   taxCategory: ResourceIdentifierInput
 }
 
+input SetProductTaxClass {
+  taxClass: String
+}
+
 input SetProductVariantKey {
   key: String
   sku: String
   staged: Boolean = true
+  variantId: Int
+}
+
+input SetProductVariantTaxClass {
+  sku: String
+  staged: Boolean = true
+  taxClass: String
   variantId: Int
 }
 
@@ -18119,6 +18133,11 @@ input SetVariantKey {
 input SetVariantSku {
   sku: String
   staged: Boolean = true
+}
+
+input SetVariantTaxClass {
+  staged: Boolean = true
+  taxClass: String
 }
 
 input SetZoneDescription {
@@ -20769,6 +20788,7 @@ input VariantUpdateAction {
   setImages: SetVariantImages
   setKey: SetVariantKey
   setSku: SetVariantSku
+  setTaxClass: SetVariantTaxClass
   unpublish: UnpublishVariant
 }
 
