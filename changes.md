@@ -66,6 +66,14 @@
 </details>
 
 <details>
+<summary>Removed Enum(s)</summary>
+
+- :warning: removed enum `product-tailoring` from type `ResourceTypeId`
+- :warning: removed enum `reservation` from type `ResourceTypeId`
+
+</details>
+
+<details>
 <summary>Added Resource(s)</summary>
 
 - added resource `/{projectKey}/extensions/validate`
