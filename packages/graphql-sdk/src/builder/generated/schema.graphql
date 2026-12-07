@@ -20376,6 +20376,12 @@ type UcpShopperMcpServerConfig implements McpServerConfig {
   currencyCode: CurrencyCode!
   distributionChannel: ChannelReference!
   inventoryMode: InventoryMode
+
+  """
+  Response filter the gateway applies to this server's tool results. A shopper
+  server accepts only `fieldPaths` under `redact` and `drop`.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFiltering
   locale: Locale!
   majorVersion: String!
 
@@ -20395,14 +20401,22 @@ type UcpShopperMcpServerConfig implements McpServerConfig {
 
 """
 Draft for a shopper-facing UCP MCP server. Mirrors the shared fields of
-`CommerceMcpServerConfigDraft` without the response-shaping options the
-skeleton does not yet support.
+`CommerceMcpServerConfigDraft` except `toolOutputFormatting`, which a shopper
+server does not offer.
 """
 input UcpShopperMcpServerConfigDraft {
   country: Country!
   currencyCode: CurrencyCode!
   distributionChannel: ChannelReferenceInput!
   inventoryMode: InventoryMode
+
+  """
+  Checked on save against the catalog tool responses. Only `fieldPaths` are
+  accepted, under `redact` and `drop`, each starting at `products` or
+  `product`. A path that matches nothing, or that leaves a response invalid
+  UCP, is rejected.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFilteringInput
   locale: Locale!
   majorVersion: String!
 

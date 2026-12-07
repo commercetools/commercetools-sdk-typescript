@@ -45077,6 +45077,9 @@ export default {
             "inventoryMode": [
                 771
             ],
+            "jsonOutputFiltering": [
+                828
+            ],
             "locale": [
                 802
             ],
@@ -45120,6 +45123,9 @@ export default {
             ],
             "inventoryMode": [
                 771
+            ],
+            "jsonOutputFiltering": [
+                829
             ],
             "locale": [
                 802

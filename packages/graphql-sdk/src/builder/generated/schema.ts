@@ -8842,6 +8842,11 @@ export interface UcpShopperMcpServerConfig {
     currencyCode: Scalars['CurrencyCode']
     distributionChannel: ChannelReference
     inventoryMode: (InventoryMode | null)
+    /**
+     * Response filter the gateway applies to this server's tool results. A shopper
+     * server accepts only `fieldPaths` under `redact` and `drop`.
+     */
+    jsonOutputFiltering: (McpServerJsonOutputFiltering | null)
     locale: Scalars['Locale']
     majorVersion: Scalars['String']
     /**
@@ -23919,6 +23924,11 @@ export interface UcpShopperMcpServerConfigGenqlSelection{
     currencyCode?: boolean | number
     distributionChannel?: ChannelReferenceGenqlSelection
     inventoryMode?: boolean | number
+    /**
+     * Response filter the gateway applies to this server's tool results. A shopper
+     * server accepts only `fieldPaths` under `redact` and `drop`.
+     */
+    jsonOutputFiltering?: McpServerJsonOutputFilteringGenqlSelection
     locale?: boolean | number
     majorVersion?: boolean | number
     /**
@@ -23940,10 +23950,17 @@ export interface UcpShopperMcpServerConfigGenqlSelection{
 
 /**
  * Draft for a shopper-facing UCP MCP server. Mirrors the shared fields of
- * `CommerceMcpServerConfigDraft` without the response-shaping options the
- * skeleton does not yet support.
+ * `CommerceMcpServerConfigDraft` except `toolOutputFormatting`, which a shopper
+ * server does not offer.
  */
-export interface UcpShopperMcpServerConfigDraft {country: Scalars['Country'],currencyCode: Scalars['CurrencyCode'],distributionChannel: ChannelReferenceInput,inventoryMode?: (InventoryMode | null),locale: Scalars['Locale'],majorVersion: Scalars['String'],
+export interface UcpShopperMcpServerConfigDraft {country: Scalars['Country'],currencyCode: Scalars['CurrencyCode'],distributionChannel: ChannelReferenceInput,inventoryMode?: (InventoryMode | null),
+/**
+ * Checked on save against the catalog tool responses. Only `fieldPaths` are
+ * accepted, under `redact` and `drop`, each starting at `products` or
+ * `product`. A path that matches nothing, or that leaves a response invalid
+ * UCP, is rejected.
+ */
+jsonOutputFiltering?: (McpServerJsonOutputFilteringInput | null),locale: Scalars['Locale'],majorVersion: Scalars['String'],
 /** Defaults to false when omitted. */
 requireStockForChannel?: (Scalars['Boolean'] | null),store: StoreKeyReferenceInput,supplyChannel: ChannelReferenceInput,toolCustomizations?: (ToolCustomizationDraft[] | null),tools: Scalars['String'][]}
 
