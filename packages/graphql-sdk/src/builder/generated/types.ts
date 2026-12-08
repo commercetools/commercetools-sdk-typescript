@@ -14441,6 +14441,9 @@ export default {
             "price": [
                 1073
             ],
+            "priceMode": [
+                794
+            ],
             "productId": [
                 2166
             ],
@@ -14461,6 +14464,9 @@ export default {
             ],
             "taxedPrice": [
                 2205
+            ],
+            "totalPrice": [
+                862
             ],
             "variant": [
                 1164
@@ -23909,6 +23915,9 @@ export default {
             "on_ExternalDiscountValue": [
                 694
             ],
+            "on_FixedPriceDiscountValue": [
+                717
+            ],
             "on_RelativeDiscountValue": [
                 1278
             ],
@@ -23922,6 +23931,9 @@ export default {
             ],
             "external": [
                 695
+            ],
+            "fixed": [
+                718
             ],
             "relative": [
                 1279

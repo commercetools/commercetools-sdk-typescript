@@ -5046,8 +5046,8 @@ export interface ProductDeleted {
 /**
  * A product price can be discounted in two ways:
  * 
- * * with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
- *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+ * * with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+ *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
  * * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
  * 
  * The discounted price is stored in the discounted field of the Product Price.
@@ -5100,7 +5100,7 @@ export interface ProductDiscountQueryResult {
     __typename: 'ProductDiscountQueryResult'
 }
 
-export type ProductDiscountValue = (AbsoluteDiscountValue | ExternalDiscountValue | RelativeDiscountValue) & { __isUnion?: true }
+export type ProductDiscountValue = (AbsoluteDiscountValue | ExternalDiscountValue | FixedPriceDiscountValue | RelativeDiscountValue) & { __isUnion?: true }
 
 export interface ProductImageAdded {
     image: Image
@@ -14152,7 +14152,7 @@ export interface LineItemDraftOutputGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface LineItemImportDraft {custom?: (CustomFieldsDraft | null),distributionChannel?: (ResourceIdentifierInput | null),inventoryMode?: (InventoryMode | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],price: ProductPriceDataInput,productId?: (Scalars['String'] | null),quantity: Scalars['Long'],shippingDetails?: (ItemShippingDetailsDraft | null),state?: (ItemStateDraftType[] | null),supplyChannel?: (ResourceIdentifierInput | null),taxRate?: (TaxRateInput | null),taxedPrice?: (TaxedPriceDraft | null),variant: ProductVariantImportDraft}
+export interface LineItemImportDraft {custom?: (CustomFieldsDraft | null),distributionChannel?: (ResourceIdentifierInput | null),inventoryMode?: (InventoryMode | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],price: ProductPriceDataInput,priceMode?: (LineItemPriceMode | null),productId?: (Scalars['String'] | null),quantity: Scalars['Long'],shippingDetails?: (ItemShippingDetailsDraft | null),state?: (ItemStateDraftType[] | null),supplyChannel?: (ResourceIdentifierInput | null),taxRate?: (TaxRateInput | null),taxedPrice?: (TaxedPriceDraft | null),totalPrice?: (MoneyInput | null),variant: ProductVariantImportDraft}
 
 
 /** The RecurrenceInfo returned in a LineItem */
@@ -17350,8 +17350,8 @@ export interface ProductDeletedGenqlSelection{
 /**
  * A product price can be discounted in two ways:
  * 
- * * with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
- *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+ * * with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+ *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
  * * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
  * 
  * The discounted price is stored in the discounted field of the Product Price.
@@ -17447,12 +17447,13 @@ export interface ProductDiscountValueGenqlSelection{
     type?: boolean | number
     on_AbsoluteDiscountValue?: AbsoluteDiscountValueGenqlSelection
     on_ExternalDiscountValue?: ExternalDiscountValueGenqlSelection
+    on_FixedPriceDiscountValue?: FixedPriceDiscountValueGenqlSelection
     on_RelativeDiscountValue?: RelativeDiscountValueGenqlSelection
     __typename?: boolean | number
     __scalar?: boolean | number
 }
 
-export interface ProductDiscountValueInput {absolute?: (AbsoluteDiscountValueInput | null),external?: (ExternalDiscountValueInput | null),relative?: (RelativeDiscountValueInput | null)}
+export interface ProductDiscountValueInput {absolute?: (AbsoluteDiscountValueInput | null),external?: (ExternalDiscountValueInput | null),fixed?: (FixedPriceDiscountValueInput | null),relative?: (RelativeDiscountValueInput | null)}
 
 export interface ProductDraft {attributes?: (ProductAttributeInput[] | null),categories?: (ResourceIdentifierInput[] | null),categoryOrderHints?: (CategoryOrderHintInput[] | null),description?: (LocalizedStringItemInputType[] | null),key?: (Scalars['String'] | null),masterVariant?: (ProductVariantInput | null),metaDescription?: (LocalizedStringItemInputType[] | null),metaKeywords?: (LocalizedStringItemInputType[] | null),metaTitle?: (LocalizedStringItemInputType[] | null),name: LocalizedStringItemInputType[],priceMode?: (PriceMode | null),productType: ResourceIdentifierInput,publish?: (Scalars['Boolean'] | null),searchKeywords?: (SearchKeywordInput[] | null),slug: LocalizedStringItemInputType[],state?: (ResourceIdentifierInput | null),taxCategory?: (ResourceIdentifierInput | null),variants?: (ProductVariantInput[] | null)}
 
@@ -28953,7 +28954,7 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
-    const ProductDiscountValue_possibleTypes: string[] = ['AbsoluteDiscountValue','ExternalDiscountValue','RelativeDiscountValue']
+    const ProductDiscountValue_possibleTypes: string[] = ['AbsoluteDiscountValue','ExternalDiscountValue','FixedPriceDiscountValue','RelativeDiscountValue']
     export const isProductDiscountValue = (obj?: { __typename?: any } | null): obj is ProductDiscountValue => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isProductDiscountValue"')
       return ProductDiscountValue_possibleTypes.includes(obj.__typename)

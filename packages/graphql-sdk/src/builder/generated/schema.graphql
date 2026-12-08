@@ -5622,7 +5622,7 @@ input FixedPriceCartDiscountValueInput {
   money: [CartDiscountValueBaseMoneyInput!]!
 }
 
-type FixedPriceDiscountValue implements CartDiscountValue {
+type FixedPriceDiscountValue implements CartDiscountValue & ProductDiscountValue {
   money: [BaseMoney!]!
   type: String!
 }
@@ -6626,6 +6626,7 @@ input LineItemImportDraft {
   key: String
   name: [LocalizedStringItemInputType!]!
   price: ProductPriceDataInput!
+  priceMode: LineItemPriceMode
   productId: String
   quantity: Long!
   shippingDetails: ItemShippingDetailsDraft
@@ -6633,6 +6634,7 @@ input LineItemImportDraft {
   supplyChannel: ResourceIdentifierInput
   taxRate: TaxRateInput
   taxedPrice: TaxedPriceDraft
+  totalPrice: MoneyInput
   variant: ProductVariantImportDraft!
 }
 
@@ -10705,8 +10707,8 @@ type ProductDeleted implements MessagePayload {
 """
 A product price can be discounted in two ways:
 
-* with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
-  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+* with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
 * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
 
 The discounted price is stored in the discounted field of the Product Price.
@@ -10834,6 +10836,7 @@ interface ProductDiscountValue {
 input ProductDiscountValueInput {
   absolute: AbsoluteDiscountValueInput
   external: ExternalDiscountValueInput
+  fixed: FixedPriceDiscountValueInput
   relative: RelativeDiscountValueInput
 }
 
