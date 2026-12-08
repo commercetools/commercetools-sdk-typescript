@@ -50,6 +50,8 @@
 - added property `isPlatformClient` to type `LastModifiedBy`
 - added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessage`
 - added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessagePayload`
+- added property `priceMode` to type `LineItemImportDraft`
+- added property `totalPrice` to type `LineItemImportDraft`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicy`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicyDraft`
 
