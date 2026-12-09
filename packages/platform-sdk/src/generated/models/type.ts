@@ -327,6 +327,7 @@ export enum ResourceTypeIdValues {
   PaymentInterfaceInteraction = 'payment-interface-interaction',
   PaymentMethod = 'payment-method',
   PaymentMethodInfo = 'payment-method-info',
+  ProductDiscount = 'product-discount',
   ProductPrice = 'product-price',
   ProductSelection = 'product-selection',
   Quote = 'quote',
@@ -366,6 +367,7 @@ export type ResourceTypeId =
   | 'payment-interface-interaction'
   | 'payment-method'
   | 'payment-method-info'
+  | 'product-discount'
   | 'product-price'
   | 'product-selection'
   | 'quote'

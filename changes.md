@@ -14,6 +14,8 @@
 - added type `GraphQLTooManyRequestsError`
 - added type `RecurringOrderNowRequestedMessage`
 - added type `RecurringOrderNowRequestedMessagePayload`
+- added type `ProductDiscountSetCustomFieldAction`
+- added type `ProductDiscountSetCustomTypeAction`
 - added type `RecurrencePolicySetMinDaysBetweenOrdersAction`
 - added type `RecurringOrderRequestOrderNowAction`
 - added type `StoreSettingOngoingWarning`
@@ -48,6 +50,8 @@
 - added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessagePayload`
 - added property `priceMode` to type `LineItemImportDraft`
 - added property `totalPrice` to type `LineItemImportDraft`
+- added property `custom` to type `ProductDiscount`
+- added property `custom` to type `ProductDiscountDraft`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicy`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicyDraft`
 
@@ -64,6 +68,7 @@
 <summary>Added Enum(s)</summary>
 
 - added enum `ProductEnrichmentAgent` to type `AttributionSource`
+- added enum `product-discount` to type `ResourceTypeId`
 
 </details>
 

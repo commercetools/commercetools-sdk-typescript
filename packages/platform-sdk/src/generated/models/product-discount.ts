@@ -16,6 +16,12 @@ import {
   QueryPrice,
   Reference,
 } from './common'
+import {
+  CustomFields,
+  CustomFieldsDraft,
+  FieldContainer,
+  TypeResourceIdentifier,
+} from './type'
 
 export interface ProductDiscount extends BaseResource {
   /**
@@ -118,6 +124,12 @@ export interface ProductDiscount extends BaseResource {
    *
    */
   readonly validUntil?: string
+  /**
+   *	Custom Fields of the ProductDiscount.
+   *
+   *
+   */
+  readonly custom?: CustomFields
 }
 export interface ProductDiscountDraft {
   /**
@@ -180,6 +192,12 @@ export interface ProductDiscountDraft {
    *
    */
   readonly validUntil?: string
+  /**
+   *	Custom Fields for the ProductDiscount.
+   *
+   *
+   */
+  readonly custom?: CustomFieldsDraft
 }
 export interface ProductDiscountMatchQuery {
   /**
@@ -307,6 +325,8 @@ export type ProductDiscountUpdateAction =
   | ProductDiscountChangePredicateAction
   | ProductDiscountChangeSortOrderAction
   | ProductDiscountChangeValueAction
+  | ProductDiscountSetCustomFieldAction
+  | ProductDiscountSetCustomTypeAction
   | ProductDiscountSetDescriptionAction
   | ProductDiscountSetKeyAction
   | ProductDiscountSetValidFromAction
@@ -459,6 +479,42 @@ export interface ProductDiscountChangeValueAction extends IProductDiscountUpdate
    *
    */
   readonly value: ProductDiscountValueDraft
+}
+export interface ProductDiscountSetCustomFieldAction extends IProductDiscountUpdateAction {
+  readonly action: 'setCustomField'
+  /**
+   *	Name of the [Custom Field](/api/projects/custom-fields).
+   *
+   *
+   */
+  readonly name: string
+  /**
+   *	If `value` is absent or `null`, this field will be removed if it exists.
+   *	Removing a field that does not exist returns an [InvalidOperation](ctp:api:type:InvalidOperationError) error.
+   *
+   *	If `value` is provided, it is set for the field defined by `name`.
+   *
+   *
+   */
+  readonly value?: any
+}
+export interface ProductDiscountSetCustomTypeAction extends IProductDiscountUpdateAction {
+  readonly action: 'setCustomType'
+  /**
+   *	Defines the [Type](ctp:api:type:Type) that extends the ProductDiscount with [Custom Fields](ctp:api:type:CustomFields).
+   *	If absent, any existing Type and Custom Fields are removed from the ProductDiscount.
+   *
+   *
+   */
+  readonly type?: TypeResourceIdentifier
+  /**
+   *	Object containing the [Custom Fields](ctp:api:type:CustomFields) fields for the ProductDiscount.
+   *
+   *	Required if at least one Custom Field is defined as required in the `fieldDefinitions` of the referenced [Type](ctp:api:type:Type).
+   *
+   *
+   */
+  readonly fields?: FieldContainer
 }
 export interface ProductDiscountSetDescriptionAction extends IProductDiscountUpdateAction {
   readonly action: 'setDescription'
