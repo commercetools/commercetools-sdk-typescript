@@ -15,6 +15,8 @@ import {
   Money,
   QueryPrice,
   Reference,
+  TypedMoney,
+  TypedMoneyDraft,
 } from './common'
 import {
   CustomFields,
@@ -341,6 +343,7 @@ export interface IProductDiscountUpdateAction {
 export type ProductDiscountValue =
   | ProductDiscountValueAbsolute
   | ProductDiscountValueExternal
+  | ProductDiscountValueFixed
   | ProductDiscountValueRelative
 export interface IProductDiscountValue {
   /**
@@ -363,6 +366,7 @@ export interface ProductDiscountValueAbsolute extends IProductDiscountValue {
 export type ProductDiscountValueDraft =
   | ProductDiscountValueAbsoluteDraft
   | ProductDiscountValueExternalDraft
+  | ProductDiscountValueFixedDraft
   | ProductDiscountValueRelativeDraft
 export interface IProductDiscountValueDraft {
   /**
@@ -403,6 +407,44 @@ export interface ProductDiscountValueExternal extends IProductDiscountValue {
  */
 export interface ProductDiscountValueExternalDraft extends IProductDiscountValueDraft {
   readonly type: 'external'
+}
+/**
+ *	Sets the discounted value of an Embedded or Standalone Price in its `discounted` field. The original value of the Price remains unchanged.
+ *
+ */
+export interface ProductDiscountValueFixed extends IProductDiscountValue {
+  readonly type: 'fixed'
+  /**
+   *	Money values in [cent precision](ctp:api:type:CentPrecisionMoney) or [high precision](ctp:api:type:HighPrecisionMoney) of different currencies.
+   *
+   *	A Price is matched only if this array contains a value with the same currency.
+   *
+   *	The Product Discount is applied only if the value is lower than the Price's value. If the discount is not applied, the next matching Product Discount according to the `sortOrder` applies, if any.
+   *
+   *
+   */
+  readonly money: TypedMoney[]
+}
+/**
+ *	Sets the discounted value of an Embedded or Standalone Price in its `discounted` field. The original value of the Price remains unchanged.
+ *
+ */
+export interface ProductDiscountValueFixedDraft extends IProductDiscountValueDraft {
+  readonly type: 'fixed'
+  /**
+   *	Money values provided either in [cent precision](ctp:api:type:Money) or [high precision](ctp:api:type:HighPrecisionMoneyDraft) for different currencies.
+   *
+   *	A Price is matched only if this array contains a value with the same currency. The Product Discount is applied only if that value is lower than the Price's value. For example, if the array contains 10€ and 15$, a matching 25€ Price is discounted to 10€, but a matching 12$ Price is not discounted by this Product Discount.
+   *
+   *	If the Product Discount is not applied, the next matching Product Discount according to the `sortOrder` applies, if any.
+   *
+   *	A value of `0` sets the discounted price to `0`.
+   *
+   *	If the array is empty, contains a negative value, or contains multiple values of the same currency, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly money: TypedMoneyDraft[]
 }
 /**
  *	Discounts the product price by a percentage, defined by the `permyriad` field.
