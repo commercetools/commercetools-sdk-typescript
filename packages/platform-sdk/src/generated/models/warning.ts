@@ -6,6 +6,7 @@
 
 import {
   AgentFileNotProcessedWarning,
+  AgentProductsNotAvailableWarning,
   AgentProductsNotFoundWarning,
 } from './agent'
 
@@ -14,6 +15,7 @@ import {
  */
 export type WarningObject =
   | AgentFileNotProcessedWarning
+  | AgentProductsNotAvailableWarning
   | AgentProductsNotFoundWarning
   | CannotChangeReservationExpiryWarning
   | CannotCreateReservationWarning

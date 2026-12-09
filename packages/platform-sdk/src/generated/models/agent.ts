@@ -220,6 +220,45 @@ export interface AgentProductSearchNotEnabledError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when requested Products are not available in the bound Store. No entity is created.
+ *
+ */
+export interface AgentProductsNotAvailableError extends IErrorObject {
+  readonly code: 'ProductsNotAvailable'
+  [key: string]: any
+  /**
+   *	Plain text description of the error.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	SKUs that are not available in the bound Store, with the requested Products that resolved to each SKU. Empty if commercetools does not name the SKU.
+   *
+   *
+   */
+  readonly unavailableProducts: AgentUnavailableProduct[]
+}
+/**
+ *	Returned when Intake creates a [ShoppingList](ctp:api:type:ShoppingList) without some of the requested Products because they are not available in the bound Store. The omitted Products are excluded from the created ShoppingList.
+ *
+ */
+export interface AgentProductsNotAvailableWarning extends IWarningObject {
+  readonly code: 'ProductsNotAvailable'
+  /**
+   *	Plain text description of the omitted Products.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	SKUs that are not available in the bound Store, with the requested Products that resolved to each SKU.
+   *
+   *
+   */
+  readonly unavailableProducts: AgentUnavailableProduct[]
+}
+/**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when none of the requested products could be matched to the catalog.
  *
  */
@@ -232,9 +271,17 @@ export interface AgentProductsNotFoundError extends IErrorObject {
    *
    */
   readonly message: string
+  /**
+   *	Products that Intake could not match or skipped, with their identifiers. Empty if the source list had no lines.
+   *
+   *
+   */
+  readonly unresolvedProducts: AgentUnresolvedProduct[]
 }
 /**
- *	Returned when one or more Products referenced in an Intake [API request](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) could not be matched to the catalog or are unavailable in the bound Store. The omitted Products are excluded from the created entity.
+ *	Returned when one or more Products referenced in an Intake [API request](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) could not be matched to the catalog. The omitted Products are excluded from the created entity.
+ *
+ *	Until the `products` field is removed, this warning is also returned when all Products resolve but some are not available in the bound Store. In this case, `unresolvedProducts` is empty. For details about the unavailable Products, see [AgentProductsNotAvailableWarning](ctp:api:type:AgentProductsNotAvailableWarning).
  *
  */
 export interface AgentProductsNotFoundWarning extends IWarningObject {
@@ -246,11 +293,11 @@ export interface AgentProductsNotFoundWarning extends IWarningObject {
    */
   readonly message: string
   /**
-   *	Identifiers of the Products that could not be matched to the catalog or are unavailable in the bound Store, as they appeared in the input.
+   *	Products that Intake could not match or skipped, with their identifiers. Doesn't include Products that are not available in the bound Store. Empty if the warning is returned only for unavailable Products.
    *
    *
    */
-  readonly products: string[]
+  readonly unresolvedProducts: AgentUnresolvedProduct[]
 }
 /**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when the underlying [Cart](ctp:api:type:Cart) was created but the [QuoteRequest](ctp:api:type:QuoteRequest) could not be created from it, for example because the Cart has no verified Customer.
@@ -610,6 +657,63 @@ export interface AgentStoreUnresolvedError extends IErrorObject {
    */
   readonly message: string
 }
+/**
+ *	A SKU that is not available in the bound Store, with the requested Products that resolved to it.
+ *
+ */
+export interface AgentUnavailableProduct {
+  /**
+   *	SKU that is not available in the bound Store.
+   *
+   *
+   */
+  readonly sku: string
+  /**
+   *	Requested Products that resolved to the SKU, as they appeared in the input.
+   *
+   *
+   */
+  readonly products: string[]
+}
+/**
+ *	A requested Product that Intake omitted, with its identifiers. If `reason` is present, Intake skipped the line before searching, so the entry isn't a failed catalog search.
+ *
+ */
+export interface AgentUnresolvedProduct {
+  /**
+   *	The requested Product, as it appeared in the input.
+   *
+   *
+   */
+  readonly product: string
+  /**
+   *	Identifiers associated with the requested Product. The array can be empty.
+   *
+   *	If `reason` is set, Intake skipped the line without searching, and the array contains the SKU of the line, if it has one. Otherwise, Intake sends each identifier to Product Search as free text without classifying it, or uses the search term if no identifier is available.
+   *
+   *
+   */
+  readonly identifiers: string[]
+  /**
+   *	Reason why Intake skipped the line before searching. Omitted if Intake searched for the Product.
+   *
+   *
+   */
+  readonly reason?: AgentUnresolvedProductReason
+}
+/**
+ *	Reason why Intake skipped a line before searching for its Product. Only applies to lines skipped when Intake creates a Cart or QuoteRequest from a ShoppingList.
+ *
+ */
+export enum AgentUnresolvedProductReasonValues {
+  Deactivated = 'Deactivated',
+  NoSku = 'NoSku',
+  TextLineItem = 'TextLineItem',
+  Unpriced = 'Unpriced',
+}
+
+export type AgentUnresolvedProductReason =
+  'Deactivated' | 'NoSku' | 'TextLineItem' | 'Unpriced' | (string & {})
 /**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when the customer is associated with multiple [Business Units](ctp:api:type:BusinessUnit) and none could be automatically selected. To resolve this error, specify an explicit `businessUnit` reference in the request.
  *
