@@ -743,9 +743,6 @@ enum AnonymousCartSignInMode {
   UseAsNewActiveCustomerCart
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type AnyOrder implements RecurringOrderScope {
   type: RecurringOrderScopeType!
 }
@@ -754,9 +751,6 @@ input AnyOrderInput {
   dummy: String
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type ApplicableRecurrencePolicies implements RecurringOrderScope {
   recurrencePolicies: [RecurrencePolicy!]!
   recurrencePoliciesRef: [Reference!]!
@@ -1298,7 +1292,7 @@ type AttributeDefinitionResult {
 }
 
 """
-(https://docs.commercetools.com/api/projects/productTypes#attributetype)[https://docs.commercetools.com/api/projects/productTypes#attributetype]
+[https://docs.commercetools.com/api/projects/productTypes#attributetype](https://docs.commercetools.com/api/projects/productTypes#attributetype)
 """
 interface AttributeDefinitionType {
   name: String!
@@ -2166,10 +2160,6 @@ type CartDiscount implements ReferenceExpandable & Versioned {
     locale: Locale
   ): String
   nameAllLocales: [LocalizedString!]!
-
-  """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
   recurringOrderScope: RecurringOrderScope!
   referenceRefs: [Reference!]!
   requiresDiscountCode: Boolean!
@@ -2314,10 +2304,6 @@ input CartDiscountUpdateAction {
   setDescription: SetCartDiscountDescription
   setDiscountGroup: SetCartDiscountDiscountGroup
   setKey: SetCartDiscountKey
-
-  """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
   setRecurringOrderScope: SetCartDiscountRecurringOrderScope
   setStores: SetCartDiscountStores
   setValidFrom: SetCartDiscountValidFrom
@@ -5214,6 +5200,27 @@ type DiscountGroupSortOrderSet implements MessagePayload {
   discountGroupId: String!
   oldSortOrder: String
   sortOrder: String!
+  type: String!
+}
+
+type DiscountGroupStoreAdded implements MessagePayload {
+  discountGroupId: String!
+  store: Store
+  storeRef: KeyReference!
+  type: String!
+}
+
+type DiscountGroupStoreRemoved implements MessagePayload {
+  discountGroupId: String!
+  store: Store
+  storeRef: KeyReference!
+  type: String!
+}
+
+type DiscountGroupStoresSet implements MessagePayload {
+  discountGroupId: String!
+  stores: [Store!]!
+  storesRef: [KeyReference!]!
   type: String!
 }
 
@@ -9084,9 +9091,6 @@ type NestedAttributeDefinitionType implements AttributeDefinitionType {
   typeRef: Reference!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type NonRecurringOrdersOnly implements RecurringOrderScope {
   type: RecurringOrderScopeType!
 }
@@ -13720,9 +13724,6 @@ type RecurringOrderScheduleSet implements MessagePayload {
   type: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 interface RecurringOrderScope {
   type: RecurringOrderScopeType!
 }
@@ -13790,9 +13791,6 @@ input RecurringOrderUpdateAction {
   transitionState: TransitionRecurringOrderState
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type RecurringOrdersOnly implements RecurringOrderScope {
   type: RecurringOrderScopeType!
 }
