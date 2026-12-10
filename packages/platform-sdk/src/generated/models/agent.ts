@@ -178,7 +178,7 @@ export interface AgentMissingShoppingListNameError extends IErrorObject {
   readonly message: string
 }
 /**
- *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or files.
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or file.
  *
  */
 export interface AgentNoLineItemsExtractedError extends IErrorObject {
@@ -345,7 +345,7 @@ export interface AgentResponsesErrorResponse extends ErrorResponse {
   readonly threadId?: string
 }
 /**
- *	`multipart/form-data` body for a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when files are attached. The JSON fields go in the `payload` part; files go in `files` parts.
+ *	`multipart/form-data` body for a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when a file is attached. The JSON fields go in the `payload` part, and the file goes in a `files` part.
  *
  */
 export interface AgentResponsesMultipartRequest {
@@ -356,7 +356,7 @@ export interface AgentResponsesMultipartRequest {
    */
   readonly payload: AgentResponsesPayload
   /**
-   *	Supporting files. Repeat this part for each file. Maximum of 3 files, 20 MB each. Allowed content types: `application/pdf`, `text/plain`, `text/csv`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `message/rfc822`, `text/markdown`, `text/html`.
+   *	Supporting file. Only one file is allowed per request, up to 20 MB, or 7 MB for an image. Allowed content types: `application/pdf`, `text/plain`, `text/csv`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `message/rfc822`, `text/markdown`, `text/html`, `image/png`, `image/jpeg`, `image/webp`.
    *
    *
    */
@@ -375,7 +375,7 @@ export enum AgentResponsesOutputTypeValues {
 export type AgentResponsesOutputType =
   'Cart' | 'QuoteRequest' | 'ShoppingList' | (string & {})
 /**
- *	Structured fields for the `payload` part of a `multipart/form-data` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is optional when files are attached or `shoppingList` is set.
+ *	Structured fields for the `payload` part of a `multipart/form-data` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is optional when a file is attached or `shoppingList` is set.
  *
  *	For an `application/json` request, use [AgentResponsesRequest](ctp:api:type:AgentResponsesRequest) instead.
  *
@@ -416,7 +416,7 @@ export interface AgentResponsesPayload {
    *
    *	If the Shopping List can't be read, a [ShoppingListUnresolved](ctp:api:type:AgentShoppingListUnresolvedError) error is returned.
    *
-   *	If files are attached, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
+   *	If a file is attached, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
    *
    *	If `outputType` is `ShoppingList`, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
    *
@@ -427,7 +427,7 @@ export interface AgentResponsesPayload {
 /**
  *	JSON body for an `application/json` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is required unless `shoppingList` is set.
  *
- *	To attach files, send a `multipart/form-data` request with an [AgentResponsesPayload](ctp:api:type:AgentResponsesPayload) as the `payload` part.
+ *	To attach a file, send a `multipart/form-data` request with an [AgentResponsesPayload](ctp:api:type:AgentResponsesPayload) as the `payload` part.
  *
  */
 export interface AgentResponsesRequest {
