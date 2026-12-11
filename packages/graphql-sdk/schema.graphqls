@@ -2399,6 +2399,11 @@ type UcpShopperMcpServerConfig implements McpServerConfig {
   """
   requireStockForChannel: Boolean!
     inventoryMode: InventoryMode
+    """
+  Response filter the gateway applies to this server's tool results. A shopper
+  server accepts only `fieldPaths` under `redact` and `drop`.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFiltering
 }
 
 """
@@ -2787,16 +2792,10 @@ type AddressDraft {
     lastName: String
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type AnyOrder implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type ApplicableRecurrencePolicies implements RecurringOrderScope {
     recurrencePolicies: [RecurrencePolicy!]!
     type: RecurringOrderScopeType!
@@ -3737,10 +3736,7 @@ type CartDiscount implements Versioned & ReferenceExpandable {
     value: CartDiscountValue!
     target: CartDiscountTarget
     sortOrder: String!
-    """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
-  recurringOrderScope: RecurringOrderScope!
+    recurringOrderScope: RecurringOrderScope!
     id: String!
     version: Long!
     createdAt: DateTime!
@@ -5062,6 +5058,27 @@ type DiscountGroupSortOrderSet implements MessagePayload {
     type: String!
 }
 
+type DiscountGroupStoreAdded implements MessagePayload {
+    discountGroupId: String!
+    store: Store
+    storeRef: KeyReference!
+    type: String!
+}
+
+type DiscountGroupStoreRemoved implements MessagePayload {
+    discountGroupId: String!
+    store: Store
+    storeRef: KeyReference!
+    type: String!
+}
+
+type DiscountGroupStoresSet implements MessagePayload {
+    discountGroupId: String!
+    storesRef: [KeyReference!]!
+    stores: [Store!]!
+    type: String!
+}
+
 type DiscountOnTotalPrice {
     discountedAmount: BaseMoney!
     includedDiscounts: [DiscountedTotalPricePortion!]!
@@ -5267,7 +5284,7 @@ type FixedPriceCartDiscountValue implements CartDiscountValue {
     applicationMode: DiscountApplicationMode!
 }
 
-type FixedPriceDiscountValue implements CartDiscountValue {
+type FixedPriceDiscountValue implements CartDiscountValue & ProductDiscountValue {
     type: String!
     money: [BaseMoney!]!
 }
@@ -6334,9 +6351,6 @@ type NestedAttributeDefinitionType implements AttributeDefinitionType {
     name: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type NonRecurringOrdersOnly implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -7384,8 +7398,8 @@ type ProductDeleted implements MessagePayload {
 """
 A product price can be discounted in two ways:
 
-* with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
-  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+* with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
 * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
 
 The discounted price is stored in the discounted field of the Product Price.
@@ -9159,9 +9173,6 @@ type RecurringOrderStateTransition implements MessagePayload {
     type: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type RecurringOrdersOnly implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -11569,9 +11580,6 @@ interface StagedOrderUpdateActionOutput {
     type: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 interface RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -11675,7 +11683,7 @@ interface Attribute {
 }
 
 """
-(https://docs.commercetools.com/api/projects/productTypes#attributetype)[https://docs.commercetools.com/api/projects/productTypes#attributetype]
+[https://docs.commercetools.com/api/projects/productTypes#attributetype](https://docs.commercetools.com/api/projects/productTypes#attributetype)
 """
 interface AttributeDefinitionType {
     name: String!
@@ -12876,8 +12884,8 @@ input CommerceMcpServerConfigDraft {
 
 """
 Draft for a shopper-facing UCP MCP server. Mirrors the shared fields of
-`CommerceMcpServerConfigDraft` without the response-shaping options the
-skeleton does not yet support.
+`CommerceMcpServerConfigDraft` except `toolOutputFormatting`, which a shopper
+server does not offer.
 """
 input UcpShopperMcpServerConfigDraft {
     majorVersion: String!
@@ -12894,6 +12902,13 @@ input UcpShopperMcpServerConfigDraft {
   """
   requireStockForChannel: Boolean
     inventoryMode: InventoryMode
+    """
+  Checked on save against the catalog tool responses. Only `fieldPaths` are
+  accepted, under `redact` and `drop`, each starting at `products` or
+  `product`. A path that matches nothing, or that leaves a response invalid
+  UCP, is rejected.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFilteringInput
 }
 
 """
@@ -13577,6 +13592,7 @@ input AddProductToCategory {
 }
 
 input AddProductVariant {
+    taxClass: String
     assets: [AssetDraftInput!] = []
     attributes: [ProductAttributeInput!] = []
     images: [ImageInput!] = []
@@ -14157,10 +14173,7 @@ input CartDiscountUpdateAction {
     setStores: SetCartDiscountStores
     addStore: AddCartDiscountStore
     removeStore: RemoveCartDiscountStore
-    """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
-  setRecurringOrderScope: SetCartDiscountRecurringOrderScope
+    setRecurringOrderScope: SetCartDiscountRecurringOrderScope
     changeCartPredicate: ChangeCartDiscountCartPredicate
     changeIsActive: ChangeCartDiscountIsActive
     changeName: ChangeCartDiscountName
@@ -15921,6 +15934,8 @@ input LineItemImportDraft {
     custom: CustomFieldsDraft
     shippingDetails: ItemShippingDetailsDraft
     taxedPrice: TaxedPriceDraft
+    priceMode: LineItemPriceMode
+    totalPrice: MoneyInput
 }
 
 input LineItemRecurrenceInfoInputDraft {
@@ -16662,6 +16677,7 @@ input ProductDiscountUpdateAction {
 input ProductDiscountValueInput {
     relative: RelativeDiscountValueInput
     absolute: AbsoluteDiscountValueInput
+    fixed: FixedPriceDiscountValueInput
     external: ExternalDiscountValueInput
 }
 
@@ -16888,7 +16904,9 @@ input ProductUpdateAction {
     setPrices: SetProductPrices
     setSku: SetProductSku
     setTaxCategory: SetProductTaxCategory
+    setTaxClass: SetProductTaxClass
     setProductVariantKey: SetProductVariantKey
+    setProductVariantTaxClass: SetProductVariantTaxClass
 }
 
 input ProductVariantExclusionDraft {
@@ -19312,10 +19330,21 @@ input SetProductTaxCategory {
     taxCategory: ResourceIdentifierInput
 }
 
+input SetProductTaxClass {
+    taxClass: String
+}
+
 input SetProductVariantKey {
     variantId: Int
     sku: String
     key: String
+    staged: Boolean = true
+}
+
+input SetProductVariantTaxClass {
+    variantId: Int
+    sku: String
+    taxClass: String
     staged: Boolean = true
 }
 
@@ -20254,6 +20283,11 @@ input SetVariantSku {
     staged: Boolean = true
 }
 
+input SetVariantTaxClass {
+    taxClass: String
+    staged: Boolean = true
+}
+
 input SetZoneDescription {
     description: String
 }
@@ -21037,6 +21071,7 @@ input VariantUpdateAction {
     setImages: SetVariantImages
     setKey: SetVariantKey
     setSku: SetVariantSku
+    setTaxClass: SetVariantTaxClass
     setAssetCustomField: SetVariantAssetCustomField
     setAssetCustomType: SetVariantAssetCustomType
     setAssetDescription: SetVariantAssetDescription

@@ -180,6 +180,8 @@ export interface CartDiscount extends BaseResource {
    *
    *	The default is [NonRecurringOrdersOnly](ctp:api:type:NonRecurringOrdersOnly).
    *
+   *	[DiscountCodes](ctp:api:type:DiscountCode) are not supported for Recurring Orders.
+   *
    *
    */
   readonly recurringOrderScope: RecurringOrderScope
@@ -295,6 +297,8 @@ export interface CartDiscountDraft {
    *	Scope of the Cart Discount for Recurring Orders.
    *
    *	If not set, the default is [NonRecurringOrdersOnlyDraft](ctp:api:type:NonRecurringOrdersOnlyDraft).
+   *
+   *	[DiscountCodes](ctp:api:type:DiscountCode) are not supported for Recurring Orders.
    *
    *
    */
@@ -1130,6 +1134,8 @@ export interface CartDiscountSetRecurringOrderScopeAction extends ICartDiscountU
   readonly action: 'setRecurringOrderScope'
   /**
    *	Scope of the Cart Discount for Recurring Orders.
+   *
+   *	[DiscountCodes](ctp:api:type:DiscountCode) are not supported for Recurring Orders.
    *
    *
    */

@@ -233,15 +233,11 @@ export type AllocationInterface = (Absolute | Relative) & { __isUnion?: true }
 
 export type AnonymousCartSignInMode = 'MergeWithExistingCustomerCart' | 'UseAsNewActiveCustomerCart'
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface AnyOrder {
     type: RecurringOrderScopeType
     __typename: 'AnyOrder'
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface ApplicableRecurrencePolicies {
     recurrencePolicies: RecurrencePolicy[]
     recurrencePoliciesRef: Reference[]
@@ -592,7 +588,7 @@ export interface AttributeDefinitionResult {
 }
 
 
-/** (https://docs.commercetools.com/api/projects/productTypes#attributetype)[https://docs.commercetools.com/api/projects/productTypes#attributetype] */
+/** [https://docs.commercetools.com/api/projects/productTypes#attributetype](https://docs.commercetools.com/api/projects/productTypes#attributetype) */
 export type AttributeDefinitionType = (BooleanAttributeDefinitionType | DateAttributeDefinitionType | DateTimeAttributeDefinitionType | EnumAttributeDefinitionType | LocalizableEnumAttributeDefinitionType | LocalizableTextAttributeDefinitionType | MoneyAttributeDefinitionType | NestedAttributeDefinitionType | NumberAttributeDefinitionType | ReferenceAttributeDefinitionType | SetAttributeDefinitionType | TextAttributeDefinitionType | TimeAttributeDefinitionType) & { __isUnion?: true }
 
 export interface AttributeGroup {
@@ -1232,7 +1228,6 @@ export interface CartDiscount {
     lastModifiedBy: (Initiator | null)
     name: (Scalars['String'] | null)
     nameAllLocales: LocalizedString[]
-    /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
     recurringOrderScope: RecurringOrderScope
     referenceRefs: Reference[]
     requiresDiscountCode: Scalars['Boolean']
@@ -2648,6 +2643,30 @@ export interface DiscountGroupSortOrderSet {
     __typename: 'DiscountGroupSortOrderSet'
 }
 
+export interface DiscountGroupStoreAdded {
+    discountGroupId: Scalars['String']
+    store: (Store | null)
+    storeRef: KeyReference
+    type: Scalars['String']
+    __typename: 'DiscountGroupStoreAdded'
+}
+
+export interface DiscountGroupStoreRemoved {
+    discountGroupId: Scalars['String']
+    store: (Store | null)
+    storeRef: KeyReference
+    type: Scalars['String']
+    __typename: 'DiscountGroupStoreRemoved'
+}
+
+export interface DiscountGroupStoresSet {
+    discountGroupId: Scalars['String']
+    stores: Store[]
+    storesRef: KeyReference[]
+    type: Scalars['String']
+    __typename: 'DiscountGroupStoresSet'
+}
+
 export interface DiscountOnTotalPrice {
     discountedAmount: BaseMoney
     discountedGrossAmount: (BaseMoney | null)
@@ -3609,7 +3628,7 @@ export interface Message {
     __typename: 'Message'
 }
 
-export type MessagePayload = (ApprovalFlowApproved | ApprovalFlowCompleted | ApprovalFlowCreated | ApprovalFlowRejected | ApprovalRuleApproversSet | ApprovalRuleCreated | ApprovalRuleDescriptionSet | ApprovalRuleKeySet | ApprovalRuleNameSet | ApprovalRulePredicateSet | ApprovalRuleRequestersSet | ApprovalRuleStatusSet | AssociateRoleBuyerAssignableChanged | AssociateRoleCreated | AssociateRoleDeleted | AssociateRoleNameSet | AssociateRolePermissionAdded | AssociateRolePermissionRemoved | AssociateRolePermissionsSet | BusinessUnitAddressAdded | BusinessUnitAddressChanged | BusinessUnitAddressCustomFieldAdded | BusinessUnitAddressCustomFieldChanged | BusinessUnitAddressCustomFieldRemoved | BusinessUnitAddressCustomTypeRemoved | BusinessUnitAddressCustomTypeSet | BusinessUnitAddressRemoved | BusinessUnitApprovalRuleModeChanged | BusinessUnitAssociateAdded | BusinessUnitAssociateChanged | BusinessUnitAssociateModeChanged | BusinessUnitAssociateRemoved | BusinessUnitAssociatesSet | BusinessUnitBillingAddressAdded | BusinessUnitBillingAddressRemoved | BusinessUnitContactEmailSet | BusinessUnitCreated | BusinessUnitCustomFieldAdded | BusinessUnitCustomFieldChanged | BusinessUnitCustomFieldRemoved | BusinessUnitCustomTypeRemoved | BusinessUnitCustomTypeSet | BusinessUnitCustomerGroupAssignmentAdded | BusinessUnitCustomerGroupAssignmentRemoved | BusinessUnitCustomerGroupAssignmentsSet | BusinessUnitDefaultBillingAddressSet | BusinessUnitDefaultShippingAddressSet | BusinessUnitDeleted | BusinessUnitNameChanged | BusinessUnitParentChanged | BusinessUnitShippingAddressAdded | BusinessUnitShippingAddressRemoved | BusinessUnitStatusChanged | BusinessUnitStoreAdded | BusinessUnitStoreModeChanged | BusinessUnitStoreRemoved | BusinessUnitStoresSet | BusinessUnitTopLevelUnitSet | BusinessUnitTypeSet | CartCreated | CartDiscountCreated | CartDiscountDeleted | CartDiscountStoreAdded | CartDiscountStoreRemoved | CartDiscountStoresSet | CartEstimatedDeliverySet | CartFrozen | CartLocked | CartPurchaseOrderNumberSet | CartUnfrozen | CartUnlocked | CategoryCreated | CategorySlugChanged | CustomLineItemStateTransition | CustomerAddressAdded | CustomerAddressChanged | CustomerAddressCustomFieldAdded | CustomerAddressCustomFieldChanged | CustomerAddressCustomFieldRemoved | CustomerAddressCustomTypeRemoved | CustomerAddressCustomTypeSet | CustomerAddressRemoved | CustomerBillingAddressAdded | CustomerBillingAddressRemoved | CustomerCompanyNameSet | CustomerCreated | CustomerCustomFieldAdded | CustomerCustomFieldChanged | CustomerCustomFieldRemoved | CustomerCustomTypeRemoved | CustomerCustomTypeSet | CustomerDateOfBirthSet | CustomerDefaultBillingAddressSet | CustomerDefaultShippingAddressSet | CustomerDeleted | CustomerEmailChanged | CustomerEmailTokenCreated | CustomerEmailVerified | CustomerExternalIdSet | CustomerFirstNameSet | CustomerGroupAssignmentAdded | CustomerGroupAssignmentRemoved | CustomerGroupAssignmentsSet | CustomerGroupCustomFieldAdded | CustomerGroupCustomFieldChanged | CustomerGroupCustomFieldRemoved | CustomerGroupCustomTypeRemoved | CustomerGroupCustomTypeSet | CustomerGroupSet | CustomerLastNameSet | CustomerPasswordTokenCreated | CustomerPasswordUpdated | CustomerShippingAddressAdded | CustomerShippingAddressRemoved | CustomerStoresSet | CustomerTitleSet | DeliveryAdded | DeliveryAddressSet | DeliveryCustomFieldAdded | DeliveryCustomFieldChanged | DeliveryCustomFieldRemoved | DeliveryCustomTypeRemoved | DeliveryCustomTypeSet | DeliveryItemsUpdated | DeliveryRemoved | DiscountCodeCreated | DiscountCodeDeleted | DiscountCodeKeySet | DiscountGroupCreated | DiscountGroupDeleted | DiscountGroupIsActiveSet | DiscountGroupKeySet | DiscountGroupSortOrderSet | InventoryEntryCreated | InventoryEntryDeleted | InventoryEntryOutOfStock | InventoryEntryQuantitySet | InventoryEntryReorderPoint | InventoryEntryReservationExpirationInMinutesSet | InventoryEntrySafetyStock | LineItemStateTransition | OrderBillingAddressSet | OrderBusinessUnitSet | OrderCreated | OrderCreatedFromRecurringOrder | OrderCustomFieldAdded | OrderCustomFieldChanged | OrderCustomFieldRemoved | OrderCustomLineItemAdded | OrderCustomLineItemDiscountSet | OrderCustomLineItemQuantityChanged | OrderCustomLineItemRemoved | OrderCustomTypeRemoved | OrderCustomTypeSet | OrderCustomerEmailSet | OrderCustomerGroupSet | OrderCustomerSet | OrderDeleted | OrderDiscountCodeAdded | OrderDiscountCodeRemoved | OrderDiscountCodeStateSet | OrderDiscountTypeCombinationSet | OrderEditApplied | OrderEstimatedDeliverySet | OrderImported | OrderLineItemAdded | OrderLineItemDiscountSet | OrderLineItemDistributionChannelSet | OrderLineItemRemoved | OrderPaymentAdded | OrderPaymentRemoved | OrderPaymentStateChanged | OrderReturnShipmentStateChanged | OrderShipmentStateChanged | OrderShippingAddressSet | OrderShippingContainerSet | OrderShippingInfoSet | OrderShippingRateInputSet | OrderShippingUpdated | OrderStateChanged | OrderStateTransition | OrderStoreSet | ParcelAddedToDelivery | ParcelItemsUpdated | ParcelMeasurementsUpdated | ParcelRemovedFromDelivery | ParcelTrackingDataUpdated | PaymentCreated | PaymentInteractionAdded | PaymentInterfaceIdSet | PaymentMethodCreated | PaymentMethodCustomFieldAdded | PaymentMethodCustomFieldChanged | PaymentMethodCustomFieldRemoved | PaymentMethodCustomTypeRemoved | PaymentMethodCustomTypeSet | PaymentMethodDefaultSet | PaymentMethodDeleted | PaymentMethodInfoCustomFieldAdded | PaymentMethodInfoCustomFieldChanged | PaymentMethodInfoCustomFieldRemoved | PaymentMethodInfoCustomTypeRemoved | PaymentMethodInfoCustomTypeSet | PaymentMethodInfoInterfaceAccountSet | PaymentMethodInfoInterfaceSet | PaymentMethodInfoMethodSet | PaymentMethodInfoNameSet | PaymentMethodInfoTokenSet | PaymentMethodInterfaceAccountSet | PaymentMethodKeySet | PaymentMethodMethodSet | PaymentMethodNameSet | PaymentMethodPaymentInterfaceSet | PaymentMethodPaymentMethodStatusSet | PaymentStatusInterfaceCodeSet | PaymentStatusStateTransition | PaymentTransactionAdded | PaymentTransactionInterfaceIdSet | PaymentTransactionStateChanged | ProductAddedToCategory | ProductCreated | ProductDeleted | ProductImageAdded | ProductPriceAdded | ProductPriceChanged | ProductPriceCustomFieldAdded | ProductPriceCustomFieldChanged | ProductPriceCustomFieldRemoved | ProductPriceCustomFieldsRemoved | ProductPriceCustomFieldsSet | ProductPriceDiscountsSet | ProductPriceExternalDiscountSet | ProductPriceKeySet | ProductPriceModeSet | ProductPriceRemoved | ProductPricesSet | ProductPublished | ProductRemovedFromCategory | ProductRevertedStagedChanges | ProductSelectionCreated | ProductSelectionDeleted | ProductSelectionProductAdded | ProductSelectionProductExcluded | ProductSelectionProductRemoved | ProductSelectionVariantExclusionChanged | ProductSelectionVariantSelectionChanged | ProductSlugChanged | ProductStateTransition | ProductTailoringCreated | ProductTailoringDeleted | ProductTailoringDescriptionSet | ProductTailoringImageAdded | ProductTailoringImagesSet | ProductTailoringKeySet | ProductTailoringNameSet | ProductTailoringPublished | ProductTailoringSlugSet | ProductTailoringUnpublished | ProductUnpublished | ProductVariantAdded | ProductVariantDeleted | ProductVariantTailoringAdded | ProductVariantTailoringRemoved | PurchaseOrderNumberSet | QuoteCreated | QuoteCustomerChanged | QuoteDeleted | QuoteRenegotiationRequested | QuoteRequestCreated | QuoteRequestCustomerChanged | QuoteRequestDeleted | QuoteRequestStateChanged | QuoteRequestStateTransition | QuoteStateChanged | QuoteStateTransition | RecurringOrderCreated | RecurringOrderCustomFieldAdded | RecurringOrderCustomFieldChanged | RecurringOrderCustomFieldRemoved | RecurringOrderCustomTypeRemoved | RecurringOrderCustomTypeSet | RecurringOrderDeleted | RecurringOrderExpiresAtSet | RecurringOrderFailed | RecurringOrderKeySet | RecurringOrderNowRequested | RecurringOrderScheduleSet | RecurringOrderStartsAtSet | RecurringOrderStateChanged | RecurringOrderStateTransition | ReturnInfoAdded | ReturnInfoSet | ReviewCreated | ReviewRatingSet | ReviewStateTransition | ShippingMethodActiveChanged | ShippingMethodCarrierSet | ShippingMethodCreated | ShippingMethodCustomFieldAdded | ShippingMethodCustomFieldChanged | ShippingMethodCustomFieldRemoved | ShippingMethodCustomTypeRemoved | ShippingMethodCustomTypeSet | ShippingMethodDeleted | ShippingMethodDescriptionSet | ShippingMethodIsDefaultChanged | ShippingMethodKeySet | ShippingMethodLocalizedDescriptionSet | ShippingMethodLocalizedNameSet | ShippingMethodNameChanged | ShippingMethodPredicateSet | ShippingMethodShippingRateAdded | ShippingMethodShippingRateRemoved | ShippingMethodStoreAdded | ShippingMethodStoreRemoved | ShippingMethodStoresSet | ShippingMethodTaxCategoryChanged | ShippingMethodZoneAdded | ShippingMethodZoneRemoved | ShoppingListLineItemAdded | ShoppingListLineItemRemoved | StagedQuoteCreated | StagedQuoteDeleted | StagedQuoteSellerCommentSet | StagedQuoteStateChanged | StagedQuoteStateTransition | StagedQuoteValidToSet | StandalonePriceActiveChanged | StandalonePriceCreated | StandalonePriceDeleted | StandalonePriceDiscountSet | StandalonePriceExternalDiscountSet | StandalonePriceKeySet | StandalonePriceStagedChangesApplied | StandalonePriceStagedChangesRemoved | StandalonePriceTierAdded | StandalonePriceTierRemoved | StandalonePriceTiersSet | StandalonePriceValidFromAndUntilSet | StandalonePriceValidFromSet | StandalonePriceValidUntilSet | StandalonePriceValueChanged | StoreCheckoutUrlTemplateSet | StoreContactUrlSet | StoreCookiePolicyUrlSet | StoreCountriesChanged | StoreCreated | StoreDeleted | StoreDistributionChannelsChanged | StoreFaqUrlSet | StoreImprintUrlSet | StoreLanguagesChanged | StoreNameSet | StoreOrderUrlTemplateSet | StorePrivacyPolicyUrlSet | StoreProductSelectionsChanged | StoreRefundPolicyUrlSet | StoreShippingPolicyUrlSet | StoreSupplyChannelsChanged | StoreTermsOfServiceUrlSet | VariantCreated | VariantDeleted | VariantImageAdded | VariantImagesSet | VariantKeySet | VariantPublished | VariantSkuSet | VariantStagedChangesRemoved | VariantUnpublished) & { __isUnion?: true }
+export type MessagePayload = (ApprovalFlowApproved | ApprovalFlowCompleted | ApprovalFlowCreated | ApprovalFlowRejected | ApprovalRuleApproversSet | ApprovalRuleCreated | ApprovalRuleDescriptionSet | ApprovalRuleKeySet | ApprovalRuleNameSet | ApprovalRulePredicateSet | ApprovalRuleRequestersSet | ApprovalRuleStatusSet | AssociateRoleBuyerAssignableChanged | AssociateRoleCreated | AssociateRoleDeleted | AssociateRoleNameSet | AssociateRolePermissionAdded | AssociateRolePermissionRemoved | AssociateRolePermissionsSet | BusinessUnitAddressAdded | BusinessUnitAddressChanged | BusinessUnitAddressCustomFieldAdded | BusinessUnitAddressCustomFieldChanged | BusinessUnitAddressCustomFieldRemoved | BusinessUnitAddressCustomTypeRemoved | BusinessUnitAddressCustomTypeSet | BusinessUnitAddressRemoved | BusinessUnitApprovalRuleModeChanged | BusinessUnitAssociateAdded | BusinessUnitAssociateChanged | BusinessUnitAssociateModeChanged | BusinessUnitAssociateRemoved | BusinessUnitAssociatesSet | BusinessUnitBillingAddressAdded | BusinessUnitBillingAddressRemoved | BusinessUnitContactEmailSet | BusinessUnitCreated | BusinessUnitCustomFieldAdded | BusinessUnitCustomFieldChanged | BusinessUnitCustomFieldRemoved | BusinessUnitCustomTypeRemoved | BusinessUnitCustomTypeSet | BusinessUnitCustomerGroupAssignmentAdded | BusinessUnitCustomerGroupAssignmentRemoved | BusinessUnitCustomerGroupAssignmentsSet | BusinessUnitDefaultBillingAddressSet | BusinessUnitDefaultShippingAddressSet | BusinessUnitDeleted | BusinessUnitNameChanged | BusinessUnitParentChanged | BusinessUnitShippingAddressAdded | BusinessUnitShippingAddressRemoved | BusinessUnitStatusChanged | BusinessUnitStoreAdded | BusinessUnitStoreModeChanged | BusinessUnitStoreRemoved | BusinessUnitStoresSet | BusinessUnitTopLevelUnitSet | BusinessUnitTypeSet | CartCreated | CartDiscountCreated | CartDiscountDeleted | CartDiscountStoreAdded | CartDiscountStoreRemoved | CartDiscountStoresSet | CartEstimatedDeliverySet | CartFrozen | CartLocked | CartPurchaseOrderNumberSet | CartUnfrozen | CartUnlocked | CategoryCreated | CategorySlugChanged | CustomLineItemStateTransition | CustomerAddressAdded | CustomerAddressChanged | CustomerAddressCustomFieldAdded | CustomerAddressCustomFieldChanged | CustomerAddressCustomFieldRemoved | CustomerAddressCustomTypeRemoved | CustomerAddressCustomTypeSet | CustomerAddressRemoved | CustomerBillingAddressAdded | CustomerBillingAddressRemoved | CustomerCompanyNameSet | CustomerCreated | CustomerCustomFieldAdded | CustomerCustomFieldChanged | CustomerCustomFieldRemoved | CustomerCustomTypeRemoved | CustomerCustomTypeSet | CustomerDateOfBirthSet | CustomerDefaultBillingAddressSet | CustomerDefaultShippingAddressSet | CustomerDeleted | CustomerEmailChanged | CustomerEmailTokenCreated | CustomerEmailVerified | CustomerExternalIdSet | CustomerFirstNameSet | CustomerGroupAssignmentAdded | CustomerGroupAssignmentRemoved | CustomerGroupAssignmentsSet | CustomerGroupCustomFieldAdded | CustomerGroupCustomFieldChanged | CustomerGroupCustomFieldRemoved | CustomerGroupCustomTypeRemoved | CustomerGroupCustomTypeSet | CustomerGroupSet | CustomerLastNameSet | CustomerPasswordTokenCreated | CustomerPasswordUpdated | CustomerShippingAddressAdded | CustomerShippingAddressRemoved | CustomerStoresSet | CustomerTitleSet | DeliveryAdded | DeliveryAddressSet | DeliveryCustomFieldAdded | DeliveryCustomFieldChanged | DeliveryCustomFieldRemoved | DeliveryCustomTypeRemoved | DeliveryCustomTypeSet | DeliveryItemsUpdated | DeliveryRemoved | DiscountCodeCreated | DiscountCodeDeleted | DiscountCodeKeySet | DiscountGroupCreated | DiscountGroupDeleted | DiscountGroupIsActiveSet | DiscountGroupKeySet | DiscountGroupSortOrderSet | DiscountGroupStoreAdded | DiscountGroupStoreRemoved | DiscountGroupStoresSet | InventoryEntryCreated | InventoryEntryDeleted | InventoryEntryOutOfStock | InventoryEntryQuantitySet | InventoryEntryReorderPoint | InventoryEntryReservationExpirationInMinutesSet | InventoryEntrySafetyStock | LineItemStateTransition | OrderBillingAddressSet | OrderBusinessUnitSet | OrderCreated | OrderCreatedFromRecurringOrder | OrderCustomFieldAdded | OrderCustomFieldChanged | OrderCustomFieldRemoved | OrderCustomLineItemAdded | OrderCustomLineItemDiscountSet | OrderCustomLineItemQuantityChanged | OrderCustomLineItemRemoved | OrderCustomTypeRemoved | OrderCustomTypeSet | OrderCustomerEmailSet | OrderCustomerGroupSet | OrderCustomerSet | OrderDeleted | OrderDiscountCodeAdded | OrderDiscountCodeRemoved | OrderDiscountCodeStateSet | OrderDiscountTypeCombinationSet | OrderEditApplied | OrderEstimatedDeliverySet | OrderImported | OrderLineItemAdded | OrderLineItemDiscountSet | OrderLineItemDistributionChannelSet | OrderLineItemRemoved | OrderPaymentAdded | OrderPaymentRemoved | OrderPaymentStateChanged | OrderReturnShipmentStateChanged | OrderShipmentStateChanged | OrderShippingAddressSet | OrderShippingContainerSet | OrderShippingInfoSet | OrderShippingRateInputSet | OrderShippingUpdated | OrderStateChanged | OrderStateTransition | OrderStoreSet | ParcelAddedToDelivery | ParcelItemsUpdated | ParcelMeasurementsUpdated | ParcelRemovedFromDelivery | ParcelTrackingDataUpdated | PaymentCreated | PaymentInteractionAdded | PaymentInterfaceIdSet | PaymentMethodCreated | PaymentMethodCustomFieldAdded | PaymentMethodCustomFieldChanged | PaymentMethodCustomFieldRemoved | PaymentMethodCustomTypeRemoved | PaymentMethodCustomTypeSet | PaymentMethodDefaultSet | PaymentMethodDeleted | PaymentMethodInfoCustomFieldAdded | PaymentMethodInfoCustomFieldChanged | PaymentMethodInfoCustomFieldRemoved | PaymentMethodInfoCustomTypeRemoved | PaymentMethodInfoCustomTypeSet | PaymentMethodInfoInterfaceAccountSet | PaymentMethodInfoInterfaceSet | PaymentMethodInfoMethodSet | PaymentMethodInfoNameSet | PaymentMethodInfoTokenSet | PaymentMethodInterfaceAccountSet | PaymentMethodKeySet | PaymentMethodMethodSet | PaymentMethodNameSet | PaymentMethodPaymentInterfaceSet | PaymentMethodPaymentMethodStatusSet | PaymentStatusInterfaceCodeSet | PaymentStatusStateTransition | PaymentTransactionAdded | PaymentTransactionInterfaceIdSet | PaymentTransactionStateChanged | ProductAddedToCategory | ProductCreated | ProductDeleted | ProductImageAdded | ProductPriceAdded | ProductPriceChanged | ProductPriceCustomFieldAdded | ProductPriceCustomFieldChanged | ProductPriceCustomFieldRemoved | ProductPriceCustomFieldsRemoved | ProductPriceCustomFieldsSet | ProductPriceDiscountsSet | ProductPriceExternalDiscountSet | ProductPriceKeySet | ProductPriceModeSet | ProductPriceRemoved | ProductPricesSet | ProductPublished | ProductRemovedFromCategory | ProductRevertedStagedChanges | ProductSelectionCreated | ProductSelectionDeleted | ProductSelectionProductAdded | ProductSelectionProductExcluded | ProductSelectionProductRemoved | ProductSelectionVariantExclusionChanged | ProductSelectionVariantSelectionChanged | ProductSlugChanged | ProductStateTransition | ProductTailoringCreated | ProductTailoringDeleted | ProductTailoringDescriptionSet | ProductTailoringImageAdded | ProductTailoringImagesSet | ProductTailoringKeySet | ProductTailoringNameSet | ProductTailoringPublished | ProductTailoringSlugSet | ProductTailoringUnpublished | ProductUnpublished | ProductVariantAdded | ProductVariantDeleted | ProductVariantTailoringAdded | ProductVariantTailoringRemoved | PurchaseOrderNumberSet | QuoteCreated | QuoteCustomerChanged | QuoteDeleted | QuoteRenegotiationRequested | QuoteRequestCreated | QuoteRequestCustomerChanged | QuoteRequestDeleted | QuoteRequestStateChanged | QuoteRequestStateTransition | QuoteStateChanged | QuoteStateTransition | RecurringOrderCreated | RecurringOrderCustomFieldAdded | RecurringOrderCustomFieldChanged | RecurringOrderCustomFieldRemoved | RecurringOrderCustomTypeRemoved | RecurringOrderCustomTypeSet | RecurringOrderDeleted | RecurringOrderExpiresAtSet | RecurringOrderFailed | RecurringOrderKeySet | RecurringOrderNowRequested | RecurringOrderScheduleSet | RecurringOrderStartsAtSet | RecurringOrderStateChanged | RecurringOrderStateTransition | ReturnInfoAdded | ReturnInfoSet | ReviewCreated | ReviewRatingSet | ReviewStateTransition | ShippingMethodActiveChanged | ShippingMethodCarrierSet | ShippingMethodCreated | ShippingMethodCustomFieldAdded | ShippingMethodCustomFieldChanged | ShippingMethodCustomFieldRemoved | ShippingMethodCustomTypeRemoved | ShippingMethodCustomTypeSet | ShippingMethodDeleted | ShippingMethodDescriptionSet | ShippingMethodIsDefaultChanged | ShippingMethodKeySet | ShippingMethodLocalizedDescriptionSet | ShippingMethodLocalizedNameSet | ShippingMethodNameChanged | ShippingMethodPredicateSet | ShippingMethodShippingRateAdded | ShippingMethodShippingRateRemoved | ShippingMethodStoreAdded | ShippingMethodStoreRemoved | ShippingMethodStoresSet | ShippingMethodTaxCategoryChanged | ShippingMethodZoneAdded | ShippingMethodZoneRemoved | ShoppingListLineItemAdded | ShoppingListLineItemRemoved | StagedQuoteCreated | StagedQuoteDeleted | StagedQuoteSellerCommentSet | StagedQuoteStateChanged | StagedQuoteStateTransition | StagedQuoteValidToSet | StandalonePriceActiveChanged | StandalonePriceCreated | StandalonePriceDeleted | StandalonePriceDiscountSet | StandalonePriceExternalDiscountSet | StandalonePriceKeySet | StandalonePriceStagedChangesApplied | StandalonePriceStagedChangesRemoved | StandalonePriceTierAdded | StandalonePriceTierRemoved | StandalonePriceTiersSet | StandalonePriceValidFromAndUntilSet | StandalonePriceValidFromSet | StandalonePriceValidUntilSet | StandalonePriceValueChanged | StoreCheckoutUrlTemplateSet | StoreContactUrlSet | StoreCookiePolicyUrlSet | StoreCountriesChanged | StoreCreated | StoreDeleted | StoreDistributionChannelsChanged | StoreFaqUrlSet | StoreImprintUrlSet | StoreLanguagesChanged | StoreNameSet | StoreOrderUrlTemplateSet | StorePrivacyPolicyUrlSet | StoreProductSelectionsChanged | StoreRefundPolicyUrlSet | StoreShippingPolicyUrlSet | StoreSupplyChannelsChanged | StoreTermsOfServiceUrlSet | VariantCreated | VariantDeleted | VariantImageAdded | VariantImagesSet | VariantKeySet | VariantPublished | VariantSkuSet | VariantStagedChangesRemoved | VariantUnpublished) & { __isUnion?: true }
 
 export interface MessageQueryResult {
     count: Scalars['Int']
@@ -3969,8 +3988,6 @@ export interface NestedAttributeDefinitionType {
     __typename: 'NestedAttributeDefinitionType'
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface NonRecurringOrdersOnly {
     type: RecurringOrderScopeType
     __typename: 'NonRecurringOrdersOnly'
@@ -5046,8 +5063,8 @@ export interface ProductDeleted {
 /**
  * A product price can be discounted in two ways:
  * 
- * * with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
- *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+ * * with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+ *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
  * * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
  * 
  * The discounted price is stored in the discounted field of the Product Price.
@@ -5100,7 +5117,7 @@ export interface ProductDiscountQueryResult {
     __typename: 'ProductDiscountQueryResult'
 }
 
-export type ProductDiscountValue = (AbsoluteDiscountValue | ExternalDiscountValue | RelativeDiscountValue) & { __isUnion?: true }
+export type ProductDiscountValue = (AbsoluteDiscountValue | ExternalDiscountValue | FixedPriceDiscountValue | RelativeDiscountValue) & { __isUnion?: true }
 
 export interface ProductImageAdded {
     image: Image
@@ -6647,8 +6664,6 @@ export interface RecurringOrderScheduleSet {
     __typename: 'RecurringOrderScheduleSet'
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export type RecurringOrderScope = (AnyOrder | ApplicableRecurrencePolicies | NonRecurringOrdersOnly | RecurringOrdersOnly) & { __isUnion?: true }
 
 export type RecurringOrderScopeType = 'AnyOrder' | 'ApplicableRecurrencePolicies' | 'NonRecurringOrdersOnly' | 'RecurringOrdersOnly'
@@ -6679,8 +6694,6 @@ export interface RecurringOrderStateTransition {
     __typename: 'RecurringOrderStateTransition'
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface RecurringOrdersOnly {
     type: RecurringOrderScopeType
     __typename: 'RecurringOrdersOnly'
@@ -8842,6 +8855,11 @@ export interface UcpShopperMcpServerConfig {
     currencyCode: Scalars['CurrencyCode']
     distributionChannel: ChannelReference
     inventoryMode: (InventoryMode | null)
+    /**
+     * Response filter the gateway applies to this server's tool results. A shopper
+     * server accepts only `fieldPaths` under `redact` and `drop`.
+     */
+    jsonOutputFiltering: (McpServerJsonOutputFiltering | null)
     locale: Scalars['Locale']
     majorVersion: Scalars['String']
     /**
@@ -9338,7 +9356,7 @@ export interface AddProductTailoringExternalImage {image: ImageInput,sku?: (Scal
 
 export interface AddProductToCategory {category: ResourceIdentifierInput,orderHint?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null)}
 
-export interface AddProductVariant {assets?: (AssetDraftInput[] | null),attributes?: (ProductAttributeInput[] | null),images?: (ImageInput[] | null),key?: (Scalars['String'] | null),prices?: (ProductPriceDataInput[] | null),sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null)}
+export interface AddProductVariant {assets?: (AssetDraftInput[] | null),attributes?: (ProductAttributeInput[] | null),images?: (ImageInput[] | null),key?: (Scalars['String'] | null),prices?: (ProductPriceDataInput[] | null),sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null),taxClass?: (Scalars['String'] | null)}
 
 export interface AddProductVariantTailoring {assets?: (AssetDraftInput[] | null),attributes?: (ProductAttributeInput[] | null),id?: (Scalars['Int'] | null),images?: (ImageInput[] | null),sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null)}
 
@@ -9551,8 +9569,6 @@ export interface AllocationInterfaceGenqlSelection{
     __scalar?: boolean | number
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface AnyOrderGenqlSelection{
     type?: boolean | number
     __typename?: boolean | number
@@ -9561,8 +9577,6 @@ export interface AnyOrderGenqlSelection{
 
 export interface AnyOrderInput {dummy?: (Scalars['String'] | null)}
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface ApplicableRecurrencePoliciesGenqlSelection{
     recurrencePolicies?: RecurrencePolicyGenqlSelection
     recurrencePoliciesRef?: ReferenceGenqlSelection
@@ -10040,7 +10054,7 @@ export interface AttributeDefinitionResultGenqlSelection{
 }
 
 
-/** (https://docs.commercetools.com/api/projects/productTypes#attributetype)[https://docs.commercetools.com/api/projects/productTypes#attributetype] */
+/** [https://docs.commercetools.com/api/projects/productTypes#attributetype](https://docs.commercetools.com/api/projects/productTypes#attributetype) */
 export interface AttributeDefinitionTypeGenqlSelection{
     name?: boolean | number
     on_BooleanAttributeDefinitionType?: BooleanAttributeDefinitionTypeGenqlSelection
@@ -10824,7 +10838,6 @@ export interface CartDiscountGenqlSelection{
     /** String is defined for different locales. This argument specifies the desired locale. */
     locale?: (Scalars['Locale'] | null)} } | boolean | number
     nameAllLocales?: LocalizedStringGenqlSelection
-    /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
     recurringOrderScope?: RecurringOrderScopeGenqlSelection
     referenceRefs?: ReferenceGenqlSelection
     requiresDiscountCode?: boolean | number
@@ -10952,9 +10965,7 @@ export interface CartDiscountTotalPriceTargetGenqlSelection{
 
 export interface CartDiscountTotalPriceTargetInput {dummy?: (Scalars['String'] | null)}
 
-export interface CartDiscountUpdateAction {addStore?: (AddCartDiscountStore | null),changeCartPredicate?: (ChangeCartDiscountCartPredicate | null),changeIsActive?: (ChangeCartDiscountIsActive | null),changeName?: (ChangeCartDiscountName | null),changeRequiresDiscountCode?: (ChangeCartDiscountRequiresDiscountCode | null),changeSortOrder?: (ChangeCartDiscountSortOrder | null),changeStackingMode?: (ChangeCartDiscountStackingMode | null),changeTarget?: (ChangeCartDiscountTarget | null),changeValue?: (ChangeCartDiscountValue | null),removeStore?: (RemoveCartDiscountStore | null),setCustomField?: (SetCartDiscountCustomField | null),setCustomType?: (SetCartDiscountCustomType | null),setDescription?: (SetCartDiscountDescription | null),setDiscountGroup?: (SetCartDiscountDiscountGroup | null),setKey?: (SetCartDiscountKey | null),
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
-setRecurringOrderScope?: (SetCartDiscountRecurringOrderScope | null),setStores?: (SetCartDiscountStores | null),setValidFrom?: (SetCartDiscountValidFrom | null),setValidFromAndUntil?: (SetCartDiscountValidFromAndUntil | null),setValidUntil?: (SetCartDiscountValidUntil | null)}
+export interface CartDiscountUpdateAction {addStore?: (AddCartDiscountStore | null),changeCartPredicate?: (ChangeCartDiscountCartPredicate | null),changeIsActive?: (ChangeCartDiscountIsActive | null),changeName?: (ChangeCartDiscountName | null),changeRequiresDiscountCode?: (ChangeCartDiscountRequiresDiscountCode | null),changeSortOrder?: (ChangeCartDiscountSortOrder | null),changeStackingMode?: (ChangeCartDiscountStackingMode | null),changeTarget?: (ChangeCartDiscountTarget | null),changeValue?: (ChangeCartDiscountValue | null),removeStore?: (RemoveCartDiscountStore | null),setCustomField?: (SetCartDiscountCustomField | null),setCustomType?: (SetCartDiscountCustomType | null),setDescription?: (SetCartDiscountDescription | null),setDiscountGroup?: (SetCartDiscountDiscountGroup | null),setKey?: (SetCartDiscountKey | null),setRecurringOrderScope?: (SetCartDiscountRecurringOrderScope | null),setStores?: (SetCartDiscountStores | null),setValidFrom?: (SetCartDiscountValidFrom | null),setValidFromAndUntil?: (SetCartDiscountValidFromAndUntil | null),setValidUntil?: (SetCartDiscountValidUntil | null)}
 
 export interface CartDiscountValueGenqlSelection{
     type?: boolean | number
@@ -13051,6 +13062,33 @@ export interface DiscountGroupSortOrderSetGenqlSelection{
     __scalar?: boolean | number
 }
 
+export interface DiscountGroupStoreAddedGenqlSelection{
+    discountGroupId?: boolean | number
+    store?: StoreGenqlSelection
+    storeRef?: KeyReferenceGenqlSelection
+    type?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+export interface DiscountGroupStoreRemovedGenqlSelection{
+    discountGroupId?: boolean | number
+    store?: StoreGenqlSelection
+    storeRef?: KeyReferenceGenqlSelection
+    type?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+export interface DiscountGroupStoresSetGenqlSelection{
+    discountGroupId?: boolean | number
+    stores?: StoreGenqlSelection
+    storesRef?: KeyReferenceGenqlSelection
+    type?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
 export interface DiscountGroupUpdateAction {setDescription?: (SetDiscountGroupDescription | null),setIsActive?: (SetDiscountGroupIsActive | null),setKey?: (SetDiscountGroupKey | null),setName?: (SetDiscountGroupName | null),setSortOrder?: (SetDiscountGroupSortOrder | null)}
 
 export interface DiscountOnTotalPriceGenqlSelection{
@@ -14147,7 +14185,7 @@ export interface LineItemDraftOutputGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface LineItemImportDraft {custom?: (CustomFieldsDraft | null),distributionChannel?: (ResourceIdentifierInput | null),inventoryMode?: (InventoryMode | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],price: ProductPriceDataInput,productId?: (Scalars['String'] | null),quantity: Scalars['Long'],shippingDetails?: (ItemShippingDetailsDraft | null),state?: (ItemStateDraftType[] | null),supplyChannel?: (ResourceIdentifierInput | null),taxRate?: (TaxRateInput | null),taxedPrice?: (TaxedPriceDraft | null),variant: ProductVariantImportDraft}
+export interface LineItemImportDraft {custom?: (CustomFieldsDraft | null),distributionChannel?: (ResourceIdentifierInput | null),inventoryMode?: (InventoryMode | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],price: ProductPriceDataInput,priceMode?: (LineItemPriceMode | null),productId?: (Scalars['String'] | null),quantity: Scalars['Long'],shippingDetails?: (ItemShippingDetailsDraft | null),state?: (ItemStateDraftType[] | null),supplyChannel?: (ResourceIdentifierInput | null),taxRate?: (TaxRateInput | null),taxedPrice?: (TaxedPriceDraft | null),totalPrice?: (MoneyInput | null),variant: ProductVariantImportDraft}
 
 
 /** The RecurrenceInfo returned in a LineItem */
@@ -14711,6 +14749,9 @@ export interface MessagePayloadGenqlSelection{
     on_DiscountGroupIsActiveSet?: DiscountGroupIsActiveSetGenqlSelection
     on_DiscountGroupKeySet?: DiscountGroupKeySetGenqlSelection
     on_DiscountGroupSortOrderSet?: DiscountGroupSortOrderSetGenqlSelection
+    on_DiscountGroupStoreAdded?: DiscountGroupStoreAddedGenqlSelection
+    on_DiscountGroupStoreRemoved?: DiscountGroupStoreRemovedGenqlSelection
+    on_DiscountGroupStoresSet?: DiscountGroupStoresSetGenqlSelection
     on_InventoryEntryCreated?: InventoryEntryCreatedGenqlSelection
     on_InventoryEntryDeleted?: InventoryEntryDeletedGenqlSelection
     on_InventoryEntryOutOfStock?: InventoryEntryOutOfStockGenqlSelection
@@ -15890,8 +15931,6 @@ export interface NestedAttributeDefinitionTypeGenqlSelection{
     __scalar?: boolean | number
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface NonRecurringOrdersOnlyGenqlSelection{
     type?: boolean | number
     __typename?: boolean | number
@@ -17345,8 +17384,8 @@ export interface ProductDeletedGenqlSelection{
 /**
  * A product price can be discounted in two ways:
  * 
- * * with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
- *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+ * * with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+ *   A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
  * * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
  * 
  * The discounted price is stored in the discounted field of the Product Price.
@@ -17442,12 +17481,13 @@ export interface ProductDiscountValueGenqlSelection{
     type?: boolean | number
     on_AbsoluteDiscountValue?: AbsoluteDiscountValueGenqlSelection
     on_ExternalDiscountValue?: ExternalDiscountValueGenqlSelection
+    on_FixedPriceDiscountValue?: FixedPriceDiscountValueGenqlSelection
     on_RelativeDiscountValue?: RelativeDiscountValueGenqlSelection
     __typename?: boolean | number
     __scalar?: boolean | number
 }
 
-export interface ProductDiscountValueInput {absolute?: (AbsoluteDiscountValueInput | null),external?: (ExternalDiscountValueInput | null),relative?: (RelativeDiscountValueInput | null)}
+export interface ProductDiscountValueInput {absolute?: (AbsoluteDiscountValueInput | null),external?: (ExternalDiscountValueInput | null),fixed?: (FixedPriceDiscountValueInput | null),relative?: (RelativeDiscountValueInput | null)}
 
 export interface ProductDraft {attributes?: (ProductAttributeInput[] | null),categories?: (ResourceIdentifierInput[] | null),categoryOrderHints?: (CategoryOrderHintInput[] | null),description?: (LocalizedStringItemInputType[] | null),key?: (Scalars['String'] | null),masterVariant?: (ProductVariantInput | null),metaDescription?: (LocalizedStringItemInputType[] | null),metaKeywords?: (LocalizedStringItemInputType[] | null),metaTitle?: (LocalizedStringItemInputType[] | null),name: LocalizedStringItemInputType[],priceMode?: (PriceMode | null),productType: ResourceIdentifierInput,publish?: (Scalars['Boolean'] | null),searchKeywords?: (SearchKeywordInput[] | null),slug: LocalizedStringItemInputType[],state?: (ResourceIdentifierInput | null),taxCategory?: (ResourceIdentifierInput | null),variants?: (ProductVariantInput[] | null)}
 
@@ -18517,7 +18557,7 @@ export interface ProductUnpublishedGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface ProductUpdateAction {addAsset?: (AddProductAsset | null),addExternalImage?: (AddProductExternalImage | null),addPrice?: (AddProductPrice | null),addToCategory?: (AddProductToCategory | null),addVariant?: (AddProductVariant | null),changeAssetName?: (ChangeProductAssetName | null),changeAssetOrder?: (ChangeProductAssetOrder | null),changeImageLabel?: (ChangeProductImageLabel | null),changeMasterVariant?: (ChangeProductMasterVariant | null),changeName?: (ChangeProductName | null),changePrice?: (ChangeProductPrice | null),changeSlug?: (ChangeProductSlug | null),moveImageToPosition?: (MoveProductImageToPosition | null),publish?: (PublishProduct | null),removeAsset?: (RemoveProductAsset | null),removeFromCategory?: (RemoveProductFromCategory | null),removeImage?: (RemoveProductImage | null),removePrice?: (RemoveProductPrice | null),removeVariant?: (RemoveProductVariant | null),revertStagedChanges?: (RevertStagedChanges | null),revertStagedVariantChanges?: (RevertStagedVariantChanges | null),setAssetCustomField?: (SetProductAssetCustomField | null),setAssetCustomType?: (SetProductAssetCustomType | null),setAssetDescription?: (SetProductAssetDescription | null),setAssetKey?: (SetProductAssetKey | null),setAssetSources?: (SetProductAssetSources | null),setAssetTags?: (SetProductAssetTags | null),setAttribute?: (SetProductAttribute | null),setAttributeInAllVariants?: (SetProductAttributeInAllVariants | null),setCategoryOrderHint?: (SetProductCategoryOrderHint | null),setDefaultVariant?: (SetProductDefaultVariant | null),setDescription?: (SetProductDescription | null),setDiscountedPrice?: (SetProductDiscountedPrice | null),setImageLabel?: (SetProductImageLabel | null),setKey?: (SetProductKey | null),setMetaAttributes?: (SetProductMetaAttributes | null),setMetaDescription?: (SetProductMetaDescription | null),setMetaKeywords?: (SetProductMetaKeywords | null),setMetaTitle?: (SetProductMetaTitle | null),setPriceKey?: (SetProductPriceKey | null),setPriceMode?: (SetProductPriceMode | null),setPrices?: (SetProductPrices | null),setProductAttribute?: (ProductLevelAttributeInput | null),setProductPriceCustomField?: (SetProductPriceCustomField | null),setProductPriceCustomType?: (SetProductPriceCustomType | null),setProductVariantKey?: (SetProductVariantKey | null),setSearchKeywords?: (SetSearchKeywords | null),setSku?: (SetProductSku | null),setTaxCategory?: (SetProductTaxCategory | null),transitionState?: (TransitionProductState | null),unpublish?: (UnpublishProduct | null)}
+export interface ProductUpdateAction {addAsset?: (AddProductAsset | null),addExternalImage?: (AddProductExternalImage | null),addPrice?: (AddProductPrice | null),addToCategory?: (AddProductToCategory | null),addVariant?: (AddProductVariant | null),changeAssetName?: (ChangeProductAssetName | null),changeAssetOrder?: (ChangeProductAssetOrder | null),changeImageLabel?: (ChangeProductImageLabel | null),changeMasterVariant?: (ChangeProductMasterVariant | null),changeName?: (ChangeProductName | null),changePrice?: (ChangeProductPrice | null),changeSlug?: (ChangeProductSlug | null),moveImageToPosition?: (MoveProductImageToPosition | null),publish?: (PublishProduct | null),removeAsset?: (RemoveProductAsset | null),removeFromCategory?: (RemoveProductFromCategory | null),removeImage?: (RemoveProductImage | null),removePrice?: (RemoveProductPrice | null),removeVariant?: (RemoveProductVariant | null),revertStagedChanges?: (RevertStagedChanges | null),revertStagedVariantChanges?: (RevertStagedVariantChanges | null),setAssetCustomField?: (SetProductAssetCustomField | null),setAssetCustomType?: (SetProductAssetCustomType | null),setAssetDescription?: (SetProductAssetDescription | null),setAssetKey?: (SetProductAssetKey | null),setAssetSources?: (SetProductAssetSources | null),setAssetTags?: (SetProductAssetTags | null),setAttribute?: (SetProductAttribute | null),setAttributeInAllVariants?: (SetProductAttributeInAllVariants | null),setCategoryOrderHint?: (SetProductCategoryOrderHint | null),setDefaultVariant?: (SetProductDefaultVariant | null),setDescription?: (SetProductDescription | null),setDiscountedPrice?: (SetProductDiscountedPrice | null),setImageLabel?: (SetProductImageLabel | null),setKey?: (SetProductKey | null),setMetaAttributes?: (SetProductMetaAttributes | null),setMetaDescription?: (SetProductMetaDescription | null),setMetaKeywords?: (SetProductMetaKeywords | null),setMetaTitle?: (SetProductMetaTitle | null),setPriceKey?: (SetProductPriceKey | null),setPriceMode?: (SetProductPriceMode | null),setPrices?: (SetProductPrices | null),setProductAttribute?: (ProductLevelAttributeInput | null),setProductPriceCustomField?: (SetProductPriceCustomField | null),setProductPriceCustomType?: (SetProductPriceCustomType | null),setProductVariantKey?: (SetProductVariantKey | null),setProductVariantTaxClass?: (SetProductVariantTaxClass | null),setSearchKeywords?: (SetSearchKeywords | null),setSku?: (SetProductSku | null),setTaxCategory?: (SetProductTaxCategory | null),setTaxClass?: (SetProductTaxClass | null),transitionState?: (TransitionProductState | null),unpublish?: (UnpublishProduct | null)}
 
 export interface ProductVariantGenqlSelection{
     /** Returns all recurrence prices based on the price selection rules. */
@@ -19729,8 +19769,6 @@ export interface RecurringOrderScheduleSetGenqlSelection{
     __scalar?: boolean | number
 }
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface RecurringOrderScopeGenqlSelection{
     type?: boolean | number
     on_AnyOrder?: AnyOrderGenqlSelection
@@ -19774,8 +19812,6 @@ export interface RecurringOrderStateTransitionGenqlSelection{
 
 export interface RecurringOrderUpdateAction {requestOrderNow?: (RequestRecurringOrderNow | null),setCustomField?: (SetRecurringOrderCustomField | null),setCustomType?: (SetRecurringOrderCustomType | null),setExpiresAt?: (SetRecurringOrderExpiresAt | null),setKey?: (SetRecurringOrderKey | null),setOrderSkipConfiguration?: (SetRecurringOrderOrderSkipConfiguration | null),setRecurringOrderState?: (SetRecurringOrderState | null),setSchedule?: (SetRecurringOrderSchedule | null),setStartsAt?: (SetRecurringOrderStartsAt | null),transitionState?: (TransitionRecurringOrderState | null)}
 
-
-/** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 export interface RecurringOrdersOnlyGenqlSelection{
     type?: boolean | number
     __typename?: boolean | number
@@ -21214,7 +21250,11 @@ export interface SetProductTailoringSlug {slug?: (LocalizedStringItemInputType[]
 
 export interface SetProductTaxCategory {taxCategory?: (ResourceIdentifierInput | null)}
 
+export interface SetProductTaxClass {taxClass?: (Scalars['String'] | null)}
+
 export interface SetProductVariantKey {key?: (Scalars['String'] | null),sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null),variantId?: (Scalars['Int'] | null)}
+
+export interface SetProductVariantTaxClass {sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null),taxClass?: (Scalars['String'] | null),variantId?: (Scalars['Int'] | null)}
 
 export interface SetProjectSettingsDiscountsConfiguration {discountsConfiguration: DiscountsConfigurationInput}
 
@@ -22108,6 +22148,8 @@ export interface SetVariantImages {images?: (ImageInput[] | null),staged?: (Scal
 export interface SetVariantKey {key?: (Scalars['String'] | null)}
 
 export interface SetVariantSku {sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null)}
+
+export interface SetVariantTaxClass {staged?: (Scalars['Boolean'] | null),taxClass?: (Scalars['String'] | null)}
 
 export interface SetZoneDescription {description?: (Scalars['String'] | null)}
 
@@ -23913,6 +23955,11 @@ export interface UcpShopperMcpServerConfigGenqlSelection{
     currencyCode?: boolean | number
     distributionChannel?: ChannelReferenceGenqlSelection
     inventoryMode?: boolean | number
+    /**
+     * Response filter the gateway applies to this server's tool results. A shopper
+     * server accepts only `fieldPaths` under `redact` and `drop`.
+     */
+    jsonOutputFiltering?: McpServerJsonOutputFilteringGenqlSelection
     locale?: boolean | number
     majorVersion?: boolean | number
     /**
@@ -23934,10 +23981,17 @@ export interface UcpShopperMcpServerConfigGenqlSelection{
 
 /**
  * Draft for a shopper-facing UCP MCP server. Mirrors the shared fields of
- * `CommerceMcpServerConfigDraft` without the response-shaping options the
- * skeleton does not yet support.
+ * `CommerceMcpServerConfigDraft` except `toolOutputFormatting`, which a shopper
+ * server does not offer.
  */
-export interface UcpShopperMcpServerConfigDraft {country: Scalars['Country'],currencyCode: Scalars['CurrencyCode'],distributionChannel: ChannelReferenceInput,inventoryMode?: (InventoryMode | null),locale: Scalars['Locale'],majorVersion: Scalars['String'],
+export interface UcpShopperMcpServerConfigDraft {country: Scalars['Country'],currencyCode: Scalars['CurrencyCode'],distributionChannel: ChannelReferenceInput,inventoryMode?: (InventoryMode | null),
+/**
+ * Checked on save against the catalog tool responses. Only `fieldPaths` are
+ * accepted, under `redact` and `drop`, each starting at `products` or
+ * `product`. A path that matches nothing, or that leaves a response invalid
+ * UCP, is rejected.
+ */
+jsonOutputFiltering?: (McpServerJsonOutputFilteringInput | null),locale: Scalars['Locale'],majorVersion: Scalars['String'],
 /** Defaults to false when omitted. */
 requireStockForChannel?: (Scalars['Boolean'] | null),store: StoreKeyReferenceInput,supplyChannel: ChannelReferenceInput,toolCustomizations?: (ToolCustomizationDraft[] | null),tools: Scalars['String'][]}
 
@@ -24263,7 +24317,7 @@ export interface VariantUnpublishedGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface VariantUpdateAction {addAsset?: (AddVariantAsset | null),addExternalImage?: (AddVariantExternalImage | null),changeAssetName?: (ChangeVariantAssetName | null),changeAssetOrder?: (ChangeVariantAssetOrder | null),moveImageToPosition?: (MoveImageToPosition | null),publish?: (PublishVariant | null),removeAsset?: (RemoveVariantAsset | null),removeImage?: (RemoveVariantImage | null),removeStagedChanges?: (RemoveStagedChanges | null),setAssetCustomField?: (SetVariantAssetCustomField | null),setAssetCustomType?: (SetVariantAssetCustomType | null),setAssetDescription?: (SetVariantAssetDescription | null),setAssetKey?: (SetVariantAssetKey | null),setAssetSources?: (SetVariantAssetSources | null),setAssetTags?: (SetVariantAssetTags | null),setAssets?: (SetVariantAssets | null),setAttribute?: (SetVariantAttribute | null),setAttributes?: (SetVariantAttributes | null),setImageLabel?: (SetVariantImageLabel | null),setImages?: (SetVariantImages | null),setKey?: (SetVariantKey | null),setSku?: (SetVariantSku | null),unpublish?: (UnpublishVariant | null)}
+export interface VariantUpdateAction {addAsset?: (AddVariantAsset | null),addExternalImage?: (AddVariantExternalImage | null),changeAssetName?: (ChangeVariantAssetName | null),changeAssetOrder?: (ChangeVariantAssetOrder | null),moveImageToPosition?: (MoveImageToPosition | null),publish?: (PublishVariant | null),removeAsset?: (RemoveVariantAsset | null),removeImage?: (RemoveVariantImage | null),removeStagedChanges?: (RemoveStagedChanges | null),setAssetCustomField?: (SetVariantAssetCustomField | null),setAssetCustomType?: (SetVariantAssetCustomType | null),setAssetDescription?: (SetVariantAssetDescription | null),setAssetKey?: (SetVariantAssetKey | null),setAssetSources?: (SetVariantAssetSources | null),setAssetTags?: (SetVariantAssetTags | null),setAssets?: (SetVariantAssets | null),setAttribute?: (SetVariantAttribute | null),setAttributes?: (SetVariantAttributes | null),setImageLabel?: (SetVariantImageLabel | null),setImages?: (SetVariantImages | null),setKey?: (SetVariantKey | null),setSku?: (SetVariantSku | null),setTaxClass?: (SetVariantTaxClass | null),unpublish?: (UnpublishVariant | null)}
 
 
 /** Versioned object have an ID and version and modification. Every update of this object changes it's version. */
@@ -26906,6 +26960,30 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
+    const DiscountGroupStoreAdded_possibleTypes: string[] = ['DiscountGroupStoreAdded']
+    export const isDiscountGroupStoreAdded = (obj?: { __typename?: any } | null): obj is DiscountGroupStoreAdded => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isDiscountGroupStoreAdded"')
+      return DiscountGroupStoreAdded_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const DiscountGroupStoreRemoved_possibleTypes: string[] = ['DiscountGroupStoreRemoved']
+    export const isDiscountGroupStoreRemoved = (obj?: { __typename?: any } | null): obj is DiscountGroupStoreRemoved => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isDiscountGroupStoreRemoved"')
+      return DiscountGroupStoreRemoved_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const DiscountGroupStoresSet_possibleTypes: string[] = ['DiscountGroupStoresSet']
+    export const isDiscountGroupStoresSet = (obj?: { __typename?: any } | null): obj is DiscountGroupStoresSet => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isDiscountGroupStoresSet"')
+      return DiscountGroupStoresSet_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
     const DiscountOnTotalPrice_possibleTypes: string[] = ['DiscountOnTotalPrice']
     export const isDiscountOnTotalPrice = (obj?: { __typename?: any } | null): obj is DiscountOnTotalPrice => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isDiscountOnTotalPrice"')
@@ -27762,7 +27840,7 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
-    const MessagePayload_possibleTypes: string[] = ['ApprovalFlowApproved','ApprovalFlowCompleted','ApprovalFlowCreated','ApprovalFlowRejected','ApprovalRuleApproversSet','ApprovalRuleCreated','ApprovalRuleDescriptionSet','ApprovalRuleKeySet','ApprovalRuleNameSet','ApprovalRulePredicateSet','ApprovalRuleRequestersSet','ApprovalRuleStatusSet','AssociateRoleBuyerAssignableChanged','AssociateRoleCreated','AssociateRoleDeleted','AssociateRoleNameSet','AssociateRolePermissionAdded','AssociateRolePermissionRemoved','AssociateRolePermissionsSet','BusinessUnitAddressAdded','BusinessUnitAddressChanged','BusinessUnitAddressCustomFieldAdded','BusinessUnitAddressCustomFieldChanged','BusinessUnitAddressCustomFieldRemoved','BusinessUnitAddressCustomTypeRemoved','BusinessUnitAddressCustomTypeSet','BusinessUnitAddressRemoved','BusinessUnitApprovalRuleModeChanged','BusinessUnitAssociateAdded','BusinessUnitAssociateChanged','BusinessUnitAssociateModeChanged','BusinessUnitAssociateRemoved','BusinessUnitAssociatesSet','BusinessUnitBillingAddressAdded','BusinessUnitBillingAddressRemoved','BusinessUnitContactEmailSet','BusinessUnitCreated','BusinessUnitCustomFieldAdded','BusinessUnitCustomFieldChanged','BusinessUnitCustomFieldRemoved','BusinessUnitCustomTypeRemoved','BusinessUnitCustomTypeSet','BusinessUnitCustomerGroupAssignmentAdded','BusinessUnitCustomerGroupAssignmentRemoved','BusinessUnitCustomerGroupAssignmentsSet','BusinessUnitDefaultBillingAddressSet','BusinessUnitDefaultShippingAddressSet','BusinessUnitDeleted','BusinessUnitNameChanged','BusinessUnitParentChanged','BusinessUnitShippingAddressAdded','BusinessUnitShippingAddressRemoved','BusinessUnitStatusChanged','BusinessUnitStoreAdded','BusinessUnitStoreModeChanged','BusinessUnitStoreRemoved','BusinessUnitStoresSet','BusinessUnitTopLevelUnitSet','BusinessUnitTypeSet','CartCreated','CartDiscountCreated','CartDiscountDeleted','CartDiscountStoreAdded','CartDiscountStoreRemoved','CartDiscountStoresSet','CartEstimatedDeliverySet','CartFrozen','CartLocked','CartPurchaseOrderNumberSet','CartUnfrozen','CartUnlocked','CategoryCreated','CategorySlugChanged','CustomLineItemStateTransition','CustomerAddressAdded','CustomerAddressChanged','CustomerAddressCustomFieldAdded','CustomerAddressCustomFieldChanged','CustomerAddressCustomFieldRemoved','CustomerAddressCustomTypeRemoved','CustomerAddressCustomTypeSet','CustomerAddressRemoved','CustomerBillingAddressAdded','CustomerBillingAddressRemoved','CustomerCompanyNameSet','CustomerCreated','CustomerCustomFieldAdded','CustomerCustomFieldChanged','CustomerCustomFieldRemoved','CustomerCustomTypeRemoved','CustomerCustomTypeSet','CustomerDateOfBirthSet','CustomerDefaultBillingAddressSet','CustomerDefaultShippingAddressSet','CustomerDeleted','CustomerEmailChanged','CustomerEmailTokenCreated','CustomerEmailVerified','CustomerExternalIdSet','CustomerFirstNameSet','CustomerGroupAssignmentAdded','CustomerGroupAssignmentRemoved','CustomerGroupAssignmentsSet','CustomerGroupCustomFieldAdded','CustomerGroupCustomFieldChanged','CustomerGroupCustomFieldRemoved','CustomerGroupCustomTypeRemoved','CustomerGroupCustomTypeSet','CustomerGroupSet','CustomerLastNameSet','CustomerPasswordTokenCreated','CustomerPasswordUpdated','CustomerShippingAddressAdded','CustomerShippingAddressRemoved','CustomerStoresSet','CustomerTitleSet','DeliveryAdded','DeliveryAddressSet','DeliveryCustomFieldAdded','DeliveryCustomFieldChanged','DeliveryCustomFieldRemoved','DeliveryCustomTypeRemoved','DeliveryCustomTypeSet','DeliveryItemsUpdated','DeliveryRemoved','DiscountCodeCreated','DiscountCodeDeleted','DiscountCodeKeySet','DiscountGroupCreated','DiscountGroupDeleted','DiscountGroupIsActiveSet','DiscountGroupKeySet','DiscountGroupSortOrderSet','InventoryEntryCreated','InventoryEntryDeleted','InventoryEntryOutOfStock','InventoryEntryQuantitySet','InventoryEntryReorderPoint','InventoryEntryReservationExpirationInMinutesSet','InventoryEntrySafetyStock','LineItemStateTransition','OrderBillingAddressSet','OrderBusinessUnitSet','OrderCreated','OrderCreatedFromRecurringOrder','OrderCustomFieldAdded','OrderCustomFieldChanged','OrderCustomFieldRemoved','OrderCustomLineItemAdded','OrderCustomLineItemDiscountSet','OrderCustomLineItemQuantityChanged','OrderCustomLineItemRemoved','OrderCustomTypeRemoved','OrderCustomTypeSet','OrderCustomerEmailSet','OrderCustomerGroupSet','OrderCustomerSet','OrderDeleted','OrderDiscountCodeAdded','OrderDiscountCodeRemoved','OrderDiscountCodeStateSet','OrderDiscountTypeCombinationSet','OrderEditApplied','OrderEstimatedDeliverySet','OrderImported','OrderLineItemAdded','OrderLineItemDiscountSet','OrderLineItemDistributionChannelSet','OrderLineItemRemoved','OrderPaymentAdded','OrderPaymentRemoved','OrderPaymentStateChanged','OrderReturnShipmentStateChanged','OrderShipmentStateChanged','OrderShippingAddressSet','OrderShippingContainerSet','OrderShippingInfoSet','OrderShippingRateInputSet','OrderShippingUpdated','OrderStateChanged','OrderStateTransition','OrderStoreSet','ParcelAddedToDelivery','ParcelItemsUpdated','ParcelMeasurementsUpdated','ParcelRemovedFromDelivery','ParcelTrackingDataUpdated','PaymentCreated','PaymentInteractionAdded','PaymentInterfaceIdSet','PaymentMethodCreated','PaymentMethodCustomFieldAdded','PaymentMethodCustomFieldChanged','PaymentMethodCustomFieldRemoved','PaymentMethodCustomTypeRemoved','PaymentMethodCustomTypeSet','PaymentMethodDefaultSet','PaymentMethodDeleted','PaymentMethodInfoCustomFieldAdded','PaymentMethodInfoCustomFieldChanged','PaymentMethodInfoCustomFieldRemoved','PaymentMethodInfoCustomTypeRemoved','PaymentMethodInfoCustomTypeSet','PaymentMethodInfoInterfaceAccountSet','PaymentMethodInfoInterfaceSet','PaymentMethodInfoMethodSet','PaymentMethodInfoNameSet','PaymentMethodInfoTokenSet','PaymentMethodInterfaceAccountSet','PaymentMethodKeySet','PaymentMethodMethodSet','PaymentMethodNameSet','PaymentMethodPaymentInterfaceSet','PaymentMethodPaymentMethodStatusSet','PaymentStatusInterfaceCodeSet','PaymentStatusStateTransition','PaymentTransactionAdded','PaymentTransactionInterfaceIdSet','PaymentTransactionStateChanged','ProductAddedToCategory','ProductCreated','ProductDeleted','ProductImageAdded','ProductPriceAdded','ProductPriceChanged','ProductPriceCustomFieldAdded','ProductPriceCustomFieldChanged','ProductPriceCustomFieldRemoved','ProductPriceCustomFieldsRemoved','ProductPriceCustomFieldsSet','ProductPriceDiscountsSet','ProductPriceExternalDiscountSet','ProductPriceKeySet','ProductPriceModeSet','ProductPriceRemoved','ProductPricesSet','ProductPublished','ProductRemovedFromCategory','ProductRevertedStagedChanges','ProductSelectionCreated','ProductSelectionDeleted','ProductSelectionProductAdded','ProductSelectionProductExcluded','ProductSelectionProductRemoved','ProductSelectionVariantExclusionChanged','ProductSelectionVariantSelectionChanged','ProductSlugChanged','ProductStateTransition','ProductTailoringCreated','ProductTailoringDeleted','ProductTailoringDescriptionSet','ProductTailoringImageAdded','ProductTailoringImagesSet','ProductTailoringKeySet','ProductTailoringNameSet','ProductTailoringPublished','ProductTailoringSlugSet','ProductTailoringUnpublished','ProductUnpublished','ProductVariantAdded','ProductVariantDeleted','ProductVariantTailoringAdded','ProductVariantTailoringRemoved','PurchaseOrderNumberSet','QuoteCreated','QuoteCustomerChanged','QuoteDeleted','QuoteRenegotiationRequested','QuoteRequestCreated','QuoteRequestCustomerChanged','QuoteRequestDeleted','QuoteRequestStateChanged','QuoteRequestStateTransition','QuoteStateChanged','QuoteStateTransition','RecurringOrderCreated','RecurringOrderCustomFieldAdded','RecurringOrderCustomFieldChanged','RecurringOrderCustomFieldRemoved','RecurringOrderCustomTypeRemoved','RecurringOrderCustomTypeSet','RecurringOrderDeleted','RecurringOrderExpiresAtSet','RecurringOrderFailed','RecurringOrderKeySet','RecurringOrderNowRequested','RecurringOrderScheduleSet','RecurringOrderStartsAtSet','RecurringOrderStateChanged','RecurringOrderStateTransition','ReturnInfoAdded','ReturnInfoSet','ReviewCreated','ReviewRatingSet','ReviewStateTransition','ShippingMethodActiveChanged','ShippingMethodCarrierSet','ShippingMethodCreated','ShippingMethodCustomFieldAdded','ShippingMethodCustomFieldChanged','ShippingMethodCustomFieldRemoved','ShippingMethodCustomTypeRemoved','ShippingMethodCustomTypeSet','ShippingMethodDeleted','ShippingMethodDescriptionSet','ShippingMethodIsDefaultChanged','ShippingMethodKeySet','ShippingMethodLocalizedDescriptionSet','ShippingMethodLocalizedNameSet','ShippingMethodNameChanged','ShippingMethodPredicateSet','ShippingMethodShippingRateAdded','ShippingMethodShippingRateRemoved','ShippingMethodStoreAdded','ShippingMethodStoreRemoved','ShippingMethodStoresSet','ShippingMethodTaxCategoryChanged','ShippingMethodZoneAdded','ShippingMethodZoneRemoved','ShoppingListLineItemAdded','ShoppingListLineItemRemoved','StagedQuoteCreated','StagedQuoteDeleted','StagedQuoteSellerCommentSet','StagedQuoteStateChanged','StagedQuoteStateTransition','StagedQuoteValidToSet','StandalonePriceActiveChanged','StandalonePriceCreated','StandalonePriceDeleted','StandalonePriceDiscountSet','StandalonePriceExternalDiscountSet','StandalonePriceKeySet','StandalonePriceStagedChangesApplied','StandalonePriceStagedChangesRemoved','StandalonePriceTierAdded','StandalonePriceTierRemoved','StandalonePriceTiersSet','StandalonePriceValidFromAndUntilSet','StandalonePriceValidFromSet','StandalonePriceValidUntilSet','StandalonePriceValueChanged','StoreCheckoutUrlTemplateSet','StoreContactUrlSet','StoreCookiePolicyUrlSet','StoreCountriesChanged','StoreCreated','StoreDeleted','StoreDistributionChannelsChanged','StoreFaqUrlSet','StoreImprintUrlSet','StoreLanguagesChanged','StoreNameSet','StoreOrderUrlTemplateSet','StorePrivacyPolicyUrlSet','StoreProductSelectionsChanged','StoreRefundPolicyUrlSet','StoreShippingPolicyUrlSet','StoreSupplyChannelsChanged','StoreTermsOfServiceUrlSet','VariantCreated','VariantDeleted','VariantImageAdded','VariantImagesSet','VariantKeySet','VariantPublished','VariantSkuSet','VariantStagedChangesRemoved','VariantUnpublished']
+    const MessagePayload_possibleTypes: string[] = ['ApprovalFlowApproved','ApprovalFlowCompleted','ApprovalFlowCreated','ApprovalFlowRejected','ApprovalRuleApproversSet','ApprovalRuleCreated','ApprovalRuleDescriptionSet','ApprovalRuleKeySet','ApprovalRuleNameSet','ApprovalRulePredicateSet','ApprovalRuleRequestersSet','ApprovalRuleStatusSet','AssociateRoleBuyerAssignableChanged','AssociateRoleCreated','AssociateRoleDeleted','AssociateRoleNameSet','AssociateRolePermissionAdded','AssociateRolePermissionRemoved','AssociateRolePermissionsSet','BusinessUnitAddressAdded','BusinessUnitAddressChanged','BusinessUnitAddressCustomFieldAdded','BusinessUnitAddressCustomFieldChanged','BusinessUnitAddressCustomFieldRemoved','BusinessUnitAddressCustomTypeRemoved','BusinessUnitAddressCustomTypeSet','BusinessUnitAddressRemoved','BusinessUnitApprovalRuleModeChanged','BusinessUnitAssociateAdded','BusinessUnitAssociateChanged','BusinessUnitAssociateModeChanged','BusinessUnitAssociateRemoved','BusinessUnitAssociatesSet','BusinessUnitBillingAddressAdded','BusinessUnitBillingAddressRemoved','BusinessUnitContactEmailSet','BusinessUnitCreated','BusinessUnitCustomFieldAdded','BusinessUnitCustomFieldChanged','BusinessUnitCustomFieldRemoved','BusinessUnitCustomTypeRemoved','BusinessUnitCustomTypeSet','BusinessUnitCustomerGroupAssignmentAdded','BusinessUnitCustomerGroupAssignmentRemoved','BusinessUnitCustomerGroupAssignmentsSet','BusinessUnitDefaultBillingAddressSet','BusinessUnitDefaultShippingAddressSet','BusinessUnitDeleted','BusinessUnitNameChanged','BusinessUnitParentChanged','BusinessUnitShippingAddressAdded','BusinessUnitShippingAddressRemoved','BusinessUnitStatusChanged','BusinessUnitStoreAdded','BusinessUnitStoreModeChanged','BusinessUnitStoreRemoved','BusinessUnitStoresSet','BusinessUnitTopLevelUnitSet','BusinessUnitTypeSet','CartCreated','CartDiscountCreated','CartDiscountDeleted','CartDiscountStoreAdded','CartDiscountStoreRemoved','CartDiscountStoresSet','CartEstimatedDeliverySet','CartFrozen','CartLocked','CartPurchaseOrderNumberSet','CartUnfrozen','CartUnlocked','CategoryCreated','CategorySlugChanged','CustomLineItemStateTransition','CustomerAddressAdded','CustomerAddressChanged','CustomerAddressCustomFieldAdded','CustomerAddressCustomFieldChanged','CustomerAddressCustomFieldRemoved','CustomerAddressCustomTypeRemoved','CustomerAddressCustomTypeSet','CustomerAddressRemoved','CustomerBillingAddressAdded','CustomerBillingAddressRemoved','CustomerCompanyNameSet','CustomerCreated','CustomerCustomFieldAdded','CustomerCustomFieldChanged','CustomerCustomFieldRemoved','CustomerCustomTypeRemoved','CustomerCustomTypeSet','CustomerDateOfBirthSet','CustomerDefaultBillingAddressSet','CustomerDefaultShippingAddressSet','CustomerDeleted','CustomerEmailChanged','CustomerEmailTokenCreated','CustomerEmailVerified','CustomerExternalIdSet','CustomerFirstNameSet','CustomerGroupAssignmentAdded','CustomerGroupAssignmentRemoved','CustomerGroupAssignmentsSet','CustomerGroupCustomFieldAdded','CustomerGroupCustomFieldChanged','CustomerGroupCustomFieldRemoved','CustomerGroupCustomTypeRemoved','CustomerGroupCustomTypeSet','CustomerGroupSet','CustomerLastNameSet','CustomerPasswordTokenCreated','CustomerPasswordUpdated','CustomerShippingAddressAdded','CustomerShippingAddressRemoved','CustomerStoresSet','CustomerTitleSet','DeliveryAdded','DeliveryAddressSet','DeliveryCustomFieldAdded','DeliveryCustomFieldChanged','DeliveryCustomFieldRemoved','DeliveryCustomTypeRemoved','DeliveryCustomTypeSet','DeliveryItemsUpdated','DeliveryRemoved','DiscountCodeCreated','DiscountCodeDeleted','DiscountCodeKeySet','DiscountGroupCreated','DiscountGroupDeleted','DiscountGroupIsActiveSet','DiscountGroupKeySet','DiscountGroupSortOrderSet','DiscountGroupStoreAdded','DiscountGroupStoreRemoved','DiscountGroupStoresSet','InventoryEntryCreated','InventoryEntryDeleted','InventoryEntryOutOfStock','InventoryEntryQuantitySet','InventoryEntryReorderPoint','InventoryEntryReservationExpirationInMinutesSet','InventoryEntrySafetyStock','LineItemStateTransition','OrderBillingAddressSet','OrderBusinessUnitSet','OrderCreated','OrderCreatedFromRecurringOrder','OrderCustomFieldAdded','OrderCustomFieldChanged','OrderCustomFieldRemoved','OrderCustomLineItemAdded','OrderCustomLineItemDiscountSet','OrderCustomLineItemQuantityChanged','OrderCustomLineItemRemoved','OrderCustomTypeRemoved','OrderCustomTypeSet','OrderCustomerEmailSet','OrderCustomerGroupSet','OrderCustomerSet','OrderDeleted','OrderDiscountCodeAdded','OrderDiscountCodeRemoved','OrderDiscountCodeStateSet','OrderDiscountTypeCombinationSet','OrderEditApplied','OrderEstimatedDeliverySet','OrderImported','OrderLineItemAdded','OrderLineItemDiscountSet','OrderLineItemDistributionChannelSet','OrderLineItemRemoved','OrderPaymentAdded','OrderPaymentRemoved','OrderPaymentStateChanged','OrderReturnShipmentStateChanged','OrderShipmentStateChanged','OrderShippingAddressSet','OrderShippingContainerSet','OrderShippingInfoSet','OrderShippingRateInputSet','OrderShippingUpdated','OrderStateChanged','OrderStateTransition','OrderStoreSet','ParcelAddedToDelivery','ParcelItemsUpdated','ParcelMeasurementsUpdated','ParcelRemovedFromDelivery','ParcelTrackingDataUpdated','PaymentCreated','PaymentInteractionAdded','PaymentInterfaceIdSet','PaymentMethodCreated','PaymentMethodCustomFieldAdded','PaymentMethodCustomFieldChanged','PaymentMethodCustomFieldRemoved','PaymentMethodCustomTypeRemoved','PaymentMethodCustomTypeSet','PaymentMethodDefaultSet','PaymentMethodDeleted','PaymentMethodInfoCustomFieldAdded','PaymentMethodInfoCustomFieldChanged','PaymentMethodInfoCustomFieldRemoved','PaymentMethodInfoCustomTypeRemoved','PaymentMethodInfoCustomTypeSet','PaymentMethodInfoInterfaceAccountSet','PaymentMethodInfoInterfaceSet','PaymentMethodInfoMethodSet','PaymentMethodInfoNameSet','PaymentMethodInfoTokenSet','PaymentMethodInterfaceAccountSet','PaymentMethodKeySet','PaymentMethodMethodSet','PaymentMethodNameSet','PaymentMethodPaymentInterfaceSet','PaymentMethodPaymentMethodStatusSet','PaymentStatusInterfaceCodeSet','PaymentStatusStateTransition','PaymentTransactionAdded','PaymentTransactionInterfaceIdSet','PaymentTransactionStateChanged','ProductAddedToCategory','ProductCreated','ProductDeleted','ProductImageAdded','ProductPriceAdded','ProductPriceChanged','ProductPriceCustomFieldAdded','ProductPriceCustomFieldChanged','ProductPriceCustomFieldRemoved','ProductPriceCustomFieldsRemoved','ProductPriceCustomFieldsSet','ProductPriceDiscountsSet','ProductPriceExternalDiscountSet','ProductPriceKeySet','ProductPriceModeSet','ProductPriceRemoved','ProductPricesSet','ProductPublished','ProductRemovedFromCategory','ProductRevertedStagedChanges','ProductSelectionCreated','ProductSelectionDeleted','ProductSelectionProductAdded','ProductSelectionProductExcluded','ProductSelectionProductRemoved','ProductSelectionVariantExclusionChanged','ProductSelectionVariantSelectionChanged','ProductSlugChanged','ProductStateTransition','ProductTailoringCreated','ProductTailoringDeleted','ProductTailoringDescriptionSet','ProductTailoringImageAdded','ProductTailoringImagesSet','ProductTailoringKeySet','ProductTailoringNameSet','ProductTailoringPublished','ProductTailoringSlugSet','ProductTailoringUnpublished','ProductUnpublished','ProductVariantAdded','ProductVariantDeleted','ProductVariantTailoringAdded','ProductVariantTailoringRemoved','PurchaseOrderNumberSet','QuoteCreated','QuoteCustomerChanged','QuoteDeleted','QuoteRenegotiationRequested','QuoteRequestCreated','QuoteRequestCustomerChanged','QuoteRequestDeleted','QuoteRequestStateChanged','QuoteRequestStateTransition','QuoteStateChanged','QuoteStateTransition','RecurringOrderCreated','RecurringOrderCustomFieldAdded','RecurringOrderCustomFieldChanged','RecurringOrderCustomFieldRemoved','RecurringOrderCustomTypeRemoved','RecurringOrderCustomTypeSet','RecurringOrderDeleted','RecurringOrderExpiresAtSet','RecurringOrderFailed','RecurringOrderKeySet','RecurringOrderNowRequested','RecurringOrderScheduleSet','RecurringOrderStartsAtSet','RecurringOrderStateChanged','RecurringOrderStateTransition','ReturnInfoAdded','ReturnInfoSet','ReviewCreated','ReviewRatingSet','ReviewStateTransition','ShippingMethodActiveChanged','ShippingMethodCarrierSet','ShippingMethodCreated','ShippingMethodCustomFieldAdded','ShippingMethodCustomFieldChanged','ShippingMethodCustomFieldRemoved','ShippingMethodCustomTypeRemoved','ShippingMethodCustomTypeSet','ShippingMethodDeleted','ShippingMethodDescriptionSet','ShippingMethodIsDefaultChanged','ShippingMethodKeySet','ShippingMethodLocalizedDescriptionSet','ShippingMethodLocalizedNameSet','ShippingMethodNameChanged','ShippingMethodPredicateSet','ShippingMethodShippingRateAdded','ShippingMethodShippingRateRemoved','ShippingMethodStoreAdded','ShippingMethodStoreRemoved','ShippingMethodStoresSet','ShippingMethodTaxCategoryChanged','ShippingMethodZoneAdded','ShippingMethodZoneRemoved','ShoppingListLineItemAdded','ShoppingListLineItemRemoved','StagedQuoteCreated','StagedQuoteDeleted','StagedQuoteSellerCommentSet','StagedQuoteStateChanged','StagedQuoteStateTransition','StagedQuoteValidToSet','StandalonePriceActiveChanged','StandalonePriceCreated','StandalonePriceDeleted','StandalonePriceDiscountSet','StandalonePriceExternalDiscountSet','StandalonePriceKeySet','StandalonePriceStagedChangesApplied','StandalonePriceStagedChangesRemoved','StandalonePriceTierAdded','StandalonePriceTierRemoved','StandalonePriceTiersSet','StandalonePriceValidFromAndUntilSet','StandalonePriceValidFromSet','StandalonePriceValidUntilSet','StandalonePriceValueChanged','StoreCheckoutUrlTemplateSet','StoreContactUrlSet','StoreCookiePolicyUrlSet','StoreCountriesChanged','StoreCreated','StoreDeleted','StoreDistributionChannelsChanged','StoreFaqUrlSet','StoreImprintUrlSet','StoreLanguagesChanged','StoreNameSet','StoreOrderUrlTemplateSet','StorePrivacyPolicyUrlSet','StoreProductSelectionsChanged','StoreRefundPolicyUrlSet','StoreShippingPolicyUrlSet','StoreSupplyChannelsChanged','StoreTermsOfServiceUrlSet','VariantCreated','VariantDeleted','VariantImageAdded','VariantImagesSet','VariantKeySet','VariantPublished','VariantSkuSet','VariantStagedChangesRemoved','VariantUnpublished']
     export const isMessagePayload = (obj?: { __typename?: any } | null): obj is MessagePayload => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isMessagePayload"')
       return MessagePayload_possibleTypes.includes(obj.__typename)
@@ -28930,7 +29008,7 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
-    const ProductDiscountValue_possibleTypes: string[] = ['AbsoluteDiscountValue','ExternalDiscountValue','RelativeDiscountValue']
+    const ProductDiscountValue_possibleTypes: string[] = ['AbsoluteDiscountValue','ExternalDiscountValue','FixedPriceDiscountValue','RelativeDiscountValue']
     export const isProductDiscountValue = (obj?: { __typename?: any } | null): obj is ProductDiscountValue => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isProductDiscountValue"')
       return ProductDiscountValue_possibleTypes.includes(obj.__typename)

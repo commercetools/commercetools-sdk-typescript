@@ -24,6 +24,7 @@ export class ByProjectKeyProductsSearchRequestBuilder {
   /**
    *	If indexing is in progress or if Product Search is inactive, an [ObjectNotFound](ctp:api:type:ObjectNotFoundError) error is returned.
    *	If inactive, you can [reactivate](/api/storefront-search-apis-overview#activate-the-product-search-api) it.
+   *	If the request uses a Search feature that is not enabled for the Project, a [SearchFeatureNotEnabled](ctp:api:type:SearchFeatureNotEnabledError) error is returned.
    *
    */
   public post(methodArgs: {

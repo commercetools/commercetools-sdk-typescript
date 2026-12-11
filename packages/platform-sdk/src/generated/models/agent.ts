@@ -178,7 +178,7 @@ export interface AgentMissingShoppingListNameError extends IErrorObject {
   readonly message: string
 }
 /**
- *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or files.
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or file.
  *
  */
 export interface AgentNoLineItemsExtractedError extends IErrorObject {
@@ -220,6 +220,45 @@ export interface AgentProductSearchNotEnabledError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when requested Products are not available in the bound Store. No entity is created.
+ *
+ */
+export interface AgentProductsNotAvailableError extends IErrorObject {
+  readonly code: 'ProductsNotAvailable'
+  [key: string]: any
+  /**
+   *	Plain text description of the error.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	SKUs that are not available in the bound Store, with the requested Products that resolved to each SKU. Empty if commercetools does not name the SKU.
+   *
+   *
+   */
+  readonly unavailableProducts: AgentUnavailableProduct[]
+}
+/**
+ *	Returned when Intake creates a [ShoppingList](ctp:api:type:ShoppingList) without some of the requested Products because they are not available in the bound Store. The omitted Products are excluded from the created ShoppingList.
+ *
+ */
+export interface AgentProductsNotAvailableWarning extends IWarningObject {
+  readonly code: 'ProductsNotAvailable'
+  /**
+   *	Plain text description of the omitted Products.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	SKUs that are not available in the bound Store, with the requested Products that resolved to each SKU.
+   *
+   *
+   */
+  readonly unavailableProducts: AgentUnavailableProduct[]
+}
+/**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when none of the requested products could be matched to the catalog.
  *
  */
@@ -232,9 +271,17 @@ export interface AgentProductsNotFoundError extends IErrorObject {
    *
    */
   readonly message: string
+  /**
+   *	Products that Intake could not match or skipped, with their identifiers. Empty if the source list had no lines.
+   *
+   *
+   */
+  readonly unresolvedProducts: AgentUnresolvedProduct[]
 }
 /**
- *	Returned when one or more Products referenced in an Intake [API request](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) could not be matched to the catalog or are unavailable in the bound Store. The omitted Products are excluded from the created entity.
+ *	Returned when one or more Products referenced in an Intake [API request](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) could not be matched to the catalog. The omitted Products are excluded from the created entity.
+ *
+ *	Until the `products` field is removed, this warning is also returned when all Products resolve but some are not available in the bound Store. In this case, `unresolvedProducts` is empty. For details about the unavailable Products, see [AgentProductsNotAvailableWarning](ctp:api:type:AgentProductsNotAvailableWarning).
  *
  */
 export interface AgentProductsNotFoundWarning extends IWarningObject {
@@ -246,11 +293,11 @@ export interface AgentProductsNotFoundWarning extends IWarningObject {
    */
   readonly message: string
   /**
-   *	Identifiers of the Products that could not be matched to the catalog or are unavailable in the bound Store, as they appeared in the input.
+   *	Products that Intake could not match or skipped, with their identifiers. Doesn't include Products that are not available in the bound Store. Empty if the warning is returned only for unavailable Products.
    *
    *
    */
-  readonly products: string[]
+  readonly unresolvedProducts: AgentUnresolvedProduct[]
 }
 /**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when the underlying [Cart](ctp:api:type:Cart) was created but the [QuoteRequest](ctp:api:type:QuoteRequest) could not be created from it, for example because the Cart has no verified Customer.
@@ -298,7 +345,7 @@ export interface AgentResponsesErrorResponse extends ErrorResponse {
   readonly threadId?: string
 }
 /**
- *	`multipart/form-data` body for a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when files are attached. The JSON fields go in the `payload` part; files go in `files` parts.
+ *	`multipart/form-data` body for a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when a file is attached. The JSON fields go in the `payload` part, and the file goes in a `files` part.
  *
  */
 export interface AgentResponsesMultipartRequest {
@@ -309,7 +356,7 @@ export interface AgentResponsesMultipartRequest {
    */
   readonly payload: AgentResponsesPayload
   /**
-   *	Supporting files. Repeat this part for each file. Maximum of 3 files, 20 MB each. Allowed content types: `application/pdf`, `text/plain`, `text/csv`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `message/rfc822`, `text/markdown`, `text/html`.
+   *	Supporting file. Only one file is allowed per request, up to 20 MB, or 7 MB for an image. Allowed content types: `application/pdf`, `text/plain`, `text/csv`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `message/rfc822`, `text/markdown`, `text/html`, `image/png`, `image/jpeg`, `image/webp`.
    *
    *
    */
@@ -328,7 +375,7 @@ export enum AgentResponsesOutputTypeValues {
 export type AgentResponsesOutputType =
   'Cart' | 'QuoteRequest' | 'ShoppingList' | (string & {})
 /**
- *	Structured fields for the `payload` part of a `multipart/form-data` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is optional when files are attached or `shoppingList` is set.
+ *	Structured fields for the `payload` part of a `multipart/form-data` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is optional when a file is attached or `shoppingList` is set.
  *
  *	For an `application/json` request, use [AgentResponsesRequest](ctp:api:type:AgentResponsesRequest) instead.
  *
@@ -369,7 +416,7 @@ export interface AgentResponsesPayload {
    *
    *	If the Shopping List can't be read, a [ShoppingListUnresolved](ctp:api:type:AgentShoppingListUnresolvedError) error is returned.
    *
-   *	If files are attached, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
+   *	If a file is attached, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
    *
    *	If `outputType` is `ShoppingList`, an [InvalidField](ctp:api:type:InvalidFieldError) error is returned.
    *
@@ -380,7 +427,7 @@ export interface AgentResponsesPayload {
 /**
  *	JSON body for an `application/json` [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request to Intake. `prompt` is required unless `shoppingList` is set.
  *
- *	To attach files, send a `multipart/form-data` request with an [AgentResponsesPayload](ctp:api:type:AgentResponsesPayload) as the `payload` part.
+ *	To attach a file, send a `multipart/form-data` request with an [AgentResponsesPayload](ctp:api:type:AgentResponsesPayload) as the `payload` part.
  *
  */
 export interface AgentResponsesRequest {
@@ -611,6 +658,63 @@ export interface AgentStoreUnresolvedError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	A SKU that is not available in the bound Store, with the requested Products that resolved to it.
+ *
+ */
+export interface AgentUnavailableProduct {
+  /**
+   *	SKU that is not available in the bound Store.
+   *
+   *
+   */
+  readonly sku: string
+  /**
+   *	Requested Products that resolved to the SKU, as they appeared in the input.
+   *
+   *
+   */
+  readonly products: string[]
+}
+/**
+ *	A requested Product that Intake omitted, with its identifiers. If `reason` is present, Intake skipped the line before searching, so the entry isn't a failed catalog search.
+ *
+ */
+export interface AgentUnresolvedProduct {
+  /**
+   *	The requested Product, as it appeared in the input.
+   *
+   *
+   */
+  readonly product: string
+  /**
+   *	Identifiers associated with the requested Product. The array can be empty.
+   *
+   *	If `reason` is set, Intake skipped the line without searching, and the array contains the SKU of the line, if it has one. Otherwise, Intake sends each identifier to Product Search as free text without classifying it, or uses the search term if no identifier is available.
+   *
+   *
+   */
+  readonly identifiers: string[]
+  /**
+   *	Reason why Intake skipped the line before searching. Omitted if Intake searched for the Product.
+   *
+   *
+   */
+  readonly reason?: AgentUnresolvedProductReason
+}
+/**
+ *	Reason why Intake skipped a line before searching for its Product. Only applies to lines skipped when Intake creates a Cart or QuoteRequest from a ShoppingList.
+ *
+ */
+export enum AgentUnresolvedProductReasonValues {
+  Deactivated = 'Deactivated',
+  NoSku = 'NoSku',
+  TextLineItem = 'TextLineItem',
+  Unpriced = 'Unpriced',
+}
+
+export type AgentUnresolvedProductReason =
+  'Deactivated' | 'NoSku' | 'TextLineItem' | 'Unpriced' | (string & {})
+/**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when the customer is associated with multiple [Business Units](ctp:api:type:BusinessUnit) and none could be automatically selected. To resolve this error, specify an explicit `businessUnit` reference in the request.
  *
  */
@@ -691,7 +795,7 @@ export interface GraphQLAgentMissingShoppingListNameError extends IGraphQLErrorO
   [key: string]: any
 }
 /**
- *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or files.
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or file.
  *
  */
 export interface GraphQLAgentNoLineItemsExtractedError extends IGraphQLErrorObject {

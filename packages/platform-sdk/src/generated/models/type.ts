@@ -327,12 +327,11 @@ export enum ResourceTypeIdValues {
   PaymentInterfaceInteraction = 'payment-interface-interaction',
   PaymentMethod = 'payment-method',
   PaymentMethodInfo = 'payment-method-info',
+  ProductDiscount = 'product-discount',
   ProductPrice = 'product-price',
   ProductSelection = 'product-selection',
-  ProductTailoring = 'product-tailoring',
   Quote = 'quote',
   RecurringOrder = 'recurring-order',
-  Reservation = 'reservation',
   Review = 'review',
   Shipping = 'shipping',
   ShippingMethod = 'shipping-method',
@@ -368,12 +367,11 @@ export type ResourceTypeId =
   | 'payment-interface-interaction'
   | 'payment-method'
   | 'payment-method-info'
+  | 'product-discount'
   | 'product-price'
   | 'product-selection'
-  | 'product-tailoring'
   | 'quote'
   | 'recurring-order'
-  | 'reservation'
   | 'review'
   | 'shipping'
   | 'shipping-method'
