@@ -795,7 +795,7 @@ export interface GraphQLAgentMissingShoppingListNameError extends IGraphQLErrorO
   [key: string]: any
 }
 /**
- *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or files.
+ *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when no Line Items could be extracted from the provided `prompt` or file.
  *
  */
 export interface GraphQLAgentNoLineItemsExtractedError extends IGraphQLErrorObject {
