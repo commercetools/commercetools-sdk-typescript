@@ -1228,6 +1228,7 @@ export interface CartDiscount {
     lastModifiedBy: (Initiator | null)
     name: (Scalars['String'] | null)
     nameAllLocales: LocalizedString[]
+    participateInBestDealSelection: Scalars['Boolean']
     recurringOrderScope: RecurringOrderScope
     referenceRefs: Reference[]
     requiresDiscountCode: Scalars['Boolean']
@@ -10838,6 +10839,7 @@ export interface CartDiscountGenqlSelection{
     /** String is defined for different locales. This argument specifies the desired locale. */
     locale?: (Scalars['Locale'] | null)} } | boolean | number
     nameAllLocales?: LocalizedStringGenqlSelection
+    participateInBestDealSelection?: boolean | number
     recurringOrderScope?: RecurringOrderScopeGenqlSelection
     referenceRefs?: ReferenceGenqlSelection
     requiresDiscountCode?: boolean | number
@@ -10867,7 +10869,7 @@ export interface CartDiscountDeletedGenqlSelection{
     __scalar?: boolean | number
 }
 
-export interface CartDiscountDraft {cartPredicate: Scalars['String'],custom?: (CustomFieldsDraft | null),description?: (LocalizedStringItemInputType[] | null),discountGroup?: (ResourceIdentifierInput | null),isActive?: (Scalars['Boolean'] | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],recurringOrderScope?: (RecurringOrderScopeInput | null),requiresDiscountCode?: (Scalars['Boolean'] | null),sortOrder?: (Scalars['String'] | null),stackingMode?: (StackingMode | null),stores?: (ResourceIdentifierInput[] | null),target?: (CartDiscountTargetInput | null),validFrom?: (Scalars['DateTime'] | null),validUntil?: (Scalars['DateTime'] | null),value: CartDiscountValueInput}
+export interface CartDiscountDraft {cartPredicate: Scalars['String'],custom?: (CustomFieldsDraft | null),description?: (LocalizedStringItemInputType[] | null),discountGroup?: (ResourceIdentifierInput | null),isActive?: (Scalars['Boolean'] | null),key?: (Scalars['String'] | null),name: LocalizedStringItemInputType[],participateInBestDealSelection?: (Scalars['Boolean'] | null),recurringOrderScope?: (RecurringOrderScopeInput | null),requiresDiscountCode?: (Scalars['Boolean'] | null),sortOrder?: (Scalars['String'] | null),stackingMode?: (StackingMode | null),stores?: (ResourceIdentifierInput[] | null),target?: (CartDiscountTargetInput | null),validFrom?: (Scalars['DateTime'] | null),validUntil?: (Scalars['DateTime'] | null),value: CartDiscountValueInput}
 
 export interface CartDiscountLimitWithCurrentGenqlSelection{
     current?: boolean | number
@@ -10965,7 +10967,7 @@ export interface CartDiscountTotalPriceTargetGenqlSelection{
 
 export interface CartDiscountTotalPriceTargetInput {dummy?: (Scalars['String'] | null)}
 
-export interface CartDiscountUpdateAction {addStore?: (AddCartDiscountStore | null),changeCartPredicate?: (ChangeCartDiscountCartPredicate | null),changeIsActive?: (ChangeCartDiscountIsActive | null),changeName?: (ChangeCartDiscountName | null),changeRequiresDiscountCode?: (ChangeCartDiscountRequiresDiscountCode | null),changeSortOrder?: (ChangeCartDiscountSortOrder | null),changeStackingMode?: (ChangeCartDiscountStackingMode | null),changeTarget?: (ChangeCartDiscountTarget | null),changeValue?: (ChangeCartDiscountValue | null),removeStore?: (RemoveCartDiscountStore | null),setCustomField?: (SetCartDiscountCustomField | null),setCustomType?: (SetCartDiscountCustomType | null),setDescription?: (SetCartDiscountDescription | null),setDiscountGroup?: (SetCartDiscountDiscountGroup | null),setKey?: (SetCartDiscountKey | null),setRecurringOrderScope?: (SetCartDiscountRecurringOrderScope | null),setStores?: (SetCartDiscountStores | null),setValidFrom?: (SetCartDiscountValidFrom | null),setValidFromAndUntil?: (SetCartDiscountValidFromAndUntil | null),setValidUntil?: (SetCartDiscountValidUntil | null)}
+export interface CartDiscountUpdateAction {addStore?: (AddCartDiscountStore | null),changeCartPredicate?: (ChangeCartDiscountCartPredicate | null),changeIsActive?: (ChangeCartDiscountIsActive | null),changeName?: (ChangeCartDiscountName | null),changeRequiresDiscountCode?: (ChangeCartDiscountRequiresDiscountCode | null),changeSortOrder?: (ChangeCartDiscountSortOrder | null),changeStackingMode?: (ChangeCartDiscountStackingMode | null),changeTarget?: (ChangeCartDiscountTarget | null),changeValue?: (ChangeCartDiscountValue | null),removeStore?: (RemoveCartDiscountStore | null),setCustomField?: (SetCartDiscountCustomField | null),setCustomType?: (SetCartDiscountCustomType | null),setDescription?: (SetCartDiscountDescription | null),setDiscountGroup?: (SetCartDiscountDiscountGroup | null),setKey?: (SetCartDiscountKey | null),setParticipateInBestDealSelection?: (SetCartDiscountParticipateInBestDealSelection | null),setRecurringOrderScope?: (SetCartDiscountRecurringOrderScope | null),setStores?: (SetCartDiscountStores | null),setValidFrom?: (SetCartDiscountValidFrom | null),setValidFromAndUntil?: (SetCartDiscountValidFromAndUntil | null),setValidUntil?: (SetCartDiscountValidUntil | null)}
 
 export interface CartDiscountValueGenqlSelection{
     type?: boolean | number
@@ -20683,6 +20685,8 @@ export interface SetCartDiscountDescription {description?: (LocalizedStringItemI
 export interface SetCartDiscountDiscountGroup {discountGroup?: (ResourceIdentifierInput | null),sortOrder?: (Scalars['String'] | null)}
 
 export interface SetCartDiscountKey {key?: (Scalars['String'] | null)}
+
+export interface SetCartDiscountParticipateInBestDealSelection {participateInBestDealSelection: Scalars['Boolean']}
 
 export interface SetCartDiscountRecurringOrderScope {recurringOrderScope?: (RecurringOrderScopeInput | null)}
 

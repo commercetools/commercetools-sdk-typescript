@@ -2160,6 +2160,7 @@ type CartDiscount implements ReferenceExpandable & Versioned {
     locale: Locale
   ): String
   nameAllLocales: [LocalizedString!]!
+  participateInBestDealSelection: Boolean!
   recurringOrderScope: RecurringOrderScope!
   referenceRefs: [Reference!]!
   requiresDiscountCode: Boolean!
@@ -2191,6 +2192,7 @@ input CartDiscountDraft {
   isActive: Boolean = true
   key: String
   name: [LocalizedStringItemInputType!]!
+  participateInBestDealSelection: Boolean = true
   recurringOrderScope: RecurringOrderScopeInput
   requiresDiscountCode: Boolean = false
   sortOrder: String
@@ -2304,6 +2306,7 @@ input CartDiscountUpdateAction {
   setDescription: SetCartDiscountDescription
   setDiscountGroup: SetCartDiscountDiscountGroup
   setKey: SetCartDiscountKey
+  setParticipateInBestDealSelection: SetCartDiscountParticipateInBestDealSelection
   setRecurringOrderScope: SetCartDiscountRecurringOrderScope
   setStores: SetCartDiscountStores
   setValidFrom: SetCartDiscountValidFrom
@@ -15284,6 +15287,10 @@ input SetCartDiscountDiscountGroup {
 
 input SetCartDiscountKey {
   key: String
+}
+
+input SetCartDiscountParticipateInBestDealSelection {
+  participateInBestDealSelection: Boolean!
 }
 
 input SetCartDiscountRecurringOrderScope {
