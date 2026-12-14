@@ -61,6 +61,73 @@ export interface AgentBusinessUnitUnresolvedError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	Label of a Custom Field, keyed by the field name. Fields without a label are omitted.
+ *
+ */
+export interface AgentCustomFieldLabels {
+  [key: string]: string
+}
+/**
+ *	Returned when the Intake configuration omits a required field of the Type, so Intake did not set that Type. The Cart, Quote Request, or Shopping List is still created.
+ *
+ *	This happens when a required field was added to the Type after the Intake configuration was saved, or when a required field has a type Intake cannot extract.
+ *
+ */
+export interface AgentCustomFieldsMisconfiguredWarning extends IWarningObject {
+  readonly code: 'CustomFieldsMisconfigured'
+  /**
+   *	Plain text description of the Type that was not set.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	`key` of the [Type](ctp:api:type:Type) that was not set.
+   *
+   *
+   */
+  readonly typeName: string
+  /**
+   *	Names of the required fields missing from the Intake configuration, or required fields Intake cannot extract.
+   *
+   *
+   */
+  readonly fields: string[]
+}
+/**
+ *	Returned when Intake creates a Cart, Quote Request, or Shopping List and one or more configured Custom Fields on the Cart or Shopping List have no value.
+ *
+ *	`fields` lists those field names. Line Item fields are not included. When Intake did not set the Cart or Shopping List Type because a required field was missing, `fields` lists the configured fields for that Type.
+ *
+ */
+export interface AgentCustomFieldsNotExtractedWarning extends IWarningObject {
+  readonly code: 'CustomFieldsNotExtracted'
+  /**
+   *	Plain text description of the Custom Fields that have no value.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	`key` of the [Type](ctp:api:type:Type).
+   *
+   *
+   */
+  readonly typeName: string
+  /**
+   *	Names of the configured Custom Fields that have no value.
+   *
+   *
+   */
+  readonly fields: string[]
+  /**
+   *	Label of a Custom Field, keyed by the field name. Fields without a label are omitted.
+   *
+   *
+   */
+  readonly labels?: AgentCustomFieldLabels
+}
+/**
  *	Returned by a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request when the input could not be processed due to an internal error.
  *
  */
@@ -318,6 +385,31 @@ export interface AgentQuoteRequestCreationFailedError extends IErrorObject {
    *
    */
   readonly cartId: string
+}
+/**
+ *	Returned when a required Custom Field was not in the input, so Intake did not set that Type on the created Cart, Shopping List, or Line Item. The Cart or Shopping List is still created.
+ *
+ */
+export interface AgentRequiredCustomFieldsMissingWarning extends IWarningObject {
+  readonly code: 'RequiredCustomFieldsMissing'
+  /**
+   *	Plain text description of the required Custom Fields that were not in the input.
+   *
+   *
+   */
+  readonly message: string
+  /**
+   *	`key` of the [Type](ctp:api:type:Type) that was not set.
+   *
+   *
+   */
+  readonly typeName: string
+  /**
+   *	Names of the required Custom Fields that were not in the input.
+   *
+   *
+   */
+  readonly fields: string[]
 }
 /**
  *	Authentication or authorization failure from a [/responses](/api/projects/intake#create-a-cart-quote-request-or-shopping-list) request. Uses the standard [AuthErrorResponse](ctp:api:type:AuthErrorResponse) shape (`statusCode`, `message`, `errors`, plus OAuth `error` / `error_description`) rather than the [AgentResponsesErrorResponse](ctp:api:type:AgentResponsesErrorResponse) envelope used for other errors from this endpoint.

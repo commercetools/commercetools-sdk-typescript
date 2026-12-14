@@ -7,9 +7,13 @@
 <details>
 <summary>Added Type(s)</summary>
 
+- added type `AgentCustomFieldLabels`
+- added type `AgentCustomFieldsMisconfiguredWarning`
+- added type `AgentCustomFieldsNotExtractedWarning`
 - added type `AgentMissingCurrencyError`
 - added type `AgentProductsNotAvailableError`
 - added type `AgentProductsNotAvailableWarning`
+- added type `AgentRequiredCustomFieldsMissingWarning`
 - added type `AgentShoppingListUnresolvedError`
 - added type `AgentUnavailableProduct`
 - added type `AgentUnresolvedProduct`

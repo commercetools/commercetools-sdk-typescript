@@ -5,18 +5,24 @@
  */
 
 import {
+  AgentCustomFieldsMisconfiguredWarning,
+  AgentCustomFieldsNotExtractedWarning,
   AgentFileNotProcessedWarning,
   AgentProductsNotAvailableWarning,
   AgentProductsNotFoundWarning,
+  AgentRequiredCustomFieldsMissingWarning,
 } from './agent'
 
 /**
  *	Represents a warning related to the returned response.
  */
 export type WarningObject =
+  | AgentCustomFieldsMisconfiguredWarning
+  | AgentCustomFieldsNotExtractedWarning
   | AgentFileNotProcessedWarning
   | AgentProductsNotAvailableWarning
   | AgentProductsNotFoundWarning
+  | AgentRequiredCustomFieldsMissingWarning
   | CannotChangeReservationExpiryWarning
   | CannotCreateReservationWarning
   | CannotUpdateReservationWarning
