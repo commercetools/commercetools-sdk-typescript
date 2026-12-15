@@ -1,6 +1,13 @@
 **Api changes**
 
 <details>
+<summary>Added Resource(s)</summary>
+
+- added resource `/{projectKey}/extensions/validate`
+
+</details>
+
+<details>
 <summary>Added Type(s)</summary>
 
 - added type `AgentCustomFieldLabels`
@@ -16,6 +23,7 @@
 - added type `AgentUnresolvedProductReason`
 - added type `GraphQLAgentMissingCurrencyError`
 - added type `GraphQLAgentShoppingListUnresolvedError`
+- added type `CartDiscountSetParticipateInBestDealSelectionAction`
 - added type `CategoryAddStoreWithDescendantsAction`
 - added type `CategoryRemoveStoreWithDescendantsAction`
 - added type `CategorySetStoresWithDescendantsAction`
@@ -61,27 +69,14 @@
 </details>
 
 <details>
-<summary>Removed Property(s)</summary>
-
-- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessage`
-- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessagePayload`
-
-</details>
-
-<details>
-<summary>Deprecated Property(s)</summary>
-
-- property `AgentProductsNotFoundWarning::products` is removed
-
-</details>
-
-<details>
 <summary>Added Property(s)</summary>
 
 - added property `unresolvedProducts` to type `AgentProductsNotFoundError`
 - added property `unresolvedProducts` to type `AgentProductsNotFoundWarning`
 - added property `shoppingList` to type `AgentResponsesPayload`
 - added property `shoppingList` to type `AgentResponsesRequest`
+- added property `participateInBestDealSelection` to type `CartDiscount`
+- added property `participateInBestDealSelection` to type `CartDiscountDraft`
 - added property `warnings` to type `Category`
 - added property `isPlatformClient` to type `ClientLogging`
 - added property `isPlatformClient` to type `CreatedBy`
@@ -117,10 +112,17 @@
 </details>
 
 <details>
-<summary>Added Enum(s)</summary>
+<summary>Removed Property(s)</summary>
 
-- added enum `ProductEnrichmentAgent` to type `AttributionSource`
-- added enum `product-discount` to type `ResourceTypeId`
+- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessage`
+- :warning: removed property `oldbusinessUnit` from type `OrderBusinessUnitSetMessagePayload`
+
+</details>
+
+<details>
+<summary>Deprecated Property(s)</summary>
+
+- property `AgentProductsNotFoundWarning::products` is removed
 
 </details>
 
@@ -133,9 +135,10 @@
 </details>
 
 <details>
-<summary>Added Resource(s)</summary>
+<summary>Added Enum(s)</summary>
 
-- added resource `/{projectKey}/extensions/validate`
+- added enum `ProductEnrichmentAgent` to type `AttributionSource`
+- added enum `product-discount` to type `ResourceTypeId`
 
 </details>
 
@@ -171,18 +174,6 @@
 </details>
 
 <details>
-<summary>Added Enum(s)</summary>
-
-- added enum `Import` to type `Source`
-- added enum `Export` to type `Source`
-- added enum `IntakeAgent` to type `Source`
-- added enum `PromotionsAgent` to type `Source`
-- added enum `ManagedCommerceMCP` to type `Source`
-- added enum `ProductEnrichmentAgent` to type `Source`
-
-</details>
-
-<details>
 <summary>Added Property(s)</summary>
 
 - added property `externalUserId` to type `ModifiedBy`
@@ -202,6 +193,18 @@
 - added property `shippingKey` to type `SetDeliveryCustomTypeChange`
 - added property `shippingKey` to type `SetParcelCustomFieldChange`
 - added property `shippingKey` to type `SetParcelCustomTypeChange`
+
+</details>
+
+<details>
+<summary>Added Enum(s)</summary>
+
+- added enum `Import` to type `Source`
+- added enum `Export` to type `Source`
+- added enum `IntakeAgent` to type `Source`
+- added enum `PromotionsAgent` to type `Source`
+- added enum `ManagedCommerceMCP` to type `Source`
+- added enum `ProductEnrichmentAgent` to type `Source`
 
 </details>
 

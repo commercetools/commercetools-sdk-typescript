@@ -185,6 +185,16 @@ export interface CartDiscount extends BaseResource {
    *
    */
   readonly recurringOrderScope: RecurringOrderScope
+  /**
+   *	Whether the Cart Discount competes against Product Discounts when selecting the [best deal](/api/pricing-and-discounts-overview#best-deal).
+   *
+   *	If `false`, the Cart Discount is excluded from competing, and is applied on top of the discount type that offers the best deal.
+   *
+   *	This is effective only if the [DiscountCombinationMode](ctp:api:type:DiscountCombinationMode) of the [Project](ctp:api:type:Project) is `BestDeal` and the Cart Discount targets (Custom) Line Items.
+   *
+   *
+   */
+  readonly participateInBestDealSelection: boolean
 }
 export interface CartDiscountDraft {
   /**
@@ -303,6 +313,16 @@ export interface CartDiscountDraft {
    *
    */
   readonly recurringOrderScope?: RecurringOrderScopeDraft
+  /**
+   *	Whether the Cart Discount competes against Product Discounts when selecting the [best deal](/api/pricing-and-discounts-overview#best-deal).
+   *
+   *	If `false`, the Cart Discount is excluded from competing, and is applied on top of the discount type that offers the best deal.
+   *
+   *	This is effective only if the [DiscountCombinationMode](ctp:api:type:DiscountCombinationMode) of the [Project](ctp:api:type:Project) is `BestDeal` and the Cart Discount targets (Custom) Line Items.
+   *
+   *
+   */
+  readonly participateInBestDealSelection?: boolean
 }
 /**
  *	[PagedQueryResult](/api/general-concepts#pagedqueryresult) with `results` containing an array of [CartDiscount](ctp:api:type:CartDiscount).
@@ -512,6 +532,7 @@ export type CartDiscountUpdateAction =
   | CartDiscountSetDescriptionAction
   | CartDiscountSetDiscountGroupAction
   | CartDiscountSetKeyAction
+  | CartDiscountSetParticipateInBestDealSelectionAction
   | CartDiscountSetRecurringOrderScopeAction
   | CartDiscountSetStoresAction
   | CartDiscountSetValidFromAction
@@ -1125,6 +1146,19 @@ export interface CartDiscountSetKeyAction extends ICartDiscountUpdateAction {
    *
    */
   readonly key?: string
+}
+export interface CartDiscountSetParticipateInBestDealSelectionAction extends ICartDiscountUpdateAction {
+  readonly action: 'setParticipateInBestDealSelection'
+  /**
+   *	Whether the Cart Discount competes against Product Discounts when selecting the [best deal](/api/pricing-and-discounts-overview#best-deal).
+   *
+   *	If `false`, the Cart Discount is excluded from competing, and is applied on top of the discount type that offers the best deal.
+   *
+   *	This is effective only if the [DiscountCombinationMode](ctp:api:type:DiscountCombinationMode) of the [Project](ctp:api:type:Project) is `BestDeal` and the Cart Discount targets (Custom) Line Items.
+   *
+   *
+   */
+  readonly participateInBestDealSelection: boolean
 }
 /**
  *	Sets the scope of the Cart Discount for Recurring Orders.
