@@ -13,6 +13,96 @@ import {
 } from './common'
 
 /**
+ *	A TaxRate of [ManagedTaxRates](ctp:api:type:ManagedTaxRates) for one country and state. Unlike [TaxRateDraft](ctp:api:type:TaxRateDraft), it has no `includedInPrice` field, because the value is inherited from the base TaxRate of the same `country` and `state`.
+ *
+ */
+export interface ManagedTaxRateDraft {
+  /**
+   *	Name of the TaxRate.
+   *
+   *
+   */
+  readonly name: string
+  /**
+   *	Tax rate.
+   *
+   *	Either `amount` or `subRates` must be defined. If both are defined, the value of this field must be equal to the sum of the `subRates` amounts; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly amount?: number
+  /**
+   *	Country in which the TaxRate is applied in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.
+   *
+   *	If the TaxCategory has no base TaxRate for the same `country` and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *	When you create ManagedTaxRates or use [Add ManagedTaxRate](ctp:api:type:TaxCategoryAddManagedTaxRateAction), if the ManagedTaxRates already have a TaxRate for the same `country` and `state`, a [DuplicateField](ctp:api:type:DuplicateFieldError) error is returned.
+   *
+   *	With [Change ManagedTaxRate](ctp:api:type:TaxCategoryChangeManagedTaxRateAction), the `country` and `state` identify the existing TaxRate to replace.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	State within the country, such as Texas in the United States.
+   *	The value is case-sensitive and must use the same casing as the `state` value in the Cart `shippingAddress`. Empty strings are treated as if `state` was omitted.
+   *
+   *
+   */
+  readonly state?: string
+  /**
+   *	Used when the total tax is a combination of multiple taxes. If `amount` is defined, the total of all subrates must equal `amount`.
+   *
+   *
+   */
+  readonly subRates?: SubRate[]
+  /**
+   *	Determines whether the `taxRoundingMode` of the Cart or Order is applied to the net price or the tax amount when the resulting TaxRate is included in the price. The field is ignored if the base TaxRate has `includedInPrice` set to `false`.
+   *
+   *
+   */
+  readonly taxRoundingTarget?: TaxRoundingTarget
+}
+/**
+ *	Named TaxRates, such as `reduced`, that a tax class of a [TaxCategory](ctp:api:type:TaxCategory) can apply instead of the base TaxRate of a country and state.
+ *	Contains one TaxRate for each country and state it covers. The ManagedTaxRates do not need to cover the same countries and states as the base `rates`, or as other ManagedTaxRates.
+ *
+ */
+export interface ManagedTaxRates {
+  /**
+   *	User-defined identifier of the ManagedTaxRates, unique within the TaxCategory. Referenced by the `managedRate` field of [TaxClassRate](ctp:api:type:TaxClassRate).
+   *
+   *
+   */
+  readonly key: string
+  /**
+   *	TaxRates of the ManagedTaxRates, with at most one for each country and state. Each TaxRate has a unique ID across the base and managed TaxRates of the TaxCategory.
+   *
+   *	The `includedInPrice` value of each TaxRate is inherited from the base TaxRate of the same `country` and `state`.
+   *
+   *
+   */
+  readonly rates: TaxRate[]
+}
+export interface ManagedTaxRatesDraft {
+  /**
+   *	User-defined identifier of the ManagedTaxRates.
+   *
+   *	If the value is used by other ManagedTaxRates in the TaxCategory, a [DuplicateField](ctp:api:type:DuplicateFieldError) error is returned.
+   *
+   *
+   */
+  readonly key: string
+  /**
+   *	TaxRates of the ManagedTaxRates.
+   *
+   *	If empty, an [InvalidInput](ctp:api:type:InvalidInputError) error is returned.
+   *
+   *
+   */
+  readonly rates: ManagedTaxRateDraft[]
+}
+/**
  *	It is used to calculate the [taxPortions](/api/projects/carts#taxedprice) field in a Cart or Order.
  */
 export interface SubRate {
@@ -83,6 +173,19 @@ export interface TaxCategory extends BaseResource {
    */
   readonly rates: TaxRate[]
   /**
+   *	Tax classes of the TaxCategory and the countries and states where each deviates from the base `rates`.
+   *	A tax class is applied to a [Product](ctp:api:type:Product) or a Product Variant by setting its `taxClass`.
+   *
+   *
+   */
+  readonly classRates: TaxClassRates[]
+  /**
+   *	Named TaxRates that the `classRates` can reference instead of the base `rates`.
+   *
+   *
+   */
+  readonly managedRates: ManagedTaxRates[]
+  /**
    *	User-defined unique identifier of the TaxCategory.
    *
    *
@@ -110,6 +213,20 @@ export interface TaxCategoryDraft {
    *
    */
   readonly rates?: TaxRateDraft[]
+  /**
+   *	Named TaxRates that the `classRates` can reference instead of the base `rates`.
+   *	Each TaxRate of the ManagedTaxRates requires a base TaxRate in `rates` for the same `country` and `state`.
+   *
+   *
+   */
+  readonly managedRates?: ManagedTaxRatesDraft[]
+  /**
+   *	Tax classes of the TaxCategory and the countries and states where each deviates from the base `rates`.
+   *	A tax class is applied to a [Product](ctp:api:type:Product) or a Product Variant by setting its `taxClass`.
+   *
+   *
+   */
+  readonly classRates?: TaxClassRatesDraft[]
   /**
    *	User-defined unique identifier for the TaxCategory.
    *
@@ -213,17 +330,88 @@ export interface TaxCategoryUpdate {
   readonly actions: TaxCategoryUpdateAction[]
 }
 export type TaxCategoryUpdateAction =
+  | TaxCategoryAddManagedTaxRateAction
+  | TaxCategoryAddTaxClassAction
   | TaxCategoryAddTaxRateAction
+  | TaxCategoryChangeManagedTaxRateAction
   | TaxCategoryChangeNameAction
+  | TaxCategoryRemoveManagedTaxRateAction
+  | TaxCategoryRemoveTaxClassAction
+  | TaxCategoryRemoveTaxClassRateAction
   | TaxCategoryRemoveTaxRateAction
   | TaxCategoryReplaceTaxRateAction
   | TaxCategorySetDescriptionAction
   | TaxCategorySetKeyAction
+  | TaxCategorySetTaxClassRateAction
 export interface ITaxCategoryUpdateAction {
   /**
    *
    */
   readonly action: string
+}
+/**
+ *	The tax treatment of a tax class for one country and state.
+ *
+ */
+export interface TaxClassRate {
+  /**
+   *	Country in which the TaxClassRate applies in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.
+   *
+   *	If the provided combination of `country` and `state` exists more than once for the tax class, a [DuplicateField](ctp:api:type:DuplicateFieldError) error is returned.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	State within the country. The value is case-sensitive and must use the same casing as the `state` value in the Cart `shippingAddress`. Empty strings are treated as if `state` was omitted.
+   *
+   *
+   */
+  readonly state?: string
+  /**
+   *	`key` of the [ManagedTaxRates](ctp:api:type:ManagedTaxRates) whose TaxRate for the same `country` and `state` applies to the tax class.
+   *
+   *	If the ManagedTaxRates with this `key` have no TaxRate for the `country` and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly managedRate: string
+}
+/**
+ *	A tax class of a [TaxCategory](ctp:api:type:TaxCategory) and the countries and states where it deviates from the base TaxRates.
+ *
+ */
+export interface TaxClassRates {
+  /**
+   *	Key of the tax class. Set it as `taxClass` on a [Product](ctp:api:type:Product) or a Product Variant to apply the tax class. Unique within the TaxCategory.
+   *
+   *
+   */
+  readonly taxClass: string
+  /**
+   *	Countries and states where the tax class uses a TaxRate of [ManagedTaxRates](ctp:api:type:ManagedTaxRates) instead of the base TaxRate.
+   *	If empty, the tax class is declared without deviations and always uses the base TaxRates.
+   *
+   *
+   */
+  readonly rates: TaxClassRate[]
+}
+export interface TaxClassRatesDraft {
+  /**
+   *	Key of the tax class.
+   *
+   *	If the value is used by another tax class in the TaxCategory, a [DuplicateField](ctp:api:type:DuplicateFieldError) error is returned.
+   *
+   *
+   */
+  readonly taxClass: string
+  /**
+   *	Countries and states where the tax class uses a TaxRate of [ManagedTaxRates](ctp:api:type:ManagedTaxRates) instead of the base TaxRate.
+   *	If omitted, the tax class is declared without deviations.
+   *
+   *
+   */
+  readonly rates?: TaxClassRate[]
 }
 export interface TaxRate {
   /**
@@ -364,6 +552,47 @@ export enum TaxRoundingTargetValues {
 }
 
 export type TaxRoundingTarget = 'Net' | 'Tax' | (string & {})
+/**
+ *	Adds a TaxRate for a country and state to the [ManagedTaxRates](ctp:api:type:ManagedTaxRates) with the given `key`. If the TaxCategory has no ManagedTaxRates with this `key`, they are created.
+ *
+ */
+export interface TaxCategoryAddManagedTaxRateAction extends ITaxCategoryUpdateAction {
+  readonly action: 'addManagedTaxRate'
+  /**
+   *	`key` of the ManagedTaxRates to add the TaxRate to.
+   *
+   *
+   */
+  readonly key: string
+  /**
+   *	Value to append to the `rates` array of the ManagedTaxRates.
+   *
+   *
+   */
+  readonly rate: ManagedTaxRateDraft
+}
+/**
+ *	Adds a tax class to the TaxCategory.
+ *
+ */
+export interface TaxCategoryAddTaxClassAction extends ITaxCategoryUpdateAction {
+  readonly action: 'addTaxClass'
+  /**
+   *	Key of the tax class to add.
+   *
+   *	If the value is used by another tax class in the TaxCategory, a [DuplicateField](ctp:api:type:DuplicateFieldError) error is returned.
+   *
+   *
+   */
+  readonly taxClass: string
+  /**
+   *	Countries and states where the tax class uses a TaxRate of [ManagedTaxRates](ctp:api:type:ManagedTaxRates) instead of the base TaxRate.
+   *	If omitted, the tax class is declared without deviations.
+   *
+   *
+   */
+  readonly rates?: TaxClassRate[]
+}
 export interface TaxCategoryAddTaxRateAction extends ITaxCategoryUpdateAction {
   readonly action: 'addTaxRate'
   /**
@@ -372,6 +601,27 @@ export interface TaxCategoryAddTaxRateAction extends ITaxCategoryUpdateAction {
    *
    */
   readonly taxRate: TaxRateDraft
+}
+/**
+ *	Replaces the TaxRate of the [ManagedTaxRates](ctp:api:type:ManagedTaxRates) with the given `key` for the `country` and `state` of the `rate`. The ID of the TaxRate is kept, so all tax classes referencing the ManagedTaxRates apply the new values.
+ *
+ */
+export interface TaxCategoryChangeManagedTaxRateAction extends ITaxCategoryUpdateAction {
+  readonly action: 'changeManagedTaxRate'
+  /**
+   *	`key` of the ManagedTaxRates to update.
+   *
+   *
+   */
+  readonly key: string
+  /**
+   *	New values of the TaxRate. The `country` and `state` identify the TaxRate to change.
+   *
+   *	If the ManagedTaxRates have no TaxRate for the `key`, `country`, and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly rate: ManagedTaxRateDraft
 }
 export interface TaxCategoryChangeNameAction extends ITaxCategoryUpdateAction {
   readonly action: 'changeName'
@@ -384,6 +634,85 @@ export interface TaxCategoryChangeNameAction extends ITaxCategoryUpdateAction {
    */
   readonly name: string
 }
+/**
+ *	Removes the TaxRate for a country and state from the [ManagedTaxRates](ctp:api:type:ManagedTaxRates) with the given `key`. Removing the last TaxRate also removes the ManagedTaxRates.
+ *
+ *	If the TaxRate is referenced by a [TaxClassRate](ctp:api:type:TaxClassRate), an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned. Remove or change the referencing TaxClassRates first.
+ *
+ */
+export interface TaxCategoryRemoveManagedTaxRateAction extends ITaxCategoryUpdateAction {
+  readonly action: 'removeManagedTaxRate'
+  /**
+   *	`key` of the ManagedTaxRates to update.
+   *
+   *	If the ManagedTaxRates have no TaxRate for the `key`, `country`, and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly key: string
+  /**
+   *	Country of the TaxRate to remove.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	State of the TaxRate to remove. Empty strings are treated as if `state` was omitted.
+   *
+   *
+   */
+  readonly state?: string
+}
+/**
+ *	Removes a tax class from the TaxCategory. The [ManagedTaxRates](ctp:api:type:ManagedTaxRates) that the tax class references aren't removed, because other tax classes can reference them too. To remove unused ManagedTaxRates, use the [Remove ManagedTaxRate](ctp:api:type:TaxCategoryRemoveManagedTaxRateAction) update action.
+ *
+ *	If a [Product](ctp:api:type:Product) or a Product Variant of the TaxCategory uses the tax class, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned. Remove the `taxClass` from them first.
+ *
+ */
+export interface TaxCategoryRemoveTaxClassAction extends ITaxCategoryUpdateAction {
+  readonly action: 'removeTaxClass'
+  /**
+   *	Key of the tax class to remove.
+   *
+   *	If the TaxCategory has no tax class with this key, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass: string
+}
+/**
+ *	Removes the [TaxClassRate](ctp:api:type:TaxClassRate) of a tax class for a `country` and `state`. The tax class then uses the base TaxRate there.
+ *
+ */
+export interface TaxCategoryRemoveTaxClassRateAction extends ITaxCategoryUpdateAction {
+  readonly action: 'removeTaxClassRate'
+  /**
+   *	Key of the tax class to update.
+   *
+   *	If the TaxCategory has no tax class with this key, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass: string
+  /**
+   *	Country of the TaxClassRate to remove.
+   *
+   *	If the tax class has no TaxClassRate for the `country` and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	State of the TaxClassRate to remove. Empty strings are treated as if `state` was omitted.
+   *
+   *
+   */
+  readonly state?: string
+}
+/**
+ *	If [ManagedTaxRates](ctp:api:type:ManagedTaxRates) have a TaxRate for the `country` and `state` of the TaxRate, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned, because a managed TaxRate requires a base TaxRate. Remove the managed TaxRate first.
+ *
+ */
 export interface TaxCategoryRemoveTaxRateAction extends ITaxCategoryUpdateAction {
   readonly action: 'removeTaxRate'
   /**
@@ -403,6 +732,11 @@ export interface TaxCategoryRemoveTaxRateAction extends ITaxCategoryUpdateAction
    */
   readonly taxRateKey?: string
 }
+/**
+ *	The `includedInPrice` value of the new TaxRate also applies to all TaxRates of [ManagedTaxRates](ctp:api:type:ManagedTaxRates) with the same `country` and `state`.
+ *	If the new TaxRate has a different `country` or `state`, and ManagedTaxRates have a TaxRate for the previous ones, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+ *
+ */
 export interface TaxCategoryReplaceTaxRateAction extends ITaxCategoryUpdateAction {
   readonly action: 'replaceTaxRate'
   /**
@@ -449,4 +783,39 @@ export interface TaxCategorySetKeyAction extends ITaxCategoryUpdateAction {
    *
    */
   readonly key?: string
+}
+/**
+ *	Adds a [TaxClassRate](ctp:api:type:TaxClassRate) to a tax class, or replaces the existing one for the same `country` and `state`.
+ *
+ */
+export interface TaxCategorySetTaxClassRateAction extends ITaxCategoryUpdateAction {
+  readonly action: 'setTaxClassRate'
+  /**
+   *	Key of the tax class to update.
+   *
+   *	If the TaxCategory has no tax class with this key, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass: string
+  /**
+   *	Country in which the TaxClassRate applies.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	State within the country. Empty strings are treated as if `state` was omitted.
+   *
+   *
+   */
+  readonly state?: string
+  /**
+   *	`key` of the [ManagedTaxRates](ctp:api:type:ManagedTaxRates) whose TaxRate for the same `country` and `state` applies to the tax class.
+   *
+   *	If the ManagedTaxRates with this `key` have no TaxRate for the `country` and `state`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly managedRate: string
 }

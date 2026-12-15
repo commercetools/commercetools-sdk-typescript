@@ -293,6 +293,12 @@ export interface VariantData {
    */
   readonly sku?: string
   /**
+   *	Key of the tax class of the Variant, as defined in the `classRates` of the `taxCategory` of the Product. Overrides the `taxClass` of the Product.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
    *	Images of the Variant.
    *
    *
@@ -342,6 +348,14 @@ export interface VariantDraft {
    *
    */
   readonly publish?: boolean
+  /**
+   *	Key of the tax class of the Variant, as defined in the `classRates` of the `taxCategory` of the Product. Overrides the `taxClass` of the Product.
+   *
+   *	The Product must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass?: string
   /**
    *	Images for the Variant.
    *
@@ -628,6 +642,7 @@ export type VariantUpdateAction =
   | VariantSetImagesAction
   | VariantSetKeyAction
   | VariantSetSkuAction
+  | VariantSetTaxClassAction
   | VariantUnpublishAction
 export interface IVariantUpdateAction {
   /**
@@ -1157,6 +1172,25 @@ export interface VariantSetSkuAction extends IVariantUpdateAction {
   readonly sku?: string
   /**
    *	Whether only the staged `sku` is updated. If `false`, both the current and staged `sku` are updated.
+   *
+   *
+   */
+  readonly staged?: boolean
+}
+/**
+ *	Sets the tax class of the Variant. The Product of the Variant must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+ *
+ */
+export interface VariantSetTaxClassAction extends IVariantUpdateAction {
+  readonly action: 'setTaxClass'
+  /**
+   *	Key of the tax class to set. If omitted, any existing value is removed and the `taxClass` of the Product applies.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
+   *	Whether only the staged `taxClass` is set. If `false`, both the current and staged `taxClass` are set.
    *
    *
    */
