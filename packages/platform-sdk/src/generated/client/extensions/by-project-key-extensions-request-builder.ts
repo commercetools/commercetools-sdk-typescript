@@ -10,6 +10,7 @@ import {
 } from '../../models/extension'
 import { QueryParam, executeRequest } from '../../shared/utils/common-types'
 import { ApiRequest } from '../../shared/utils/requests-utils'
+import { ByProjectKeyExtensionsValidateRequestBuilder } from '../validate/by-project-key-extensions-validate-request-builder'
 import { ByProjectKeyExtensionsByIDRequestBuilder } from './by-project-key-extensions-by-id-request-builder'
 import { ByProjectKeyExtensionsKeyByKeyRequestBuilder } from './by-project-key-extensions-key-by-key-request-builder'
 /**
@@ -24,6 +25,15 @@ export class ByProjectKeyExtensionsRequestBuilder {
       baseUri?: string
     }
   ) {}
+  public validate(): ByProjectKeyExtensionsValidateRequestBuilder {
+    return new ByProjectKeyExtensionsValidateRequestBuilder({
+      pathArgs: {
+        ...this.args.pathArgs,
+      },
+      executeRequest: this.args.executeRequest,
+      baseUri: this.args.baseUri,
+    })
+  }
   public withKey(childPathArgs: {
     key: string
   }): ByProjectKeyExtensionsKeyByKeyRequestBuilder {

@@ -2399,6 +2399,11 @@ type UcpShopperMcpServerConfig implements McpServerConfig {
   """
   requireStockForChannel: Boolean!
     inventoryMode: InventoryMode
+    """
+  Response filter the gateway applies to this server's tool results. A shopper
+  server accepts only `fieldPaths` under `redact` and `drop`.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFiltering
 }
 
 """
@@ -2787,16 +2792,10 @@ type AddressDraft {
     lastName: String
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type AnyOrder implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type ApplicableRecurrencePolicies implements RecurringOrderScope {
     recurrencePolicies: [RecurrencePolicy!]!
     type: RecurringOrderScopeType!
@@ -3705,6 +3704,7 @@ type CartDiscount implements Versioned & ReferenceExpandable {
     requiresDiscountCode: Boolean!
     key: String
     discountGroupRef: Reference
+    participateInBestDealSelection: Boolean!
     name(
     """
     String is defined for different locales. This argument specifies the desired locale.
@@ -3737,10 +3737,7 @@ type CartDiscount implements Versioned & ReferenceExpandable {
     value: CartDiscountValue!
     target: CartDiscountTarget
     sortOrder: String!
-    """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
-  recurringOrderScope: RecurringOrderScope!
+    recurringOrderScope: RecurringOrderScope!
     id: String!
     version: Long!
     createdAt: DateTime!
@@ -4167,6 +4164,24 @@ type ClassificationShippingRateInput implements ShippingRateInput {
 type ClassificationShippingRateInputDraftOutput implements ShippingRateInputDraftOutput {
     key: String!
     type: String!
+}
+
+type ClientSecretBasic implements IdpClientCredentials {
+    clientId: String!
+    """
+  Masked
+  """
+  clientSecret: String!
+    tokenEndpointAuthMethod: String!
+}
+
+type ClientSecretPost implements IdpClientCredentials {
+    clientId: String!
+    """
+  Masked
+  """
+  clientSecret: String!
+    tokenEndpointAuthMethod: String!
 }
 
 type CloudEventsSubscriptionsFormat implements NotificationFormat {
@@ -5062,6 +5077,27 @@ type DiscountGroupSortOrderSet implements MessagePayload {
     type: String!
 }
 
+type DiscountGroupStoreAdded implements MessagePayload {
+    discountGroupId: String!
+    store: Store
+    storeRef: KeyReference!
+    type: String!
+}
+
+type DiscountGroupStoreRemoved implements MessagePayload {
+    discountGroupId: String!
+    store: Store
+    storeRef: KeyReference!
+    type: String!
+}
+
+type DiscountGroupStoresSet implements MessagePayload {
+    discountGroupId: String!
+    storesRef: [KeyReference!]!
+    stores: [Store!]!
+    type: String!
+}
+
 type DiscountOnTotalPrice {
     discountedAmount: BaseMoney!
     includedDiscounts: [DiscountedTotalPricePortion!]!
@@ -5210,6 +5246,12 @@ type ExternalDiscountValue implements ProductDiscountValue {
     type: String!
 }
 
+type ExternalIdpSettings {
+    discoveryUrl: String!
+    allowedAudiences: [String!]!
+    clientAuthentication: IdpClientCredentials
+}
+
 type ExternalLineItemTotalPrice {
     price: BaseMoney!
     totalPrice: Money!
@@ -5267,7 +5309,7 @@ type FixedPriceCartDiscountValue implements CartDiscountValue {
     applicationMode: DiscountApplicationMode!
 }
 
-type FixedPriceDiscountValue implements CartDiscountValue {
+type FixedPriceDiscountValue implements CartDiscountValue & ProductDiscountValue {
     type: String!
     money: [BaseMoney!]!
 }
@@ -6334,9 +6376,6 @@ type NestedAttributeDefinitionType implements AttributeDefinitionType {
     name: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type NonRecurringOrdersOnly implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -7384,8 +7423,8 @@ type ProductDeleted implements MessagePayload {
 """
 A product price can be discounted in two ways:
 
-* with a relative or an absolute product discount, which will be automatically applied to all prices in a product that match a discount predicate.
-  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). If more than one product discount matches a price, the discount sort order determines which one will be applied.
+* with a relative, an absolute or a fixed product discount, which will be automatically applied to all prices in a product that match a discount predicate.
+  A relative discount reduces the matching price by a fraction (for example 10 % off). An absolute discount reduces the matching price by a fixed amount (for example 10€ off). A fixed discount sets the matching price to a fixed amount (for example now 10€), and only applies to prices higher than that amount. If more than one product discount matches a price, the discount sort order determines which one will be applied.
 * with an external product discount, which can then be used to explicitly set a discounted value on a particular product price.
 
 The discounted price is stored in the discounted field of the Product Price.
@@ -8651,16 +8690,17 @@ type ProjectProjection {
     name: String!
     languages: [Locale!]!
     trialUntil: YearMonth
-    carts: CartsConfiguration!
-    shoppingLists: ShoppingListsConfiguration!
     version: Long!
-    externalOAuth: ExternalOAuth
-    searchIndexing: SearchIndexingConfiguration
-    messages: MessagesConfiguration!
     countries: [Country!]!
     currencies: [Currency!]!
-    shippingRateInputType: ShippingRateInputType
     createdAt: DateTime!
+    messages: MessagesConfiguration!
+    carts: CartsConfiguration!
+    shoppingLists: ShoppingListsConfiguration!
+    shippingRateInputType: ShippingRateInputType
+    externalOAuth: ExternalOAuth
+    externalIdpSettings: ExternalIdpSettings
+    searchIndexing: SearchIndexingConfiguration
     discounts: DiscountsConfiguration!
     """
   BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
@@ -9159,9 +9199,6 @@ type RecurringOrderStateTransition implements MessagePayload {
     type: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 type RecurringOrdersOnly implements RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -11569,9 +11606,6 @@ interface StagedOrderUpdateActionOutput {
     type: String!
 }
 
-"""
-BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-"""
 interface RecurringOrderScope {
     type: RecurringOrderScopeType!
 }
@@ -11675,7 +11709,7 @@ interface Attribute {
 }
 
 """
-(https://docs.commercetools.com/api/projects/productTypes#attributetype)[https://docs.commercetools.com/api/projects/productTypes#attributetype]
+[https://docs.commercetools.com/api/projects/productTypes#attributetype](https://docs.commercetools.com/api/projects/productTypes#attributetype)
 """
 interface AttributeDefinitionType {
     name: String!
@@ -11756,6 +11790,11 @@ interface ShippingRateInput {
 
 interface ShippingRateInputDraftOutput {
     type: String!
+}
+
+interface IdpClientCredentials {
+    tokenEndpointAuthMethod: String!
+    clientId: String!
 }
 
 interface NotificationFormat {
@@ -12692,6 +12731,10 @@ enum TaxRoundingTarget {
   """
   Tax
 }
+enum IdpTokenEndpointAuthMethod {
+  client_secret_basic
+  client_secret_post
+}
 enum IntervalUnit {
   Days
   Weeks
@@ -12876,8 +12919,8 @@ input CommerceMcpServerConfigDraft {
 
 """
 Draft for a shopper-facing UCP MCP server. Mirrors the shared fields of
-`CommerceMcpServerConfigDraft` without the response-shaping options the
-skeleton does not yet support.
+`CommerceMcpServerConfigDraft` except `toolOutputFormatting`, which a shopper
+server does not offer.
 """
 input UcpShopperMcpServerConfigDraft {
     majorVersion: String!
@@ -12894,6 +12937,13 @@ input UcpShopperMcpServerConfigDraft {
   """
   requireStockForChannel: Boolean
     inventoryMode: InventoryMode
+    """
+  Checked on save against the catalog tool responses. Only `fieldPaths` are
+  accepted, under `redact` and `drop`, each starting at `products` or
+  `product`. A path that matches nothing, or that leaves a response invalid
+  UCP, is rejected.
+  """
+  jsonOutputFiltering: McpServerJsonOutputFilteringInput
 }
 
 """
@@ -13577,6 +13627,7 @@ input AddProductToCategory {
 }
 
 input AddProductVariant {
+    taxClass: String
     assets: [AssetDraftInput!] = []
     attributes: [ProductAttributeInput!] = []
     images: [ImageInput!] = []
@@ -14130,6 +14181,7 @@ input CartDiscountDraft {
     stores: [ResourceIdentifierInput!]
     discountGroup: ResourceIdentifierInput
     recurringOrderScope: RecurringOrderScopeInput
+    participateInBestDealSelection: Boolean = true
 }
 
 input CartDiscountPatternTargetInput {
@@ -14157,10 +14209,7 @@ input CartDiscountUpdateAction {
     setStores: SetCartDiscountStores
     addStore: AddCartDiscountStore
     removeStore: RemoveCartDiscountStore
-    """
-  BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
-  """
-  setRecurringOrderScope: SetCartDiscountRecurringOrderScope
+    setRecurringOrderScope: SetCartDiscountRecurringOrderScope
     changeCartPredicate: ChangeCartDiscountCartPredicate
     changeIsActive: ChangeCartDiscountIsActive
     changeName: ChangeCartDiscountName
@@ -14173,6 +14222,7 @@ input CartDiscountUpdateAction {
     setCustomType: SetCartDiscountCustomType
     setDescription: SetCartDiscountDescription
     setKey: SetCartDiscountKey
+    setParticipateInBestDealSelection: SetCartDiscountParticipateInBestDealSelection
     setValidFrom: SetCartDiscountValidFrom
     setValidFromAndUntil: SetCartDiscountValidFromAndUntil
     setValidUntil: SetCartDiscountValidUntil
@@ -15624,6 +15674,12 @@ input ExternalDiscountValueInput {
     dummy: String
 }
 
+input ExternalIdpSettingsDraft {
+    discoveryUrl: String!
+    allowedAudiences: [String!]
+    clientAuthentication: IdpClientCredentialsDraft
+}
+
 input ExternalLineItemTotalPriceDraft {
     price: BaseMoneyInput!
     totalPrice: MoneyInput!
@@ -15752,6 +15808,12 @@ input HttpDestinationAuthenticationInput {
 input HttpDestinationInput {
     url: String!
     authentication: HttpDestinationAuthenticationInput
+}
+
+input IdpClientCredentialsDraft {
+    tokenEndpointAuthMethod: IdpTokenEndpointAuthMethod!
+    clientId: String!
+    clientSecret: String!
 }
 
 input ImageInput {
@@ -15921,6 +15983,8 @@ input LineItemImportDraft {
     custom: CustomFieldsDraft
     shippingDetails: ItemShippingDetailsDraft
     taxedPrice: TaxedPriceDraft
+    priceMode: LineItemPriceMode
+    totalPrice: MoneyInput
 }
 
 input LineItemRecurrenceInfoInputDraft {
@@ -16662,6 +16726,7 @@ input ProductDiscountUpdateAction {
 input ProductDiscountValueInput {
     relative: RelativeDiscountValueInput
     absolute: AbsoluteDiscountValueInput
+    fixed: FixedPriceDiscountValueInput
     external: ExternalDiscountValueInput
 }
 
@@ -16888,7 +16953,9 @@ input ProductUpdateAction {
     setPrices: SetProductPrices
     setSku: SetProductSku
     setTaxCategory: SetProductTaxCategory
+    setTaxClass: SetProductTaxClass
     setProductVariantKey: SetProductVariantKey
+    setProductVariantTaxClass: SetProductVariantTaxClass
 }
 
 input ProductVariantExclusionDraft {
@@ -16943,6 +17010,7 @@ input ProjectSettingsUpdateAction {
     changeTaxRoundingMode: ChangeProjectSettingsTaxRoundingMode
     changeTotalPriceDiscountDoesNotReduceExternalTax: ChangeProjectSettingsTotalPriceDiscountDoesNotReduceExternalTax
     setDiscountsConfiguration: SetProjectSettingsDiscountsConfiguration
+    setExternalIdpSettings: SetProjectSettingsExternalIdpSettings
     setExternalOAuth: SetProjectSettingsExternalOAuth
     setShippingRateInputType: SetProjectSettingsShippingRateInputType
     """
@@ -17888,6 +17956,10 @@ input SetCartDiscountDiscountGroup {
 
 input SetCartDiscountKey {
     key: String
+}
+
+input SetCartDiscountParticipateInBestDealSelection {
+    participateInBestDealSelection: Boolean!
 }
 
 input SetCartDiscountRecurringOrderScope {
@@ -19312,6 +19384,10 @@ input SetProductTaxCategory {
     taxCategory: ResourceIdentifierInput
 }
 
+input SetProductTaxClass {
+    taxClass: String
+}
+
 input SetProductVariantKey {
     variantId: Int
     sku: String
@@ -19319,8 +19395,19 @@ input SetProductVariantKey {
     staged: Boolean = true
 }
 
+input SetProductVariantTaxClass {
+    variantId: Int
+    sku: String
+    taxClass: String
+    staged: Boolean = true
+}
+
 input SetProjectSettingsDiscountsConfiguration {
     discountsConfiguration: DiscountsConfigurationInput!
+}
+
+input SetProjectSettingsExternalIdpSettings {
+    externalIdpSettings: ExternalIdpSettingsDraft
 }
 
 input SetProjectSettingsExternalOAuth {
@@ -20254,6 +20341,11 @@ input SetVariantSku {
     staged: Boolean = true
 }
 
+input SetVariantTaxClass {
+    taxClass: String
+    staged: Boolean = true
+}
+
 input SetZoneDescription {
     description: String
 }
@@ -21037,6 +21129,7 @@ input VariantUpdateAction {
     setImages: SetVariantImages
     setKey: SetVariantKey
     setSku: SetVariantSku
+    setTaxClass: SetVariantTaxClass
     setAssetCustomField: SetVariantAssetCustomField
     setAssetCustomType: SetVariantAssetCustomType
     setAssetDescription: SetVariantAssetDescription

@@ -24,6 +24,9 @@ export class ByProjectKeyDiscountCodesImportContainersByImportContainerKeyReques
   ) {}
   /**
    *	Creates an Import Request for Discount Codes.
+   *
+   *	Import with the `manage_discount_codes:{projectKey}:{storeKey}` scope to [store-scope the Discount Code](/import-export/hosts-and-authorization#store-scoped-discount-code-imports).
+   *
    */
   public post(methodArgs: {
     body: DiscountCodeImportRequest

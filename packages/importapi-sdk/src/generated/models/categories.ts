@@ -9,6 +9,7 @@ import {
   CategoryKeyReference,
   ImportResource,
   LocalizedString,
+  StoreKeyReference,
 } from './common'
 import { Custom } from './customfields'
 
@@ -86,6 +87,16 @@ export interface CategoryImport extends ImportResource {
    *
    */
   readonly assets?: Asset[]
+  /**
+   *	Maps to `Category.stores`.
+   *
+   *	References to the [Stores](ctp:api:type:Store) to which the Category is assigned.
+   *	If referenced [Stores](ctp:api:type:Store) do not exist, the `state` of the [ImportOperation](ctp:import:type:ImportOperation) will be set to `unresolved` until the referenced Stores are created.
+   *	If omitted, the Stores of an existing Category are left unchanged. An empty array removes all Store assignments.
+   *
+   *
+   */
+  readonly stores?: StoreKeyReference[]
   /**
    *	Maps to `Category.custom`.
    *

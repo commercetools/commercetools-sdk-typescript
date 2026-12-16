@@ -257,6 +257,13 @@ export interface Product extends BaseResource {
    */
   readonly taxCategory?: TaxCategoryReference
   /**
+   *	Key of the tax class of the Product, as defined in the `classRates` of its `taxCategory`.
+   *	Applies to all ProductVariants that do not set their own `taxClass`.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
    *	[State](ctp:api:type:State) of the Product.
    *
    *
@@ -483,6 +490,14 @@ export interface ProductDraft {
    */
   readonly taxCategory?: TaxCategoryResourceIdentifier
   /**
+   *	Key of the tax class to be assigned to the Product. Applies to all ProductVariants that do not set their own `taxClass`.
+   *
+   *	The Product must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
    *	Used by [Search Term Suggestions](/projects/search-term-suggestions), but is also considered for a [full text search](/projects/product-projection-search#full-text-search) in the Product Projection Search API.
    *
    *
@@ -699,6 +714,13 @@ export interface ProductProjection extends BaseResource {
    */
   readonly taxCategory?: TaxCategoryReference
   /**
+   *	Key of the tax class of the [Product](ctp:api:type:Product), as defined in the `classRates` of its `taxCategory`.
+   *	Applies to all ProductVariants that do not set their own `taxClass`.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
    *	[State](ctp:api:type:State) of the [Product](ctp:api:type:Product).
    *
    *
@@ -905,9 +927,11 @@ export type ProductUpdateAction =
   | ProductSetProductPriceCustomFieldAction
   | ProductSetProductPriceCustomTypeAction
   | ProductSetProductVariantKeyAction
+  | ProductSetProductVariantTaxClassAction
   | ProductSetSearchKeywordsAction
   | ProductSetSkuAction
   | ProductSetTaxCategoryAction
+  | ProductSetTaxClassAction
   | ProductTransitionStateAction
   | ProductUnpublishAction
 export interface IProductUpdateAction {
@@ -965,6 +989,12 @@ export interface ProductVariant {
    *
    */
   readonly price?: Price
+  /**
+   *	Key of the tax class of the ProductVariant, as defined in the `classRates` of the `taxCategory` of the Product. Overrides the `taxClass` of the Product.
+   *
+   *
+   */
+  readonly taxClass?: string
   /**
    *	Images of the Product Variant.
    *
@@ -1125,6 +1155,14 @@ export interface ProductVariantDraft {
    *
    */
   readonly attributes?: Attribute[]
+  /**
+   *	Key of the tax class of the ProductVariant, as defined in the `classRates` of the `taxCategory` of the Product. Overrides the `taxClass` of the Product.
+   *
+   *	The Product must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass?: string
   /**
    *	Images for the Product Variant.
    *
@@ -1422,6 +1460,14 @@ export interface ProductAddVariantAction extends IProductUpdateAction {
    *
    */
   readonly attributes?: Attribute[]
+  /**
+   *	Key of the tax class of the Product Variant, as defined in the `classRates` of the `taxCategory` of the Product. Overrides the `taxClass` of the Product.
+   *
+   *	If the `taxCategory` of the Product doesn't define the tax class in its `classRates`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *
+   */
+  readonly taxClass?: string
   /**
    *	Whether the new Product Variant is only staged. If `false` the new Product Variant is both current and staged.
    *
@@ -2525,6 +2571,38 @@ export interface ProductSetProductVariantKeyAction extends IProductUpdateAction 
    */
   readonly staged?: boolean
 }
+/**
+ *	Either `variantId` or `sku` is required.
+ *	The Product must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+ *
+ */
+export interface ProductSetProductVariantTaxClassAction extends IProductUpdateAction {
+  readonly action: 'setProductVariantTaxClass'
+  /**
+   *	The `id` of the ProductVariant to update.
+   *
+   *
+   */
+  readonly variantId?: number
+  /**
+   *	The `sku` of the ProductVariant to update.
+   *
+   *
+   */
+  readonly sku?: string
+  /**
+   *	Key of the tax class to set. If omitted, any existing value is removed and the `taxClass` of the Product applies.
+   *
+   *
+   */
+  readonly taxClass?: string
+  /**
+   *	Whether only the staged `taxClass` is set. If `false`, both the current and staged `taxClass` are set.
+   *
+   *
+   */
+  readonly staged?: boolean
+}
 export interface ProductSetSearchKeywordsAction extends IProductUpdateAction {
   readonly action: 'setSearchKeywords'
   /**
@@ -2570,6 +2648,8 @@ export interface ProductSetSkuAction extends IProductUpdateAction {
 /**
  *	Cannot be staged. Published Products are immediately updated.
  *
+ *	If the Product or any of its Variants uses a `taxClass` that the new TaxCategory does not define, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned. This also applies when the TaxCategory is removed.
+ *
  */
 export interface ProductSetTaxCategoryAction extends IProductUpdateAction {
   readonly action: 'setTaxCategory'
@@ -2579,6 +2659,20 @@ export interface ProductSetTaxCategoryAction extends IProductUpdateAction {
    *
    */
   readonly taxCategory?: TaxCategoryResourceIdentifier
+}
+/**
+ *	Cannot be staged. Published Products are immediately updated.
+ *	The Product must have a `taxCategory` that defines the tax class in its `classRates`; otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+ *
+ */
+export interface ProductSetTaxClassAction extends IProductUpdateAction {
+  readonly action: 'setTaxClass'
+  /**
+   *	Key of the tax class to set. If omitted, any existing value is removed.
+   *
+   *
+   */
+  readonly taxClass?: string
 }
 /**
  *	If the existing [State](ctp:api:type:State) has set `transitions`, there must be a direct transition to the new State. If `transitions` is not set, no validation is performed. Produces the [ProductStateTransition](ctp:api:type:ProductStateTransitionMessage) Message.

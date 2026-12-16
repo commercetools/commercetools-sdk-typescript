@@ -747,6 +747,8 @@ export interface DiscountedPrice {
    *
    *	- When an [absolute Product Discount](ctp:api:type:ProductDiscountValueAbsolute) exceeds the price of the Product Variant, the resulting discounted price is set to `0`.
    *
+   *	- When a [fixed Product Discount](ctp:api:type:ProductDiscountValueFixed) applies, the discounted price is set to the fixed value of the matching currency.
+   *
    *
    */
   readonly value: TypedMoney

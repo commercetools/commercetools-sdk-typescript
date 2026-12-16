@@ -43,6 +43,8 @@ export interface DiscountCodeImport extends ImportResource {
   /**
    *	Maps to `DiscountCode.cartDiscounts`. If the referenced [CartDiscounts](ctp:api:type:CartDiscount) do not exist, the `state` of the [ImportOperation](ctp:import:type:ImportOperation) will be set to `unresolved` until the referenced CartDiscounts are created.
    *
+   *	With a Store-scoped API Client, a DiscountCode is only imported if the referenced CartDiscounts belong to the API Client's Stores. For more information, see [Store-scoped Discount Code imports](/import-export/hosts-and-authorization#store-scoped-discount-code-imports).
+   *
    *
    */
   readonly cartDiscounts: CartDiscountKeyReference[]

@@ -23,6 +23,7 @@ import {
   InventoryMode,
   ItemShippingDetailsDraft,
   LineItem,
+  LineItemPriceMode,
   RoundingMode,
   Shipping,
   ShippingInfo,
@@ -719,6 +720,22 @@ export interface LineItemImportDraft {
    *
    */
   readonly taxedPrice?: TaxedPriceDraft
+  /**
+   *	Indicates how the price of the resulting [LineItem](ctp:api:type:LineItem) is set.
+   *
+   *	If `priceMode` is `ExternalTotal` and `totalPrice` is not set, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   *	If `priceMode` is `ExternalTotal` and the `taxCalculationMode` of the [OrderImportDraft](ctp:api:type:OrderImportDraft) is `UnitPriceLevel`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   */
+  readonly priceMode?: LineItemPriceMode
+  /**
+   *	Total price of the Line Item. Required if `priceMode` is `ExternalTotal`. Must have the same currency as the other prices in the Order.
+   *
+   *	If set and `priceMode` is not `ExternalTotal`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
+   *
+   */
+  readonly totalPrice?: _Money
   /**
    *	The Channel used to [select a Price](/api/pricing-and-discounts-apis-overview#line-item-price-selection).
    *	This Channel must have the `ProductDistribution` role.

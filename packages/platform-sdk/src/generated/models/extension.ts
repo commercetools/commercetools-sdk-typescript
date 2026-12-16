@@ -159,7 +159,7 @@ export interface AWSLambdaDestination extends IExtensionDestination {
    */
   readonly arn: string
   /**
-   *	Partially hidden on retrieval for security reasons.
+   *	AWS access key ID.
    *
    *
    */

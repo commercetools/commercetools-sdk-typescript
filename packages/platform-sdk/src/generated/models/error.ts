@@ -18,6 +18,7 @@ import {
   AgentNoLineItemsExtractedError,
   AgentOutOfScopeError,
   AgentProductSearchNotEnabledError,
+  AgentProductsNotAvailableError,
   AgentProductsNotFoundError,
   AgentQuoteRequestCreationFailedError,
   AgentResponsesAuthError,
@@ -107,6 +108,7 @@ export type ErrorObject =
   | AgentNoLineItemsExtractedError
   | AgentOutOfScopeError
   | AgentProductSearchNotEnabledError
+  | AgentProductsNotAvailableError
   | AgentProductsNotFoundError
   | AgentQuoteRequestCreationFailedError
   | AgentShoppingListCreationFailedError
@@ -164,6 +166,7 @@ export type ErrorObject =
   | InvalidOperationError
   | InvalidSubjectError
   | InvalidTokenError
+  | LanguageNotConfiguredError
   | LanguageUsedInStoresError
   | LineItemQuantityAboveLimitError
   | LineItemQuantityBelowLimitError
@@ -198,6 +201,7 @@ export type ErrorObject =
   | SearchDeactivatedError
   | SearchExecutionFailureError
   | SearchFacetPathNotFoundError
+  | SearchFeatureNotEnabledError
   | SearchIndexingInProgressError
   | SearchNotReadyError
   | SemanticErrorError
@@ -1526,6 +1530,20 @@ export interface InvalidTokenError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	Returned when a Search request uses a language which is not configured for the Project.
+ *
+ */
+export interface LanguageNotConfiguredError extends IErrorObject {
+  readonly code: 'LanguageNotConfigured'
+  [key: string]: any
+  /**
+   *	`"Language '$language' is not configured in the project languages."`
+   *
+   *
+   */
+  readonly message: string
+}
+/**
  *	Returned when a language cannot be removed from a Project as it is being used by a Store.
  *
  *	The error is returned as a failed response to the [Change Languages](ctp:api:type:ProjectChangeLanguagesAction) update action.
@@ -2404,6 +2422,20 @@ export interface SearchFacetPathNotFoundError extends IErrorObject {
   readonly message: string
 }
 /**
+ *	Returned when a Search request uses a feature that is not enabled for the Project.
+ *
+ */
+export interface SearchFeatureNotEnabledError extends IErrorObject {
+  readonly code: 'SearchFeatureNotEnabled'
+  [key: string]: any
+  /**
+   *	Details on which search feature is required.
+   *
+   *
+   */
+  readonly message: string
+}
+/**
  *	Returned when the indexing of Product information is still in progress for Projects that have indexing activated.
  *
  */
@@ -2703,6 +2735,7 @@ export type GraphQLErrorObject =
   | GraphQLInvalidOperationError
   | GraphQLInvalidSubjectError
   | GraphQLInvalidTokenError
+  | GraphQLLanguageNotConfiguredError
   | GraphQLLanguageUsedInStoresError
   | GraphQLLineItemQuantityAboveLimitError
   | GraphQLLineItemQuantityBelowLimitError
@@ -2737,6 +2770,7 @@ export type GraphQLErrorObject =
   | GraphQLSearchDeactivatedError
   | GraphQLSearchExecutionFailureError
   | GraphQLSearchFacetPathNotFoundError
+  | GraphQLSearchFeatureNotEnabledError
   | GraphQLSearchIndexingInProgressError
   | GraphQLSearchNotReadyError
   | GraphQLSemanticErrorError
@@ -3679,6 +3713,14 @@ export interface GraphQLInvalidTokenError extends IGraphQLErrorObject {
   [key: string]: any
 }
 /**
+ *	Returned when a Search request uses a language which is not configured for the Project.
+ *
+ */
+export interface GraphQLLanguageNotConfiguredError extends IGraphQLErrorObject {
+  readonly code: 'LanguageNotConfigured'
+  [key: string]: any
+}
+/**
  *	Returned when a language cannot be removed from a Project as it is being used by a Store.
  *
  *	The error is returned as a failed response to the [Change Languages](ctp:api:type:ProjectChangeLanguagesAction) update action.
@@ -4349,6 +4391,14 @@ export interface GraphQLSearchExecutionFailureError extends IGraphQLErrorObject 
  */
 export interface GraphQLSearchFacetPathNotFoundError extends IGraphQLErrorObject {
   readonly code: 'SearchFacetPathNotFound'
+  [key: string]: any
+}
+/**
+ *	Returned when a Search request uses a feature that is not enabled for the Project.
+ *
+ */
+export interface GraphQLSearchFeatureNotEnabledError extends IGraphQLErrorObject {
+  readonly code: 'SearchFeatureNotEnabled'
   [key: string]: any
 }
 /**
