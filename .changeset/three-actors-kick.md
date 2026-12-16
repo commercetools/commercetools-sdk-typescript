@@ -6,4 +6,4 @@
 '@commercetools/history-sdk': minor
 ---
 
-release for participateInBestDealSelection in CradDiscout
+release for participateInBestDealSelection in CardDiscount
