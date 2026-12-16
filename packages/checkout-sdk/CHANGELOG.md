@@ -1,5 +1,11 @@
 # @commercetools/checkout-sdk
 
+## 2.5.0
+
+### Minor Changes
+
+- [#1504](https://github.com/commercetools/commercetools-sdk-typescript/pull/1504) [`ac16b20`](https://github.com/commercetools/commercetools-sdk-typescript/commit/ac16b200319e4168718d27ec6d2d9b598030387a) Thanks [@ShipilA](https://github.com/ShipilA)! - release for participateInBestDealSelection in CardDiscount
+
 ## 2.4.0
 
 ### Minor Changes
