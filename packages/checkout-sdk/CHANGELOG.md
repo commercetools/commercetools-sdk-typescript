@@ -1,5 +1,17 @@
 # @commercetools/checkout-sdk
 
+## 2.4.0
+
+### Minor Changes
+
+- [#1500](https://github.com/commercetools/commercetools-sdk-typescript/pull/1500) [`16fcfb6`](https://github.com/commercetools/commercetools-sdk-typescript/commit/16fcfb6d68bb589730719502011130a5ed7038df) Thanks [@ct-sdks](https://github.com/apps/ct-sdks)! - **Checkout changes**
+
+  <details>
+  <summary>Added Type(s)</summary>
+  - added type `CartInvalidStateError`
+
+  </details>
+
 ## 2.3.0
 
 ### Minor Changes
