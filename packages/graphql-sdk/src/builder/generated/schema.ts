@@ -1636,6 +1636,22 @@ export interface ClassificationShippingRateInputDraftOutput {
     __typename: 'ClassificationShippingRateInputDraftOutput'
 }
 
+export interface ClientSecretBasic {
+    clientId: Scalars['String']
+    /** Masked */
+    clientSecret: Scalars['String']
+    tokenEndpointAuthMethod: Scalars['String']
+    __typename: 'ClientSecretBasic'
+}
+
+export interface ClientSecretPost {
+    clientId: Scalars['String']
+    /** Masked */
+    clientSecret: Scalars['String']
+    tokenEndpointAuthMethod: Scalars['String']
+    __typename: 'ClientSecretPost'
+}
+
 export interface CloudEventsSubscriptionsFormat {
     cloudEventsVersion: Scalars['String']
     type: Scalars['String']
@@ -2826,6 +2842,13 @@ export interface ExternalDiscountValue {
     __typename: 'ExternalDiscountValue'
 }
 
+export interface ExternalIdpSettings {
+    allowedAudiences: Scalars['String'][]
+    clientAuthentication: (IdpClientCredentials | null)
+    discoveryUrl: Scalars['String']
+    __typename: 'ExternalIdpSettings'
+}
+
 export interface ExternalLineItemTotalPrice {
     price: BaseMoney
     totalPrice: Money
@@ -2942,6 +2965,10 @@ export interface HttpDestination {
 }
 
 export type HttpDestinationAuthentication = (AuthorizationHeader | AzureFunctionsAuthentication) & { __isUnion?: true }
+
+export type IdpClientCredentials = (ClientSecretBasic | ClientSecretPost) & { __isUnion?: true }
+
+export type IdpTokenEndpointAuthMethod = 'client_secret_basic' | 'client_secret_post'
 
 export interface Image {
     dimensions: Dimensions
@@ -6021,6 +6048,7 @@ export interface ProjectProjection {
     createdAt: Scalars['DateTime']
     currencies: Scalars['Currency'][]
     discounts: DiscountsConfiguration
+    externalIdpSettings: (ExternalIdpSettings | null)
     externalOAuth: (ExternalOAuth | null)
     /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
     inventory: InventoryConfiguration
@@ -11693,6 +11721,24 @@ export interface ClassificationShippingRateInputDraftOutputGenqlSelection{
     __scalar?: boolean | number
 }
 
+export interface ClientSecretBasicGenqlSelection{
+    clientId?: boolean | number
+    /** Masked */
+    clientSecret?: boolean | number
+    tokenEndpointAuthMethod?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+export interface ClientSecretPostGenqlSelection{
+    clientId?: boolean | number
+    /** Masked */
+    clientSecret?: boolean | number
+    tokenEndpointAuthMethod?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
 export interface CloudEventsSubscriptionsFormatGenqlSelection{
     cloudEventsVersion?: boolean | number
     type?: boolean | number
@@ -13332,6 +13378,16 @@ export interface ExternalDiscountValueGenqlSelection{
 
 export interface ExternalDiscountValueInput {dummy?: (Scalars['String'] | null)}
 
+export interface ExternalIdpSettingsGenqlSelection{
+    allowedAudiences?: boolean | number
+    clientAuthentication?: IdpClientCredentialsGenqlSelection
+    discoveryUrl?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+export interface ExternalIdpSettingsDraft {allowedAudiences?: (Scalars['String'][] | null),clientAuthentication?: (IdpClientCredentialsDraft | null),discoveryUrl: Scalars['String']}
+
 export interface ExternalLineItemTotalPriceGenqlSelection{
     price?: BaseMoneyGenqlSelection
     totalPrice?: MoneyGenqlSelection
@@ -13583,6 +13639,17 @@ export interface HttpDestinationAuthenticationGenqlSelection{
 export interface HttpDestinationAuthenticationInput {AuthorizationHeader?: (AuthorizationHeaderInput | null),AzureFunctions?: (AzureFunctionsAuthenticationInput | null)}
 
 export interface HttpDestinationInput {authentication?: (HttpDestinationAuthenticationInput | null),url: Scalars['String']}
+
+export interface IdpClientCredentialsGenqlSelection{
+    clientId?: boolean | number
+    tokenEndpointAuthMethod?: boolean | number
+    on_ClientSecretBasic?: ClientSecretBasicGenqlSelection
+    on_ClientSecretPost?: ClientSecretPostGenqlSelection
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+export interface IdpClientCredentialsDraft {clientId: Scalars['String'],clientSecret: Scalars['String'],tokenEndpointAuthMethod: IdpTokenEndpointAuthMethod}
 
 export interface ImageGenqlSelection{
     dimensions?: DimensionsGenqlSelection
@@ -18765,6 +18832,7 @@ export interface ProjectProjectionGenqlSelection{
     createdAt?: boolean | number
     currencies?: boolean | number
     discounts?: DiscountsConfigurationGenqlSelection
+    externalIdpSettings?: ExternalIdpSettingsGenqlSelection
     externalOAuth?: ExternalOAuthGenqlSelection
     /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
     inventory?: InventoryConfigurationGenqlSelection
@@ -18784,7 +18852,7 @@ export interface ProjectProjectionGenqlSelection{
 
 export interface ProjectSettingsUpdateAction {changeBusinessUnitSearchStatus?: (ChangeProjectSettingsBusinessUnitSearchStatus | null),
 /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
-changeCartDiscountVisualizationSearchStatus?: (ChangeProjectSettingsCartDiscountVisualizationSearchStatus | null),changeCartsConfiguration?: (ChangeProjectSettingsCartsConfiguration | null),changeCountries?: (ChangeProjectSettingsCountries | null),changeCountryTaxRateFallbackEnabled?: (ChangeProjectSettingsCountryTaxRateFallbackEnabled | null),changeCurrencies?: (ChangeProjectSettingsCurrencies | null),changeCustomerSearchStatus?: (ChangeProjectSettingsCustomerSearchStatus | null),changeLanguages?: (ChangeProjectSettingsLanguages | null),changeMessagesConfiguration?: (ChangeProjectSettingsMessagesConfiguration | null),changeMessagesEnabled?: (ChangeProjectSettingsMessagesEnabled | null),changeMyBusinessUnitStatusOnCreation?: (ChangeProjectSettingsMyBusinessUnitStatusOnCreation | null),changeName?: (ChangeProjectSettingsName | null),changeOrderSearchStatus?: (ChangeProjectSettingsOrderSearchStatus | null),changePriceRoundingMode?: (ChangeProjectSettingsPriceRoundingMode | null),changeProductSearchIndexingEnabled?: (ChangeProjectSettingsProductSearchIndexingEnabled | null),changeShoppingListsConfiguration?: (ChangeProjectSettingsShoppingListsConfiguration | null),changeTaxRoundingMode?: (ChangeProjectSettingsTaxRoundingMode | null),changeTotalPriceDiscountDoesNotReduceExternalTax?: (ChangeProjectSettingsTotalPriceDiscountDoesNotReduceExternalTax | null),setDiscountsConfiguration?: (SetProjectSettingsDiscountsConfiguration | null),setExternalOAuth?: (SetProjectSettingsExternalOAuth | null),
+changeCartDiscountVisualizationSearchStatus?: (ChangeProjectSettingsCartDiscountVisualizationSearchStatus | null),changeCartsConfiguration?: (ChangeProjectSettingsCartsConfiguration | null),changeCountries?: (ChangeProjectSettingsCountries | null),changeCountryTaxRateFallbackEnabled?: (ChangeProjectSettingsCountryTaxRateFallbackEnabled | null),changeCurrencies?: (ChangeProjectSettingsCurrencies | null),changeCustomerSearchStatus?: (ChangeProjectSettingsCustomerSearchStatus | null),changeLanguages?: (ChangeProjectSettingsLanguages | null),changeMessagesConfiguration?: (ChangeProjectSettingsMessagesConfiguration | null),changeMessagesEnabled?: (ChangeProjectSettingsMessagesEnabled | null),changeMyBusinessUnitStatusOnCreation?: (ChangeProjectSettingsMyBusinessUnitStatusOnCreation | null),changeName?: (ChangeProjectSettingsName | null),changeOrderSearchStatus?: (ChangeProjectSettingsOrderSearchStatus | null),changePriceRoundingMode?: (ChangeProjectSettingsPriceRoundingMode | null),changeProductSearchIndexingEnabled?: (ChangeProjectSettingsProductSearchIndexingEnabled | null),changeShoppingListsConfiguration?: (ChangeProjectSettingsShoppingListsConfiguration | null),changeTaxRoundingMode?: (ChangeProjectSettingsTaxRoundingMode | null),changeTotalPriceDiscountDoesNotReduceExternalTax?: (ChangeProjectSettingsTotalPriceDiscountDoesNotReduceExternalTax | null),setDiscountsConfiguration?: (SetProjectSettingsDiscountsConfiguration | null),setExternalIdpSettings?: (SetProjectSettingsExternalIdpSettings | null),setExternalOAuth?: (SetProjectSettingsExternalOAuth | null),
 /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
 setMyBusinessUnitAssociateRoleOnCreation?: (SetProjectSettingsMyBusinessUnitAssociateRoleOnCreation | null),setProductCatalogModel?: (SetProjectSettingsProductCatalogModel | null),
 /** BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta */
@@ -21261,6 +21329,8 @@ export interface SetProductVariantKey {key?: (Scalars['String'] | null),sku?: (S
 export interface SetProductVariantTaxClass {sku?: (Scalars['String'] | null),staged?: (Scalars['Boolean'] | null),taxClass?: (Scalars['String'] | null),variantId?: (Scalars['Int'] | null)}
 
 export interface SetProjectSettingsDiscountsConfiguration {discountsConfiguration: DiscountsConfigurationInput}
+
+export interface SetProjectSettingsExternalIdpSettings {externalIdpSettings?: (ExternalIdpSettingsDraft | null)}
 
 export interface SetProjectSettingsExternalOAuth {externalOAuth?: (ExternalOAuthDraft | null)}
 
@@ -25980,6 +26050,22 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
+    const ClientSecretBasic_possibleTypes: string[] = ['ClientSecretBasic']
+    export const isClientSecretBasic = (obj?: { __typename?: any } | null): obj is ClientSecretBasic => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isClientSecretBasic"')
+      return ClientSecretBasic_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const ClientSecretPost_possibleTypes: string[] = ['ClientSecretPost']
+    export const isClientSecretPost = (obj?: { __typename?: any } | null): obj is ClientSecretPost => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isClientSecretPost"')
+      return ClientSecretPost_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
     const CloudEventsSubscriptionsFormat_possibleTypes: string[] = ['CloudEventsSubscriptionsFormat']
     export const isCloudEventsSubscriptionsFormat = (obj?: { __typename?: any } | null): obj is CloudEventsSubscriptionsFormat => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isCloudEventsSubscriptionsFormat"')
@@ -27180,6 +27266,14 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     
 
 
+    const ExternalIdpSettings_possibleTypes: string[] = ['ExternalIdpSettings']
+    export const isExternalIdpSettings = (obj?: { __typename?: any } | null): obj is ExternalIdpSettings => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isExternalIdpSettings"')
+      return ExternalIdpSettings_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
     const ExternalLineItemTotalPrice_possibleTypes: string[] = ['ExternalLineItemTotalPrice']
     export const isExternalLineItemTotalPrice = (obj?: { __typename?: any } | null): obj is ExternalLineItemTotalPrice => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isExternalLineItemTotalPrice"')
@@ -27328,6 +27422,14 @@ export interface setSavedToLineItem {attributeName: Scalars['String'],savedToLin
     export const isHttpDestinationAuthentication = (obj?: { __typename?: any } | null): obj is HttpDestinationAuthentication => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isHttpDestinationAuthentication"')
       return HttpDestinationAuthentication_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const IdpClientCredentials_possibleTypes: string[] = ['ClientSecretBasic','ClientSecretPost']
+    export const isIdpClientCredentials = (obj?: { __typename?: any } | null): obj is IdpClientCredentials => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isIdpClientCredentials"')
+      return IdpClientCredentials_possibleTypes.includes(obj.__typename)
     }
     
 
@@ -32722,6 +32824,11 @@ export const enumDiscountCombinationMode = {
 export const enumFreezeStrategy = {
    HardFreeze: 'HardFreeze' as const,
    SoftFreeze: 'SoftFreeze' as const
+}
+
+export const enumIdpTokenEndpointAuthMethod = {
+   client_secret_basic: 'client_secret_basic' as const,
+   client_secret_post: 'client_secret_post' as const
 }
 
 export const enumIntervalUnit = {

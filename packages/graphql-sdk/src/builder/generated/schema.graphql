@@ -3667,6 +3667,22 @@ type ClassificationShippingRateInputDraftOutput implements ShippingRateInputDraf
   type: String!
 }
 
+type ClientSecretBasic implements IdpClientCredentials {
+  clientId: String!
+
+  """Masked"""
+  clientSecret: String!
+  tokenEndpointAuthMethod: String!
+}
+
+type ClientSecretPost implements IdpClientCredentials {
+  clientId: String!
+
+  """Masked"""
+  clientSecret: String!
+  tokenEndpointAuthMethod: String!
+}
+
 type CloudEventsSubscriptionsFormat implements NotificationFormat {
   cloudEventsVersion: String!
   type: String!
@@ -5483,6 +5499,18 @@ input ExternalDiscountValueInput {
   dummy: String
 }
 
+type ExternalIdpSettings {
+  allowedAudiences: [String!]!
+  clientAuthentication: IdpClientCredentials
+  discoveryUrl: String!
+}
+
+input ExternalIdpSettingsDraft {
+  allowedAudiences: [String!]
+  clientAuthentication: IdpClientCredentialsDraft
+  discoveryUrl: String!
+}
+
 type ExternalLineItemTotalPrice {
   price: BaseMoney!
   totalPrice: Money!
@@ -5818,6 +5846,22 @@ input HttpDestinationAuthenticationInput {
 input HttpDestinationInput {
   authentication: HttpDestinationAuthenticationInput
   url: String!
+}
+
+interface IdpClientCredentials {
+  clientId: String!
+  tokenEndpointAuthMethod: String!
+}
+
+input IdpClientCredentialsDraft {
+  clientId: String!
+  clientSecret: String!
+  tokenEndpointAuthMethod: IdpTokenEndpointAuthMethod!
+}
+
+enum IdpTokenEndpointAuthMethod {
+  client_secret_basic
+  client_secret_post
 }
 
 type Image {
@@ -12445,6 +12489,7 @@ type ProjectProjection {
   createdAt: DateTime!
   currencies: [Currency!]!
   discounts: DiscountsConfiguration!
+  externalIdpSettings: ExternalIdpSettings
   externalOAuth: ExternalOAuth
 
   """
@@ -12487,6 +12532,7 @@ input ProjectSettingsUpdateAction {
   changeTaxRoundingMode: ChangeProjectSettingsTaxRoundingMode
   changeTotalPriceDiscountDoesNotReduceExternalTax: ChangeProjectSettingsTotalPriceDiscountDoesNotReduceExternalTax
   setDiscountsConfiguration: SetProjectSettingsDiscountsConfiguration
+  setExternalIdpSettings: SetProjectSettingsExternalIdpSettings
   setExternalOAuth: SetProjectSettingsExternalOAuth
 
   """
@@ -16807,6 +16853,10 @@ input SetProductVariantTaxClass {
 
 input SetProjectSettingsDiscountsConfiguration {
   discountsConfiguration: DiscountsConfigurationInput!
+}
+
+input SetProjectSettingsExternalIdpSettings {
+  externalIdpSettings: ExternalIdpSettingsDraft
 }
 
 input SetProjectSettingsExternalOAuth {
