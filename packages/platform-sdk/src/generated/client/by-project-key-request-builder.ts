@@ -417,7 +417,7 @@ export class ByProjectKeyRequestBuilder {
     })
   }
   /**
-   *	A staged quote holds the negotiation between the [Buyer](/api/quotes-overview#buyer) and the [Seller](/api/quotes-overview#seller).
+   *	A staged quote holds the negotiation between the [Buyer](/commerce/quotes-overview#buyer) and the [Seller](/commerce/quotes-overview#seller).
    */
   public stagedQuotes(): ByProjectKeyStagedQuotesRequestBuilder {
     return new ByProjectKeyStagedQuotesRequestBuilder({

@@ -13,7 +13,7 @@ export interface LocalizedString {
 }
 export interface Asset {
   /**
-   *	Unique identifier of the Asset. Not required when importing Assets using the [Import API](/import-export/import-resources).
+   *	Unique identifier of the Asset. Not required when importing Assets using the [Import API](/import-api/import-resources).
    *
    *
    */
@@ -840,7 +840,7 @@ export interface IKeyReference {
   readonly key: string
 }
 /**
- *	The representation of a [Line Item](/api/carts-orders-overview#line-items) in a [Cart](ctp:api:type:Cart) or in an [Order](ctp:api:type:Order).
+ *	The representation of a [Line Item](/commerce/carts-orders-overview#line-items) in a [Cart](ctp:api:type:Cart) or in an [Order](ctp:api:type:Order).
  *
  */
 export interface LineItem {
@@ -2496,8 +2496,8 @@ export interface DiscountedTotalPricePortion {
   readonly discountedAmount: TypedMoney
 }
 /**
- *	This mode determines the type of Prices used for [price selection](/api/pricing-and-discounts-overview#price-selection) by Line Items and Products.
- *	For more information about the difference between the Prices, see [Pricing](/api/pricing-and-discounts-overview).
+ *	This mode determines the type of Prices used for [price selection](/commerce/pricing-and-discounts-overview#price-selection) by Line Items and Products.
+ *	For more information about the difference between the Prices, see [Pricing](/commerce/pricing-and-discounts-overview).
  *
  */
 export enum ProductPriceModeEnumValues {

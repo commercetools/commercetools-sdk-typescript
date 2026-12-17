@@ -99,7 +99,7 @@ export interface Quote extends BaseResource {
    */
   readonly stagedQuote: StagedQuoteReference
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who owns the Quote.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who owns the Quote.
    *
    *
    */
@@ -119,19 +119,19 @@ export interface Quote extends BaseResource {
    */
   readonly validTo?: string
   /**
-   *	Message from the [Seller](/api/quotes-overview#seller) included in the offer.
+   *	Message from the [Seller](/commerce/quotes-overview#seller) included in the offer.
    *
    *
    */
   readonly sellerComment?: string
   /**
-   *	Message from the [Buyer](/api/quotes-overview#buyer) included in the [renegotiation request](ctp:api:type:QuoteRequestQuoteRenegotiationAction).
+   *	Message from the [Buyer](/commerce/quotes-overview#buyer) included in the [renegotiation request](ctp:api:type:QuoteRequestQuoteRenegotiationAction).
    *
    *
    */
   readonly buyerComment?: string
   /**
-   *	The Store to which the [Buyer](/api/quotes-overview#buyer) belongs.
+   *	The Store to which the [Buyer](/commerce/quotes-overview#buyer) belongs.
    *
    *
    */
@@ -271,7 +271,7 @@ export interface Quote extends BaseResource {
   readonly state?: StateReference
   /**
    *	The purchase order number is typically set by the [Buyer](/quotes-overview#buyer) on a [QuoteRequest](ctp:api:type:QuoteRequest) to
-   *	track the purchase order during the [quote and order flow](/api/quotes-overview#intended-workflow).
+   *	track the purchase order during the [quote and order flow](/commerce/quotes-overview#intended-workflow).
    *
    *
    */
@@ -481,7 +481,7 @@ export interface QuoteChangeQuoteStateAction extends IQuoteUpdateAction {
 export interface QuoteRequestQuoteRenegotiationAction extends IQuoteUpdateAction {
   readonly action: 'requestQuoteRenegotiation'
   /**
-   *	Message from the [Buyer](/api/quotes-overview#buyer) regarding the Quote renegotiation request.
+   *	Message from the [Buyer](/commerce/quotes-overview#buyer) regarding the Quote renegotiation request.
    *
    *
    */

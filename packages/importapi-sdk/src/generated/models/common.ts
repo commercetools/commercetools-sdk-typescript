@@ -224,7 +224,7 @@ export interface IKeyReference {
   readonly typeId: ReferenceType
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Cart
+ *	Used by the [Import API](/import-api/overview) to identify a Cart
  */
 export interface CartKeyReference extends IKeyReference {
   readonly typeId: 'cart'
@@ -235,7 +235,7 @@ export interface CartKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a CartDiscount.
+ *	Used by the [Import API](/import-api/overview) to identify a CartDiscount.
  */
 export interface CartDiscountKeyReference extends IKeyReference {
   readonly typeId: 'cart-discount'
@@ -246,7 +246,7 @@ export interface CartDiscountKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Category.
+ *	Used by the [Import API](/import-api/overview) to identify a Category.
  */
 export interface CategoryKeyReference extends IKeyReference {
   readonly typeId: 'category'
@@ -257,7 +257,7 @@ export interface CategoryKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Channel.
+ *	Used by the [Import API](/import-api/overview) to identify a Channel.
  */
 export interface ChannelKeyReference extends IKeyReference {
   readonly typeId: 'channel'
@@ -268,7 +268,7 @@ export interface ChannelKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Customer.
+ *	Used by the [Import API](/import-api/overview) to identify a Customer.
  */
 export interface CustomerKeyReference extends IKeyReference {
   readonly typeId: 'customer'
@@ -279,7 +279,7 @@ export interface CustomerKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a CustomerGroup.
+ *	Used by the [Import API](/import-api/overview) to identify a CustomerGroup.
  */
 export interface CustomerGroupKeyReference extends IKeyReference {
   readonly typeId: 'customer-group'
@@ -290,7 +290,7 @@ export interface CustomerGroupKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a CustomObject.
+ *	Used by the [Import API](/import-api/overview) to identify a CustomObject.
  */
 export interface CustomObjectKeyReference extends IKeyReference {
   readonly typeId: 'key-value-document'
@@ -306,7 +306,7 @@ export interface CustomObjectKeyReference extends IKeyReference {
   readonly container: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a DiscountCode.
+ *	Used by the [Import API](/import-api/overview) to identify a DiscountCode.
  */
 export interface DiscountCodeKeyReference extends IKeyReference {
   readonly typeId: 'discount-code'
@@ -330,7 +330,7 @@ export interface OrderKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Payment.
+ *	Used by the [Import API](/import-api/overview) to identify a Payment.
  */
 export interface PaymentKeyReference extends IKeyReference {
   readonly typeId: 'payment'
@@ -341,7 +341,7 @@ export interface PaymentKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify an Embedded Price.
+ *	Used by the [Import API](/import-api/overview) to identify an Embedded Price.
  */
 export interface PriceKeyReference extends IKeyReference {
   readonly typeId: 'price'
@@ -352,7 +352,7 @@ export interface PriceKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Product.
+ *	Used by the [Import API](/import-api/overview) to identify a Product.
  */
 export interface ProductKeyReference extends IKeyReference {
   readonly typeId: 'product'
@@ -363,7 +363,7 @@ export interface ProductKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a ProductDiscount.
+ *	Used by the [Import API](/import-api/overview) to identify a ProductDiscount.
  */
 export interface ProductDiscountKeyReference extends IKeyReference {
   readonly typeId: 'product-discount'
@@ -374,7 +374,7 @@ export interface ProductDiscountKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a ProductType.
+ *	Used by the [Import API](/import-api/overview) to identify a ProductType.
  */
 export interface ProductTypeKeyReference extends IKeyReference {
   readonly typeId: 'product-type'
@@ -385,7 +385,7 @@ export interface ProductTypeKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a ProductVariant.
+ *	Used by the [Import API](/import-api/overview) to identify a ProductVariant.
  */
 export interface ProductVariantKeyReference extends IKeyReference {
   readonly typeId: 'product-variant'
@@ -396,7 +396,7 @@ export interface ProductVariantKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a ShippingMethod.
+ *	Used by the [Import API](/import-api/overview) to identify a ShippingMethod.
  */
 export interface ShippingMethodKeyReference extends IKeyReference {
   readonly typeId: 'shipping-method'
@@ -407,7 +407,7 @@ export interface ShippingMethodKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a State.
+ *	Used by the [Import API](/import-api/overview) to identify a State.
  */
 export interface StateKeyReference extends IKeyReference {
   readonly typeId: 'state'
@@ -418,7 +418,7 @@ export interface StateKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Store.
+ *	Used by the [Import API](/import-api/overview) to identify a Store.
  */
 export interface StoreKeyReference extends IKeyReference {
   readonly typeId: 'store'
@@ -429,7 +429,7 @@ export interface StoreKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a TaxCategory.
+ *	Used by the [Import API](/import-api/overview) to identify a TaxCategory.
  */
 export interface TaxCategoryKeyReference extends IKeyReference {
   readonly typeId: 'tax-category'
@@ -440,7 +440,7 @@ export interface TaxCategoryKeyReference extends IKeyReference {
   readonly key: string
 }
 /**
- *	Used by the [Import API](/import-export/overview) to identify a Type.
+ *	Used by the [Import API](/import-api/overview) to identify a Type.
  */
 export interface TypeKeyReference extends IKeyReference {
   readonly typeId: 'type'

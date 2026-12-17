@@ -12,7 +12,7 @@ import { Label } from './label'
 /**
  *	Captures the differences between the previous and next version of a resource.
  *
- *	The maximum number of Records that can be stored and their retention period are subject to a [limit](/api/limits#change-history).
+ *	The maximum number of Records that can be stored and their retention period are subject to a [limit](/change-history-api/overview#limits).
  *
  */
 export interface Record {

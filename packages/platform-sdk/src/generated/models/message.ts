@@ -20880,13 +20880,13 @@ export interface QuoteCustomerChangedMessage extends IMessage {
    */
   readonly resourceUserProvidedIdentifiers?: UserProvidedIdentifiers
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who now owns the Quote.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who now owns the Quote.
    *
    *
    */
   readonly customer: CustomerReference
   /**
-   *	The previous [Buyer](/api/quotes-overview#buyer).
+   *	The previous [Buyer](/commerce/quotes-overview#buyer).
    *
    *
    */
@@ -21020,7 +21020,7 @@ export interface QuoteRenegotiationRequestedMessage extends IMessage {
    */
   readonly resourceUserProvidedIdentifiers?: UserProvidedIdentifiers
   /**
-   *	Message from the [Buyer](/api/quotes-overview#buyer) regarding the Quote renegotiation request.
+   *	Message from the [Buyer](/commerce/quotes-overview#buyer) regarding the Quote renegotiation request.
    *
    *
    */
@@ -21160,13 +21160,13 @@ export interface QuoteRequestCustomerChangedMessage extends IMessage {
    */
   readonly resourceUserProvidedIdentifiers?: UserProvidedIdentifiers
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who now owns the Quote Request.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who now owns the Quote Request.
    *
    *
    */
   readonly customer: CustomerReference
   /**
-   *	The previous [Buyer](/api/quotes-overview#buyer).
+   *	The previous [Buyer](/commerce/quotes-overview#buyer).
    *
    *
    */
@@ -32527,13 +32527,13 @@ export interface QuoteCreatedMessagePayload extends IMessagePayload {
 export interface QuoteCustomerChangedMessagePayload extends IMessagePayload {
   readonly type: 'QuoteCustomerChanged'
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who now owns the Quote.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who now owns the Quote.
    *
    *
    */
   readonly customer: CustomerReference
   /**
-   *	The previous [Buyer](/api/quotes-overview#buyer).
+   *	The previous [Buyer](/commerce/quotes-overview#buyer).
    *
    *
    */
@@ -32553,7 +32553,7 @@ export interface QuoteDeletedMessagePayload extends IMessagePayload {
 export interface QuoteRenegotiationRequestedMessagePayload extends IMessagePayload {
   readonly type: 'QuoteRenegotiationRequested'
   /**
-   *	Message from the [Buyer](/api/quotes-overview#buyer) regarding the Quote renegotiation request.
+   *	Message from the [Buyer](/commerce/quotes-overview#buyer) regarding the Quote renegotiation request.
    *
    *
    */
@@ -32579,13 +32579,13 @@ export interface QuoteRequestCreatedMessagePayload extends IMessagePayload {
 export interface QuoteRequestCustomerChangedMessagePayload extends IMessagePayload {
   readonly type: 'QuoteRequestCustomerChanged'
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who now owns the Quote Request.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who now owns the Quote Request.
    *
    *
    */
   readonly customer: CustomerReference
   /**
-   *	The previous [Buyer](/api/quotes-overview#buyer).
+   *	The previous [Buyer](/commerce/quotes-overview#buyer).
    *
    *
    */

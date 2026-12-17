@@ -426,7 +426,7 @@ export interface ProductDraft {
   /**
    *	User-defined unique identifier for the Product.
    *
-   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the [Import API](/api/import-export/overview) and the [Merchant Center](/merchant-center/import-data).
+   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Products with the [Import API](/import-api/overview) and the [Merchant Center](/merchant-center/import-data).
    *
    *
    */
@@ -572,8 +572,8 @@ export interface ProductPagedQueryResponse {
   readonly results: Product[]
 }
 /**
- *	This mode determines the type of Prices used for [price selection](/api/pricing-and-discounts-overview#price-selection) by Line Items and Products.
- *	For more information about the difference between the Prices, see [Pricing](/api/pricing-and-discounts-overview).
+ *	This mode determines the type of Prices used for [price selection](/commerce/pricing-and-discounts-overview#price-selection) by Line Items and Products.
+ *	For more information about the difference between the Prices, see [Pricing](/commerce/pricing-and-discounts-overview).
  *
  *	In Projects with the [ProductCatalogModel](ctp:api:type:ProductCatalogModel) `Classic`, you can configure the price mode.
  *	In Projects with the `Modular` catalog model, the price mode is always `Standalone` and cannot be configured.
@@ -2323,7 +2323,7 @@ export interface ProductSetKeyAction extends IProductUpdateAction {
   /**
    *	Value to set. If omitted, any existing value is removed.
    *
-   *	To update a Product using the [Import API](/api/import-export/overview) and the [Merchant Center](/merchant-center/import-data), the Product `key` must match the pattern `^[A-Za-z0-9_-]{2,256}$`.
+   *	To update a Product using the [Import API](/import-api/overview) and the [Merchant Center](/merchant-center/import-data), the Product `key` must match the pattern `^[A-Za-z0-9_-]{2,256}$`.
    *
    *
    */

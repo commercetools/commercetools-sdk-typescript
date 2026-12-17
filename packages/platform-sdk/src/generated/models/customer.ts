@@ -106,7 +106,7 @@ export interface Customer extends BaseResource {
    */
   readonly createdBy?: CreatedBy
   /**
-   *	Email address of the Customer that is [unique](/api/customers-overview#customer-uniqueness) for an entire Project or to a Store the Customer is assigned to.
+   *	Email address of the Customer that is [unique](/commerce/customers-overview#customer-uniqueness) for an entire Project or to a Store the Customer is assigned to.
    *	It is the mandatory unique identifier of a Customer.
    *
    *
@@ -297,7 +297,7 @@ export interface CustomerCreateEmailToken {
 }
 export interface CustomerCreatePasswordResetToken {
   /**
-   *	Email address of the Customer treated as [case-insensitive](/api/customers-overview#email-case-insensitivity).
+   *	Email address of the Customer treated as [case-insensitive](/commerce/customers-overview#email-case-insensitivity).
    *
    *
    */
@@ -320,7 +320,7 @@ export interface CustomerDraft {
    *	User-defined unique identifier for the Customer.
    *	The `key` field is preferred over `customerNumber` as it is mutable and provides more flexibility.
    *
-   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Customers with the [Import API](/api/import-export/overview).
+   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing Customers with the [Import API](/import-api/overview).
    *
    *
    */
@@ -341,7 +341,7 @@ export interface CustomerDraft {
    */
   readonly externalId?: string
   /**
-   *	Email address of the Customer that must be [unique](/api/customers-overview#customer-uniqueness) for an entire Project or to a Store the Customer is assigned to.
+   *	Email address of the Customer that must be [unique](/commerce/customers-overview#customer-uniqueness) for an entire Project or to a Store the Customer is assigned to.
    *	It is the mandatory unique identifier of a Customer.
    *
    *
@@ -684,7 +684,7 @@ export interface CustomerSignInResult {
 }
 export interface CustomerSignin {
   /**
-   *	Email address of the Customer treated as [case-insensitive](/api/customers-overview#email-case-insensitivity).
+   *	Email address of the Customer treated as [case-insensitive](/commerce/customers-overview#email-case-insensitivity).
    *
    *
    */
@@ -875,7 +875,7 @@ export interface MyCustomerResetPassword {
 }
 export interface MyCustomerSignin {
   /**
-   *	Email address of the Customer treated as [case-insensitive](/api/customers-overview#email-case-insensitivity).
+   *	Email address of the Customer treated as [case-insensitive](/commerce/customers-overview#email-case-insensitivity).
    *
    *
    */
@@ -1093,7 +1093,7 @@ export interface CustomerRemoveShippingAddressIdAction extends ICustomerUpdateAc
 }
 /**
  *	Removes the association to a Store from the Customer.
- *	If no more Stores are assigned, the Customer becomes a [global Customer](/api/customers-overview#global-versus-store-specific-customers).
+ *	If no more Stores are assigned, the Customer becomes a [global Customer](/commerce/customers-overview#global-versus-store-specific-customers).
  *
  */
 export interface CustomerRemoveStoreAction extends ICustomerUpdateAction {
@@ -1413,7 +1413,7 @@ export interface CustomerSetSalutationAction extends ICustomerUpdateAction {
 }
 /**
  *	Sets the Stores the Customer account is associated with.
- *	If no Stores are specified, the Customer becomes a [global Customer](/api/customers-overview#global-versus-store-specific-customers).
+ *	If no Stores are specified, the Customer becomes a [global Customer](/commerce/customers-overview#global-versus-store-specific-customers).
  *
  *	This action generates the [CustomerStoresSet](ctp:api:type:CustomerStoresSetMessage) Message.
  *

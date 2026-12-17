@@ -3619,7 +3619,7 @@ export interface RequestQuoteRenegotiationChange extends IChange {
    */
   readonly nextValue: QuoteState
   /**
-   *	Message from the [Buyer](/api/quotes-overview#buyer) regarding the [Quote](ctp:api:type:Quote) renegotiation request.
+   *	Message from the [Buyer](/commerce/quotes-overview#buyer) regarding the [Quote](ctp:api:type:Quote) renegotiation request.
    *
    */
   readonly buyerComment: string

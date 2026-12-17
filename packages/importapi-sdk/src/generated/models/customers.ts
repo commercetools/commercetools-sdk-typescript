@@ -176,7 +176,7 @@ export interface CustomerAddress {
 /**
  *	Represents the data used to import a Customer. Once imported, this data is persisted as a [Customer](ctp:api:type:Customer) in the Project.
  *
- *	When updating an existing Customer, `addresses`, `customerGroup`, and `custom` omitted from the import are removed from the Customer. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/api/import-export/overview#omitted-values-are-removed-on-update).
+ *	When updating an existing Customer, `addresses`, `customerGroup`, and `custom` omitted from the import are removed from the Customer. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/import-api/overview#omitted-values-are-removed-on-update).
  *
  */
 export interface CustomerImport extends ImportResource {
@@ -198,7 +198,7 @@ export interface CustomerImport extends ImportResource {
    */
   readonly email: string
   /**
-   *	Maps to `Customer.password`. Required when `authenticationMode` is set to `Password`. This field is only used when creating new Customers, and is ignored when updating Customers. However, due to the Import API's [upsert behavior](/import-export/overview#how-are-resources-created-or-updated), a non-empty value must still be provided when updating Customers.
+   *	Maps to `Customer.password`. Required when `authenticationMode` is set to `Password`. This field is only used when creating new Customers, and is ignored when updating Customers. However, due to the Import API's [upsert behavior](/import-api/overview#how-are-resources-created-or-updated), a non-empty value must still be provided when updating Customers.
    *
    *
    */

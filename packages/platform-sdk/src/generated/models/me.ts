@@ -411,7 +411,7 @@ export interface MyCompanyDraft extends IMyBusinessUnitDraft {
 }
 export interface MyCustomerDraft {
   /**
-   *	Email address of the Customer that is [unique](/api/customers-overview#customer-uniqueness) for an entire Project or Store the Customer is assigned to.
+   *	Email address of the Customer that is [unique](/commerce/customers-overview#customer-uniqueness) for an entire Project or Store the Customer is assigned to.
    *	It is the mandatory unique identifier of a Customer.
    *
    *
@@ -1610,7 +1610,7 @@ export interface MyCartApplyDeltaToLineItemShippingDetailsTargetsAction extends 
  *	it will be changed to `ExternalPrice` and the existing `externalPrice` value, i.e. `LineItem.price`, will be retained.
  *	The LineItem total will be calculated by the system instead, so that the `externalTotalPrice` will be dropped.
  *
- *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/api/inventory-overview#quantity-limits).
+ *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/commerce/inventory-overview#quantity-limits).
  *
  *	If using [InventoryMode](ctp:api:type:InventoryMode) `ReserveOnCart`:
  *	- If the requested quantity cannot be reserved, the Line Item quantity does not change and a reservation warning is returned in the Cart response.
@@ -1972,7 +1972,7 @@ export interface MyCartSetLineItemShippingDetailsAction extends IMyCartUpdateAct
 /**
  *	Performing this action does not reserve stock. Stock is only reserved at Order creation if the [InventoryMode](ctp:api:type:InventoryMode) of the Cart is `TrackOnly` or `ReserveOnOrder`.
  *
- *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/api/inventory-overview#quantity-limits).
+ *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/commerce/inventory-overview#quantity-limits).
  *
  */
 export interface MyCartSetLineItemSupplyChannelAction extends IMyCartUpdateAction {
@@ -2563,7 +2563,7 @@ export interface MyPaymentSetTransactionCustomFieldAction extends IMyPaymentUpda
   readonly value?: any
 }
 /**
- *	When accepting, declining, or renegotiating [B2B Quotes](/api/business-units-and-associates-overview#b2b-resources), the Customer must have the `AcceptMyQuotes`, `DeclineMyQuotes`, or `RenegotiateMyQuotes` [Permission](ctp:api:type:Permission), respectively. If the required [Permission](ctp:api:type:Permission) is missing, an [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError) error is returned.
+ *	When accepting, declining, or renegotiating [B2B Quotes](/commerce/business-units-and-associates-overview#b2b-resources), the Customer must have the `AcceptMyQuotes`, `DeclineMyQuotes`, or `RenegotiateMyQuotes` [Permission](ctp:api:type:Permission), respectively. If the required [Permission](ctp:api:type:Permission) is missing, an [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError) error is returned.
  */
 export interface MyQuoteChangeMyQuoteStateAction extends IMyQuoteUpdateAction {
   readonly action: 'changeMyQuoteState'

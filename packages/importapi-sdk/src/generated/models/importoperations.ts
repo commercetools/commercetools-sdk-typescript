@@ -132,7 +132,7 @@ export interface ImportOperationStatus {
    */
   readonly state: ImportOperationState
   /**
-   *	[Errors](/import-export/error) for the [ImportOperation](#importoperation).
+   *	[Errors](/api/errors#import-api-specific-errors) for the [ImportOperation](#importoperation).
    *
    *
    */

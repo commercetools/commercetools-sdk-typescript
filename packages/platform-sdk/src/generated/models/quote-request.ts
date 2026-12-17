@@ -96,7 +96,7 @@ export interface QuoteRequest extends BaseResource {
    */
   readonly comment?: string
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who owns the request.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who owns the request.
    *
    *
    */
@@ -109,7 +109,7 @@ export interface QuoteRequest extends BaseResource {
    */
   readonly customerGroup?: CustomerGroupReference
   /**
-   *	The Store to which the [Buyer](/api/quotes-overview#buyer) belongs.
+   *	The Store to which the [Buyer](/commerce/quotes-overview#buyer) belongs.
    *
    *
    */
