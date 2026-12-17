@@ -11538,6 +11538,43 @@ type ProductSearchResult {
   product(localesProjection: [String!], storeProjection: String): Product!
 }
 
+enum ProductSearchUserQueryMode {
+  """
+  Combines `lexical` and `semantic` matching into one ranking. Recommended for a storefront search bar or a chatbot. To look up a Product by a SKU alone, `lexical` is more precise. Only available if the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on) is enabled. If `sort` is set, the API retrieves Products based on the specified query criteria and then orders the result by the provided sort criteria.
+  """
+  hybrid
+
+  """
+  Keyword search across the Product fields configured for the Project. By default, these are the Product `key`, `name`, `description`, `searchKeywords`, and `slug`, and the SKU and key of each Product Variant. A SKU or key matches exactly, and the match ignores case. The more words the search text contains, the higher the chance that the request returns no Products.
+  """
+  lexical
+
+  """
+  Matches the meaning of the search text against a representation of each Product. Returns Products whose text does not contain the search terms if their meaning is similar. Only available if the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on) is enabled.
+  """
+  semantic
+}
+
+"""
+Search text entered by a shopper and the search mode that the API applies to it. For more information, see [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on).
+"""
+input ProductSearchUserQueryValueInput {
+  """
+  Locale of the search text. The API uses it to select the localized Product fields to match against. Use a Locale that is configured on the Project and used in your localized Product data, for example, `en-US`. The field is mandatory and has no default. A Locale that isn't configured on the Project returns a `LanguageNotConfigured` error.
+  """
+  language: String!
+
+  """
+  Search mode that the API applies to `value`. If not set, the API uses `lexical`.
+  """
+  mode: ProductSearchUserQueryMode
+
+  """
+  Search text as entered by the shopper, for example, `warm parka for skiing`.
+  """
+  value: String!
+}
+
 type ProductSearchVariant {
   """Returns all recurrence prices based on the price selection rules."""
   allRecurrencePrices(channelId: String, country: Country, currency: Currency!, customerGroupId: String, date: DateTime, recurrencePolicyId: String, returnAllPricesByRecurrencePolicy: Boolean): [ProductPriceSearch!]
@@ -12928,7 +12965,20 @@ type Query {
     sort: [String!]
     where: String
   ): ProductQueryResult!
-  productsSearch(facets: [ProductSearchFacetExpressionInput!], limit: Int, markMatchingVariants: Boolean, offset: Int, postFilter: SearchQueryInput, query: SearchQueryInput, sort: [SearchSortingInput!]): ProductPagedSearchResponse
+  productsSearch(
+    facets: [ProductSearchFacetExpressionInput!]
+    limit: Int
+    markMatchingVariants: Boolean
+    offset: Int
+    postFilter: SearchQueryInput
+    query: SearchQueryInput
+    sort: [SearchSortingInput!]
+
+    """
+    Search text entered by a shopper, matched using the selected search mode (`ProductSearchUserQueryMode`). The `semantic` and `hybrid` modes require the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on). The `lexical` mode works on every Project by default. You can combine `userQuery` with `query`, `postFilter`, `facets`, `sort`, and pagination. If `sort` is not set, the results are sorted by `userQuery` relevance.
+    """
+    userQuery: ProductSearchUserQueryValueInput
+  ): ProductPagedSearchResponse
   project: ProjectProjection!
   quote(
     """Queries with specified ID"""
