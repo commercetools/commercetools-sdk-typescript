@@ -76,7 +76,7 @@ export interface WhitespaceTokenizer extends ISuggestTokenizer {
  *
  *	This is the minimal representation required for creating a Product in Composable Commerce.
  *
- *	When updating an existing Product, `categories`, `taxCategory`, and product-level `attributes` omitted from the import are removed from the Product. Omitting `attributes` removes all product-level Attributes, and a partial list removes every Attribute that is not in the list. Include all existing values you want to keep. ProductImport does not change ProductVariants or Prices. For more information, see [Omitted values are removed on update](/api/import-export/overview#omitted-values-are-removed-on-update).
+ *	When updating an existing Product, `categories`, `taxCategory`, and product-level `attributes` omitted from the import are removed from the Product. Omitting `attributes` removes all product-level Attributes, and a partial list removes every Attribute that is not in the list. Include all existing values you want to keep. ProductImport does not change ProductVariants or Prices. For more information, see [Omitted values are removed on update](/import-api/overview#omitted-values-are-removed-on-update).
  *
  */
 export interface ProductImport extends ImportResource {
@@ -164,7 +164,7 @@ export interface ProductImport extends ImportResource {
    */
   readonly state?: StateKeyReference
   /**
-   *	Determines the published status and current/staged projection of the Product. For more information, see [Managing the published state of Products](/import-export/best-practices#manage-published-state-of-products).
+   *	Determines the published status and current/staged projection of the Product. For more information, see [Managing the published state of Products](/import-api/best-practices#manage-published-state-of-products).
    *
    *
    */

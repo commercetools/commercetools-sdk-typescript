@@ -4,12 +4,15 @@
  * For more information about the commercetools platform APIs, visit https://docs.commercetools.com/.
  */
 
+import { InventoryMode } from './cart'
+import { ChannelReference } from './channel'
 import {
   BaseResource,
   CreatedBy,
   LastModifiedBy,
   LocalizedString,
 } from './common'
+import { StoreKeyReference } from './store'
 
 /**
  *	Represents an MCP Server configuration that exposes a set of tools to AI agents via the Model Context Protocol.
@@ -94,17 +97,22 @@ export interface McpServer extends BaseResource {
  *
  */
 export enum McpServerAuthenticationModeValues {
+  BuyerIdentity = 'BuyerIdentity',
   ClientCredentials = 'ClientCredentials',
   CommercetoolsIdentity = 'CommercetoolsIdentity',
 }
 
 export type McpServerAuthenticationMode =
-  'ClientCredentials' | 'CommercetoolsIdentity' | (string & {})
+  | 'BuyerIdentity'
+  | 'ClientCredentials'
+  | 'CommercetoolsIdentity'
+  | (string & {})
 /**
- *	Connection configuration of an MCP Server. The `type` discriminator determines the concrete configuration shape and the set of tools available for this MCP Server. Only [CommerceMcpServerConfig](ctp:api:type:CommerceMcpServerConfig) is supported.
+ *	Connection configuration of an MCP Server. The `type` discriminator determines the concrete configuration shape and the set of tools available for this MCP Server. Supported values are [CommerceMcpServerConfig](ctp:api:type:CommerceMcpServerConfig) and [UCPShopperMcpServerConfig](ctp:api:type:UCPShopperMcpServerConfig).
  *
  */
-export type McpServerConfig = CommerceMcpServerConfig
+export type McpServerConfig =
+  CommerceMcpServerConfig | UCPShopperMcpServerConfig
 export interface IMcpServerConfig {
   /**
    *	MCP Server type. Determines the shape of the configuration and the set of tools available for this MCP Server.
@@ -158,10 +166,11 @@ export interface CommerceMcpServerConfig extends IMcpServerConfig {
   readonly toolOutputFormatting?: McpServerToolOutputFormatting
 }
 /**
- *	Connection configuration for creating or updating an MCP Server. The `type` discriminator determines the concrete configuration shape and the set of tools available for this MCP Server. Only [CommerceMcpServerConfigDraft](ctp:api:type:CommerceMcpServerConfigDraft) is supported.
+ *	Connection configuration for creating or updating an MCP Server. The `type` discriminator determines the concrete configuration shape and the set of tools available for this MCP Server. Supported values are [CommerceMcpServerConfigDraft](ctp:api:type:CommerceMcpServerConfigDraft) and [UCPShopperMcpServerConfigDraft](ctp:api:type:UCPShopperMcpServerConfigDraft).
  *
  */
-export type McpServerConfigDraft = CommerceMcpServerConfigDraft
+export type McpServerConfigDraft =
+  CommerceMcpServerConfigDraft | UCPShopperMcpServerConfigDraft
 export interface IMcpServerConfigDraft {
   /**
    *	MCP Server type. Determines the shape of the configuration and the set of tools available for this MCP Server.
@@ -251,6 +260,8 @@ export interface McpServerDraft {
 }
 /**
  *	Response field-filtering rules applied to `tools/call` results on the MCP Server. Every field is optional; an empty object filters nothing.
+ *
+ *	On a [Shopper MCP Server](ctp:api:type:UCPShopperMcpServerConfig), only `fieldPaths` are accepted under `redact` and `drop`; `fieldNames`, `fieldNameContains`, and `fieldPathsToKeep` are rejected. See [Trim catalog responses](/dev-tooling/mcp/shopper-mcp#trim-catalog-responses).
  *
  */
 export interface McpServerJsonOutputFiltering {
@@ -357,15 +368,17 @@ export enum McpServerStateValues {
 export type McpServerState = 'Disabled' | 'Enabled' | (string & {})
 /**
  *	Identifies a tool that can be enabled on an MCP Server.
- *	For more information about the functions of each tool, see [Commerce MCP Server tools](/dev-tooling/mcp/commerce-mcp#available-tools).
+ *	For more information about the functions of each tool, see [Commerce MCP Server tools](/dev-tooling/mcp/commerce-mcp#available-tools) and [Shopper MCP tools](/dev-tooling/mcp/shopper-mcp#available-tools).
  *
  */
 export enum McpServerToolValues {
   All = 'all',
+  CancelCart = 'cancel_cart',
   CreateApplications = 'create_applications',
   CreateAttributeGroups = 'create_attribute_groups',
   CreateBulk = 'create_bulk',
   CreateBusinessUnits = 'create_business_units',
+  CreateCart = 'create_cart',
   CreateCartDiscounts = 'create_cart_discounts',
   CreateCarts = 'create_carts',
   CreateCategories = 'create_categories',
@@ -400,6 +413,10 @@ export enum McpServerToolValues {
   CreateTransactions = 'create_transactions',
   CreateTypes = 'create_types',
   CreateZones = 'create_zones',
+  GetCart = 'get_cart',
+  GetOrder = 'get_order',
+  GetProduct = 'get_product',
+  LookupCatalog = 'lookup_catalog',
   ReadAll = 'read_all',
   ReadApplications = 'read_applications',
   ReadAttributeGroups = 'read_attribute_groups',
@@ -444,10 +461,12 @@ export enum McpServerToolValues {
   ReadTypes = 'read_types',
   ReadZones = 'read_zones',
   ReplicateCarts = 'replicate_carts',
+  SearchCatalog = 'search_catalog',
   UpdateApplications = 'update_applications',
   UpdateAttributeGroups = 'update_attribute_groups',
   UpdateBulk = 'update_bulk',
   UpdateBusinessUnits = 'update_business_units',
+  UpdateCart = 'update_cart',
   UpdateCartDiscounts = 'update_cart_discounts',
   UpdateCarts = 'update_carts',
   UpdateCategories = 'update_categories',
@@ -487,10 +506,12 @@ export enum McpServerToolValues {
 
 export type McpServerTool =
   | 'all'
+  | 'cancel_cart'
   | 'create_applications'
   | 'create_attribute_groups'
   | 'create_bulk'
   | 'create_business_units'
+  | 'create_cart'
   | 'create_cart_discounts'
   | 'create_carts'
   | 'create_categories'
@@ -525,6 +546,10 @@ export type McpServerTool =
   | 'create_transactions'
   | 'create_types'
   | 'create_zones'
+  | 'get_cart'
+  | 'get_order'
+  | 'get_product'
+  | 'lookup_catalog'
   | 'read_all'
   | 'read_applications'
   | 'read_attribute_groups'
@@ -569,10 +594,12 @@ export type McpServerTool =
   | 'read_types'
   | 'read_zones'
   | 'replicate_carts'
+  | 'search_catalog'
   | 'update_applications'
   | 'update_attribute_groups'
   | 'update_bulk'
   | 'update_business_units'
+  | 'update_cart'
   | 'update_cart_discounts'
   | 'update_carts'
   | 'update_categories'
@@ -703,10 +730,18 @@ export type McpServerUpdateAction =
   | McpServerRemoveToolAction
   | McpServerRemoveToolCustomizationAction
   | McpServerSetAuthenticationModeAction
+  | McpServerSetCountryAction
+  | McpServerSetCurrencyCodeAction
   | McpServerSetDescriptionAction
+  | McpServerSetDistributionChannelAction
+  | McpServerSetInventoryModeAction
   | McpServerSetJsonOutputFilteringAction
+  | McpServerSetLocaleAction
   | McpServerSetNameAction
+  | McpServerSetRequireStockForChannelAction
   | McpServerSetStateAction
+  | McpServerSetStoreAction
+  | McpServerSetSupplyChannelAction
   | McpServerSetToolCustomizationsAction
   | McpServerSetToolOutputFormattingAction
   | McpServerSetToolsAction
@@ -791,6 +826,171 @@ export interface ToolCustomization {
   readonly parameters?: ParameterOverride[]
 }
 /**
+ *	Connection configuration of a Shopper MCP Server. Exposes the [Shopper MCP tools](/dev-tooling/mcp/shopper-mcp#available-tools) to AI shopping agents, following the [Universal Commerce Protocol (UCP)](https://ucp.dev) shopping specification. Every shopper session is scoped to the Store, country, locale, currency, and Channels configured here.
+ *
+ */
+export interface UCPShopperMcpServerConfig extends IMcpServerConfig {
+  readonly type: 'UCPShopperMCP'
+  /**
+   *	Major version of this MCP Server type. The only supported version is `v1`.
+   *
+   *
+   */
+  readonly majorVersion: string
+  /**
+   *	URL of the MCP Server. Generated by the system from the region, domain, Project key, and MCP Server key.
+   *	Format: `https://mcp.{region}.{domain}/projects/{projectKey}/{mcpServerKey}`
+   *
+   *
+   */
+  readonly url: string
+  /**
+   *	List of tools enabled for this MCP Server. See [Shopper MCP tools](/dev-tooling/mcp/shopper-mcp#available-tools).
+   *
+   *
+   */
+  readonly tools: McpServerTool[]
+  /**
+   *	Per-tool customizations applied at `tools/list` and `tools/call` time, such as overriding a tool's description or constraining its parameters.
+   *
+   *
+   */
+  readonly toolCustomizations: ToolCustomization[]
+  /**
+   *	Response field-filtering rules applied to the catalog tool responses. Only `fieldPaths` are accepted, under `redact` and `drop`, and each path must start at `products` or `product`. See [Trim catalog responses](/dev-tooling/mcp/shopper-mcp#trim-catalog-responses).
+   *
+   *
+   */
+  readonly jsonOutputFiltering?: McpServerJsonOutputFiltering
+  /**
+   *	The Store this MCP Server's shopper sessions are scoped to.
+   *
+   *
+   */
+  readonly store: StoreKeyReference
+  /**
+   *	Country shopper sessions run against.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	Locale shopper sessions run against. Must be one of the Store's languages, or one of the Project's languages if the Store restricts none.
+   *
+   *
+   */
+  readonly locale: string
+  /**
+   *	Channel used to resolve Prices for shopper sessions. Must belong to the Store, or exist Project-wide with the `ProductDistribution` role.
+   *
+   *
+   */
+  readonly distributionChannel: ChannelReference
+  /**
+   *	Channel used to resolve inventory for shopper sessions. Must belong to the Store, or exist Project-wide with the `InventorySupply` role.
+   *
+   *
+   */
+  readonly supplyChannel: ChannelReference
+  /**
+   *	Currency shopper sessions run against. Must be one of the Project's configured currencies.
+   *
+   *
+   */
+  readonly currencyCode: string
+  /**
+   *	Whether `search_catalog` requires actual on-hand stock in the resolved supply Channel, instead of merely a carried inventory entry. `lookup_catalog` and `get_product` are unaffected either way.
+   *
+   *
+   */
+  readonly requireStockForChannel: boolean
+  /**
+   *	The `inventoryMode` that `create_cart` sets on the carts it creates. `update_cart` never changes it. Supported values are `None`, `TrackOnly`, and `ReserveOnOrder`. `ReserveOnCart` is not supported for Shopper MCP and is rejected. If omitted, commercetools applies its default, `None`.
+   *
+   *
+   */
+  readonly inventoryMode?: InventoryMode
+}
+/**
+ *	Connection configuration for creating or updating a Shopper MCP Server.
+ *
+ */
+export interface UCPShopperMcpServerConfigDraft extends IMcpServerConfigDraft {
+  readonly type: 'UCPShopperMCP'
+  /**
+   *	Major version of this MCP Server type. The only supported version is `v1`.
+   *
+   *
+   */
+  readonly majorVersion: string
+  /**
+   *	List of tools to enable for this MCP Server. See [Shopper MCP tools](/dev-tooling/mcp/shopper-mcp#available-tools).
+   *
+   *
+   */
+  readonly tools: McpServerTool[]
+  /**
+   *	Per-tool customizations applied at `tools/list` and `tools/call` time, such as overriding a tool's description or constraining its parameters.
+   *
+   *
+   */
+  readonly toolCustomizations?: ToolCustomization[]
+  /**
+   *	Response field-filtering rules applied to the catalog tool responses. Only `fieldPaths` are accepted, under `redact` and `drop`, and each path must start at `products` or `product`. A filter that matches nothing, or that would make a response invalid, is rejected. See [Trim catalog responses](/dev-tooling/mcp/shopper-mcp#trim-catalog-responses).
+   *
+   *
+   */
+  readonly jsonOutputFiltering?: McpServerJsonOutputFiltering
+  /**
+   *	The Store this MCP Server's shopper sessions are scoped to. Must reference an existing Store in the Project.
+   *
+   *
+   */
+  readonly store: StoreKeyReference
+  /**
+   *	Country shopper sessions run against.
+   *
+   *
+   */
+  readonly country: string
+  /**
+   *	Locale shopper sessions run against. Must be one of the Store's languages, or one of the Project's languages if the Store restricts none.
+   *
+   *
+   */
+  readonly locale: string
+  /**
+   *	Channel used to resolve Prices for shopper sessions. Must belong to the Store, or exist Project-wide with the `ProductDistribution` role.
+   *
+   *
+   */
+  readonly distributionChannel: ChannelReference
+  /**
+   *	Channel used to resolve inventory for shopper sessions. Must belong to the Store, or exist Project-wide with the `InventorySupply` role.
+   *
+   *
+   */
+  readonly supplyChannel: ChannelReference
+  /**
+   *	Currency shopper sessions run against. Must be one of the Project's configured currencies.
+   *
+   *
+   */
+  readonly currencyCode: string
+  /**
+   *	Whether `search_catalog` requires actual on-hand stock in the resolved supply Channel, instead of merely a carried inventory entry. `lookup_catalog` and `get_product` are unaffected either way. Defaults to `false`.
+   *
+   *
+   */
+  readonly requireStockForChannel?: boolean
+  /**
+   *	The `inventoryMode` that `create_cart` sets on the carts it creates. `update_cart` never changes it. Supported values are `None`, `TrackOnly`, and `ReserveOnOrder`. `ReserveOnCart` is not supported for Shopper MCP and is rejected. If omitted, commercetools applies its default, `None`.
+   *
+   *
+   */
+  readonly inventoryMode?: InventoryMode
+}
+/**
  *	Adds a single tool to the MCP Server's list of enabled tools. Has no effect if the tool is already present.
  *
  */
@@ -857,6 +1057,32 @@ export interface McpServerSetAuthenticationModeAction extends IMcpServerUpdateAc
   readonly authenticationMode: McpServerAuthenticationMode
 }
 /**
+ *	Sets the country that shopper sessions of the MCP Server run against.
+ *
+ */
+export interface McpServerSetCountryAction extends IMcpServerUpdateAction {
+  readonly action: 'setCountry'
+  /**
+   *	New country to set.
+   *
+   *
+   */
+  readonly country: string
+}
+/**
+ *	Sets the currency that shopper sessions of the MCP Server run against.
+ *
+ */
+export interface McpServerSetCurrencyCodeAction extends IMcpServerUpdateAction {
+  readonly action: 'setCurrencyCode'
+  /**
+   *	New currency to set. Must be one of the Project's configured currencies.
+   *
+   *
+   */
+  readonly currencyCode: string
+}
+/**
  *	Sets the localized description of the MCP Server.
  *
  */
@@ -870,7 +1096,35 @@ export interface McpServerSetDescriptionAction extends IMcpServerUpdateAction {
   readonly description?: LocalizedString
 }
 /**
+ *	Sets the Channel used to resolve Prices for shopper sessions of the MCP Server.
+ *
+ */
+export interface McpServerSetDistributionChannelAction extends IMcpServerUpdateAction {
+  readonly action: 'setDistributionChannel'
+  /**
+   *	New Channel to set. Must belong to the Store, or exist Project-wide with the `ProductDistribution` role.
+   *
+   *
+   */
+  readonly distributionChannel: ChannelReference
+}
+/**
+ *	Sets the [inventory mode](ctp:api:type:InventoryMode) used for stock checks of the MCP Server.
+ *
+ */
+export interface McpServerSetInventoryModeAction extends IMcpServerUpdateAction {
+  readonly action: 'setInventoryMode'
+  /**
+   *	New inventory mode to set. `ReserveOnCart` is not supported for Shopper MCP and is rejected.
+   *
+   *
+   */
+  readonly inventoryMode: InventoryMode
+}
+/**
  *	Sets the [response field-filtering rules](ctp:api:type:McpServerJsonOutputFiltering) applied to tool responses.
+ *
+ *	On a Shopper MCP Server, the filter is checked when the action is applied. A filter that matches nothing in the catalog responses, or that would make one of them invalid, is rejected with an `InvalidField` error. See [Trim catalog responses](/dev-tooling/mcp/shopper-mcp#trim-catalog-responses).
  *
  */
 export interface McpServerSetJsonOutputFilteringAction extends IMcpServerUpdateAction {
@@ -881,6 +1135,19 @@ export interface McpServerSetJsonOutputFilteringAction extends IMcpServerUpdateA
    *
    */
   readonly jsonOutputFiltering?: McpServerJsonOutputFiltering
+}
+/**
+ *	Sets the locale that shopper sessions of the MCP Server run against.
+ *
+ */
+export interface McpServerSetLocaleAction extends IMcpServerUpdateAction {
+  readonly action: 'setLocale'
+  /**
+   *	New locale to set. Must be one of the Store's languages, or one of the Project's languages if the Store restricts none.
+   *
+   *
+   */
+  readonly locale: string
 }
 /**
  *	Sets the localized name of the MCP Server.
@@ -896,6 +1163,19 @@ export interface McpServerSetNameAction extends IMcpServerUpdateAction {
   readonly name?: LocalizedString
 }
 /**
+ *	Sets whether `search_catalog` requires actual on-hand stock in the resolved supply Channel of the MCP Server.
+ *
+ */
+export interface McpServerSetRequireStockForChannelAction extends IMcpServerUpdateAction {
+  readonly action: 'setRequireStockForChannel'
+  /**
+   *	Whether to require stock. `lookup_catalog` and `get_product` are unaffected either way.
+   *
+   *
+   */
+  readonly requireStockForChannel: boolean
+}
+/**
  *	Sets the [state](ctp:api:type:McpServerState) of the MCP Server. A `Disabled` MCP Server rejects all AI agent tool requests.
  *
  */
@@ -907,6 +1187,32 @@ export interface McpServerSetStateAction extends IMcpServerUpdateAction {
    *
    */
   readonly state: McpServerState
+}
+/**
+ *	Sets the Store that shopper sessions of the MCP Server are scoped to.
+ *
+ */
+export interface McpServerSetStoreAction extends IMcpServerUpdateAction {
+  readonly action: 'setStore'
+  /**
+   *	New Store to set. Must reference an existing Store in the Project.
+   *
+   *
+   */
+  readonly store: StoreKeyReference
+}
+/**
+ *	Sets the Channel used to resolve inventory for shopper sessions of the MCP Server.
+ *
+ */
+export interface McpServerSetSupplyChannelAction extends IMcpServerUpdateAction {
+  readonly action: 'setSupplyChannel'
+  /**
+   *	New Channel to set. Must belong to the Store, or exist Project-wide with the `InventorySupply` role.
+   *
+   *
+   */
+  readonly supplyChannel: ChannelReference
 }
 /**
  *	Replaces the entire list of [tool customizations](ctp:api:type:ToolCustomization) on the MCP Server.

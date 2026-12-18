@@ -816,7 +816,7 @@ export interface CartEmptiedDuringCheckout extends IResponseMessage {
   readonly payload: any
 }
 /**
- *	Generated when the [Cart](/api/projects/carts) for the current checkout is empty. The Cart must contain at least one [Line Item](/api/carts-orders-overview#line-items).
+ *	Generated when the [Cart](/api/projects/carts) for the current checkout is empty. The Cart must contain at least one [Line Item](/commerce/carts-orders-overview#line-items).
  *
  */
 export interface CartEmpty extends IResponseMessage {
@@ -870,7 +870,7 @@ export interface CartInvalidStateError extends IResponseMessage {
   readonly payload: any
 }
 /**
- *	Generated when the [Cart](/api/projects/carts) is not found. To start the checkout process, a valid Cart with at least one [Line Item](/api/carts-orders-overview#line-items) is required.
+ *	Generated when the [Cart](/api/projects/carts) is not found. To start the checkout process, a valid Cart with at least one [Line Item](/commerce/carts-orders-overview#line-items) is required.
  *
  */
 export interface CartNotFound extends IResponseMessage {

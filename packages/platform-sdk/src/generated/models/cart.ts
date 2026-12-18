@@ -409,7 +409,7 @@ export interface Cart extends BaseResource {
    */
   readonly discountTypeCombination?: DiscountTypeCombination
   /**
-   *	Indicates whether the Cart has been [locked](/api/carts-orders-overview#lock-a-cart), preventing edits.
+   *	Indicates whether the Cart has been [locked](/commerce/carts-orders-overview#lock-a-cart), preventing edits.
    *
    *
    */
@@ -423,7 +423,7 @@ export interface Cart extends BaseResource {
   /**
    *	User-defined identifier of a purchase order.
    *
-   *	It is typically set by the [Buyer](ctp:api:type:Buyer) or Merchant to track the purchase order during the [quote and order flow](/api/quotes-overview#intended-workflow).
+   *	It is typically set by the [Buyer](ctp:api:type:Buyer) or Merchant to track the purchase order during the [quote and order flow](/commerce/quotes-overview#intended-workflow).
    *
    */
   readonly purchaseOrderNumber?: string
@@ -663,13 +663,13 @@ export interface CartDraft {
   /**
    *	User-defined identifier of a purchase order.
    *
-   *	It is typically set by the [Buyer](ctp:api:type:Buyer) or Merchant to track the purchase order during the [quote and order flow](/api/quotes-overview#intended-workflow).
+   *	It is typically set by the [Buyer](ctp:api:type:Buyer) or Merchant to track the purchase order during the [quote and order flow](/commerce/quotes-overview#intended-workflow).
    *
    */
   readonly purchaseOrderNumber?: string
 }
 /**
- *	Indicates that the Cart is [locked](/api/carts-orders-overview#lock-a-cart) to prevent changes.
+ *	Indicates that the Cart is [locked](/commerce/carts-orders-overview#lock-a-cart) to prevent changes.
  *	Provides metadata about when the lock was created and which
  *	[API Client](ctp:api:type:ApiClient) initiated it.
  *
@@ -1200,7 +1200,7 @@ export interface DirectDiscount {
    */
   readonly target?: CartDiscountTarget
   /**
-   *	- If `true`, Direct Discounts compete against Product Discounts to apply the [best deal](/api/pricing-and-discounts-overview#best-deal).
+   *	- If `true`, Direct Discounts compete against Product Discounts to apply the [best deal](/commerce/pricing-and-discounts-overview#best-deal).
    *	- If `false`, Direct Discounts are ignored when calculating the best deal comparison, and are applied on top of the discount type that offers the best deal.
    *
    *	This applies only when the [DiscountCombinationMode](ctp:api:type:DiscountCombinationMode) for the [Project](ctp:api:type:Project) is `BestDeal`.
@@ -1212,7 +1212,7 @@ export interface DirectDiscount {
 /**
  *	Represents a [CartDiscount](ctp:api:type:CartDiscount) that can only be associated with a single Cart or Order.
  *
- *	For an introduction to Direct Discounts and to understand how they work, see the [Direct Discounts overview](/api/pricing-and-discounts-overview#direct-discounts).
+ *	For an introduction to Direct Discounts and to understand how they work, see the [Direct Discounts overview](/commerce/pricing-and-discounts-overview#direct-discounts).
  *
  */
 export interface DirectDiscountDraft {
@@ -1231,7 +1231,7 @@ export interface DirectDiscountDraft {
    */
   readonly target?: CartDiscountTarget
   /**
-   *	- If set to `true`, Direct Discounts compete against Product Discounts to apply the [best deal](/api/pricing-and-discounts-overview#best-deal).
+   *	- If set to `true`, Direct Discounts compete against Product Discounts to apply the [best deal](/commerce/pricing-and-discounts-overview#best-deal).
    *	- If set to `false`, Direct Discounts are ignored when calculating the best deal comparison, and are applied on top of the discount type that offers the best deal.
    *
    *	This applies only when the [DiscountCombinationMode](ctp:api:type:DiscountCombinationMode) for the [Project](ctp:api:type:Project) is `BestDeal`.
@@ -1625,7 +1625,7 @@ export interface ItemShippingTarget {
   readonly shippingMethodKey?: string
 }
 /**
- *	The representation of a [Line Item](/api/carts-orders-overview#line-items) in a [Cart](ctp:api:type:Cart) or in an [Order](ctp:api:type:Order).
+ *	The representation of a [Line Item](/commerce/carts-orders-overview#line-items) in a [Cart](ctp:api:type:Cart) or in an [Order](ctp:api:type:Order).
  *
  */
 export interface LineItem {
@@ -3166,7 +3166,7 @@ export interface CartChangeCustomLineItemQuantityAction extends ICartUpdateActio
  *
  *	The [LineItem](ctp:api:type:LineItem) price is set as described in [Line Item price selection](/api/pricing-and-discounts-apis-overview#line-item-price-selection).
  *
- *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/api/inventory-overview#quantity-limits).
+ *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/commerce/inventory-overview#quantity-limits).
  *
  *	If using [InventoryMode](ctp:api:type:InventoryMode) `ReserveOnCart`:
  *	- If the requested quantity cannot be reserved, the Line Item quantity does not change and a [CannotUpdateReservationWarning](ctp:api:type:CannotUpdateReservationWarning) is returned in the Cart response.
@@ -4189,7 +4189,7 @@ export interface CartSetLineItemShippingDetailsAction extends ICartUpdateAction 
 /**
  *	Performing this action does not reserve stock. Stock is only reserved at Order creation if the [InventoryMode](ctp:api:type:InventoryMode) of the Cart is `TrackOnly` or `ReserveOnOrder`.
  *
- *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/api/inventory-overview#quantity-limits).
+ *	This action is subject to [InventoryEntry](ctp:api:type:InventoryEntry) min/max restrictions when applicable. For more information, see [Quantity limits](/commerce/inventory-overview#quantity-limits).
  *
  */
 export interface CartSetLineItemSupplyChannelAction extends ICartUpdateAction {
@@ -4592,7 +4592,7 @@ export interface CartUnfreezeCartAction extends ICartUpdateAction {
   readonly action: 'unfreezeCart'
 }
 /**
- *	Unlocks a Cart, removing all update restrictions that are in place while a Cart is [locked](/api/carts-orders-overview#lock-a-cart).
+ *	Unlocks a Cart, removing all update restrictions that are in place while a Cart is [locked](/commerce/carts-orders-overview#lock-a-cart).
  *	This action requires an additional OAuth 2.0 Scope `manage_locked_carts`.
  *
  *	Produces the [CartUnlocked](ctp:api:type:CartUnlockedMessage) Message.

@@ -16,7 +16,7 @@ import { Custom } from './customfields'
 /**
  *	Represents the data used to import a Category. Once imported, this data is persisted as a [Category](ctp:api:type:Category) in the Project.
  *
- *	When updating an existing Category, `assets` and `custom` omitted from the import are removed from the Category. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/api/import-export/overview#omitted-values-are-removed-on-update).
+ *	When updating an existing Category, `assets` and `custom` omitted from the import are removed from the Category. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/import-api/overview#omitted-values-are-removed-on-update).
  *
  */
 export interface CategoryImport extends ImportResource {

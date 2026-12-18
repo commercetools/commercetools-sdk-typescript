@@ -139,7 +139,7 @@ export interface InventoryEntryDraft {
   /**
    *	User-defined unique identifier for the InventoryEntry.
    *
-   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing InventoryEntries with the [Import API](/api/import-export/overview) and the [Merchant Center](/merchant-center/import-data).
+   *	This field is optional for backwards compatibility reasons, but we strongly recommend setting it. Keys are mandatory for importing InventoryEntries with the [Import API](/import-api/overview) and the [Merchant Center](/merchant-center/import-data).
    *
    *
    */
@@ -241,7 +241,7 @@ export interface InventoryEntryResourceIdentifier extends IResourceIdentifier {
   readonly key?: string
 }
 /**
- *	Stock level thresholds for an [InventoryEntry](ctp:api:type:InventoryEntry) that trigger Messages when stock levels reach certain points. For more information, see [Stock level notifications](/api/inventory-overview#stock-level-notifications).
+ *	Stock level thresholds for an [InventoryEntry](ctp:api:type:InventoryEntry) that trigger Messages when stock levels reach certain points. For more information, see [Stock level notifications](/commerce/inventory-overview#stock-level-notifications).
  *
  */
 export interface InventoryEntryStockLevels {

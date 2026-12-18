@@ -141,6 +141,37 @@ export interface DiscountsConfiguration {
   readonly discountCombinationMode: DiscountCombinationMode
 }
 /**
+ *	Settings of an external OpenID Connect identity provider (IdP) that commercetools connects to on behalf of the Project.
+ *	For example, Shopper MCP uses these settings for [identity linking](/api/identity-linking).
+ *
+ *	You can only configure **one** external IdP per Project.
+ *	At least one of `allowedAudiences` and `clientAuthentication` must be set. You can set both.
+ *
+ *	Only the `client_secret_basic` and `client_secret_post` token endpoint authentication methods are supported.
+ *	Configure the application in the IdP to use one of these two methods, rather than another method such as `client_secret_jwt` or `private_key_jwt`.
+ *
+ */
+export interface ExternalIdpSettings {
+  /**
+   *	URL of the OpenID Connect discovery document of the IdP.
+   *
+   *
+   */
+  readonly discoveryUrl: string
+  /**
+   *	Client IDs of the applications in the IdP that ID tokens are generated for. Used during ID token exchange.
+   *
+   *
+   */
+  readonly allowedAudiences?: string[]
+  /**
+   *	Credentials that commercetools uses to connect to the IdP and fetch the identity of the Customer.
+   *
+   *
+   */
+  readonly clientAuthentication?: IdpClientCredentials
+}
+/**
  *	Represents an RFC 7662-compliant [OAuth 2.0 Token Introspection](https://datatracker.ietf.org/doc/html/rfc7662) endpoint.
  *	For more information, see [Requesting an access token using an external OAuth 2.0 server](/api/authorization#request-an-access-token-using-an-external-oauth-server).
  *
@@ -162,6 +193,64 @@ export interface ExternalOAuth {
    *
    */
   readonly authorizationHeader: string
+}
+/**
+ *	Client credentials that commercetools uses to authenticate at the token endpoint of an external identity provider (IdP).
+ *	Only the `client_secret_basic` and `client_secret_post` token endpoint authentication methods are supported.
+ *
+ */
+export type IdpClientCredentials = IdpClientSecretBasic | IdpClientSecretPost
+export interface IIdpClientCredentials {
+  /**
+   *	Token endpoint authentication method. Must match the method configured for the application in the IdP.
+   *
+   *
+   */
+  readonly tokenEndpointAuthMethod: string
+  /**
+   *	Client ID of the application in the IdP.
+   *
+   *
+   */
+  readonly clientId: string
+}
+/**
+ *	Client credentials that commercetools sends to the token endpoint of the IdP in the HTTP `Authorization` header, using the `client_secret_basic` method.
+ *
+ */
+export interface IdpClientSecretBasic extends IIdpClientCredentials {
+  readonly tokenEndpointAuthMethod: 'client_secret_basic'
+  /**
+   *	Client ID of the application in the IdP.
+   *
+   *
+   */
+  readonly clientId: string
+  /**
+   *	Client secret of the application in the IdP.
+   *
+   *
+   */
+  readonly clientSecret: string
+}
+/**
+ *	Client credentials that commercetools sends to the token endpoint of the IdP in the request body, using the `client_secret_post` method.
+ *
+ */
+export interface IdpClientSecretPost extends IIdpClientCredentials {
+  readonly tokenEndpointAuthMethod: 'client_secret_post'
+  /**
+   *	Client ID of the application in the IdP.
+   *
+   *
+   */
+  readonly clientId: string
+  /**
+   *	Client secret of the application in the IdP.
+   *
+   *
+   */
+  readonly clientSecret: string
 }
 /**
  *	Inventory configuration settings for a Project.
@@ -290,6 +379,12 @@ export interface Project {
    */
   readonly externalOAuth?: ExternalOAuth
   /**
+   *	Settings of an external OpenID Connect identity provider.
+   *
+   *
+   */
+  readonly externalIdpSettings?: ExternalIdpSettings
+  /**
    *	Controls indexing of resources to be provided on high performance read-only search endpoints.
    *
    *
@@ -355,6 +450,7 @@ export type ProjectUpdateAction =
   | ProjectChangeTaxRoundingModeAction
   | ProjectSetBusinessUnitAssociateRoleOnCreationAction
   | ProjectSetDiscountsConfigurationAction
+  | ProjectSetExternalIdpSettingsAction
   | ProjectSetExternalOAuthAction
   | ProjectSetProductCatalogModelAction
   | ProjectSetReleaseExpiredReservationsAction
@@ -637,6 +733,15 @@ export interface ProjectSetDiscountsConfigurationAction extends IProjectUpdateAc
    *
    */
   readonly discountsConfiguration: DiscountsConfiguration
+}
+export interface ProjectSetExternalIdpSettingsAction extends IProjectUpdateAction {
+  readonly action: 'setExternalIdpSettings'
+  /**
+   *	Value to set. If omitted, any existing value is removed.
+   *
+   *
+   */
+  readonly externalIdpSettings?: ExternalIdpSettings
 }
 export interface ProjectSetExternalOAuthAction extends IProjectUpdateAction {
   readonly action: 'setExternalOAuth'

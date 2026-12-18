@@ -76,7 +76,7 @@ export interface StagedQuote extends BaseResource {
    */
   readonly stagedQuoteState: StagedQuoteState
   /**
-   *	The [Buyer](/api/quotes-overview#buyer) who requested the Quote.
+   *	The [Buyer](/commerce/quotes-overview#buyer) who requested the Quote.
    *
    *
    */
@@ -100,7 +100,7 @@ export interface StagedQuote extends BaseResource {
    */
   readonly validTo?: string
   /**
-   *	Message from the [Seller](/api/quotes-overview#seller) included in the offer.
+   *	Message from the [Seller](/commerce/quotes-overview#seller) included in the offer.
    *
    *
    */
@@ -119,7 +119,7 @@ export interface StagedQuote extends BaseResource {
   readonly state?: StateReference
   /**
    *	The purchase order number is typically set by the [Buyer](/quotes-overview#buyer) on a [QuoteRequest](ctp:api:type:QuoteRequest) to
-   *	track the purchase order during the [quote and order flow](/api/quotes-overview#intended-workflow).
+   *	track the purchase order during the [quote and order flow](/commerce/quotes-overview#intended-workflow).
    *
    *
    */
@@ -131,7 +131,7 @@ export interface StagedQuote extends BaseResource {
    */
   readonly businessUnit?: BusinessUnitKeyReference
   /**
-   *	The Store to which the [Buyer](/api/quotes-overview#buyer) belongs.
+   *	The Store to which the [Buyer](/commerce/quotes-overview#buyer) belongs.
    *
    *
    */

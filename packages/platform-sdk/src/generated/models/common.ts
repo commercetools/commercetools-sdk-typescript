@@ -246,7 +246,7 @@ export enum AddressRoleValues {
 export type AddressRole = 'Billing' | 'Shipping' | (string & {})
 export interface Asset {
   /**
-   *	Unique identifier of the Asset. Not required when importing Assets using the [Import API](/import-export/import-resources).
+   *	Unique identifier of the Asset. Not required when importing Assets using the [Import API](/import-api/import-resources).
    *
    *
    */

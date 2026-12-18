@@ -172,6 +172,15 @@ export interface ProductSearchRequest {
    */
   readonly query?: _SearchQuery
   /**
+   *	Search text entered by a shopper, matched using the selected [search mode](ctp:api:type:ProductSearchUserQueryMode).
+   *	The `semantic` and `hybrid` modes require the [AI Product Search Add-On](/api/projects/product-search#ai-product-search-add-on).  The `lexical` mode works on every Project by default.
+   *	You can combine `userQuery` with `query`, `postFilter`, `facets`, `sort`, and pagination.
+   *	If `sort` is not set, the results are sorted by `userQuery` relevance.
+   *
+   *
+   */
+  readonly userQuery?: ProductSearchUserQuery
+  /**
    *	Controls how results to your query are [sorted](/api/projects/product-search#sorting).
    *	If not provided, the results are sorted by relevance score in descending order.
    *
@@ -241,6 +250,46 @@ export interface ProductSearchResult {
    */
   readonly productProjection?: ProductProjection
 }
+/**
+ *	Search text entered by a shopper and the [search mode](ctp:api:type:ProductSearchUserQueryMode) that the API applies to it.
+ *	For more information, see [AI Product Search Add-On](/api/projects/product-search#ai-product-search-add-on).
+ *
+ */
+export interface ProductSearchUserQuery {
+  /**
+   *	Search text as entered by the shopper, for example, `warm parka for skiing`.
+   *
+   *
+   */
+  readonly value: string
+  /**
+   *	Locale of the search text.
+   *	The API uses it to select the localized Product fields to match against.
+   *	Use a Locale that is configured on the Project and used in your localized Product data, for example, `en-US`.
+   *	The field is mandatory and has no default. A Locale that isn't configured on the Project returns a `400` error with the code [`LanguageNotConfigured`](ctp:api:type:LanguageNotConfiguredError).
+   *
+   *
+   */
+  readonly language: string
+  /**
+   *	Search mode that the API applies to `value`.
+   *
+   *
+   */
+  readonly mode?: ProductSearchUserQueryMode
+}
+/**
+ *	Determines how the API matches the search text in [ProductSearchUserQuery](ctp:api:type:ProductSearchUserQuery) against Products.
+ *
+ */
+export enum ProductSearchUserQueryModeValues {
+  Hybrid = 'hybrid',
+  Lexical = 'lexical',
+  Semantic = 'semantic',
+}
+
+export type ProductSearchUserQueryMode =
+  'hybrid' | 'lexical' | 'semantic' | (string & {})
 export enum ProductSearchFacetCountLevelEnumValues {
   Products = 'products',
   Variants = 'variants',

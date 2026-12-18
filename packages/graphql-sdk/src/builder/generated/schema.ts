@@ -5534,6 +5534,8 @@ export interface ProductSearchResult {
     __typename: 'ProductSearchResult'
 }
 
+export type ProductSearchUserQueryMode = 'hybrid' | 'lexical' | 'semantic'
+
 export interface ProductSearchVariant {
     /** Returns all recurrence prices based on the price selection rules. */
     allRecurrencePrices: (ProductPriceSearch[] | null)
@@ -18093,6 +18095,16 @@ export interface ProductSearchResultGenqlSelection{
     __scalar?: boolean | number
 }
 
+
+/** Search text entered by a shopper and the search mode that the API applies to it. For more information, see [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on). */
+export interface ProductSearchUserQueryValueInput {
+/** Locale of the search text. The API uses it to select the localized Product fields to match against. Use a Locale that is configured on the Project and used in your localized Product data, for example, `en-US`. The field is mandatory and has no default. A Locale that isn't configured on the Project returns a `LanguageNotConfigured` error. */
+language: Scalars['String'],
+/** Search mode that the API applies to `value`. If not set, the API uses `lexical`. */
+mode?: (ProductSearchUserQueryMode | null),
+/** Search text as entered by the shopper, for example, `warm parka for skiing`. */
+value: Scalars['String']}
+
 export interface ProductSearchVariantGenqlSelection{
     /** Returns all recurrence prices based on the price selection rules. */
     allRecurrencePrices?: (ProductPriceSearchGenqlSelection & { __args: {channelId?: (Scalars['String'] | null), country?: (Scalars['Country'] | null), currency: Scalars['Currency'], customerGroupId?: (Scalars['String'] | null), date?: (Scalars['DateTime'] | null), recurrencePolicyId?: (Scalars['String'] | null), returnAllPricesByRecurrencePolicy?: (Scalars['Boolean'] | null)} })
@@ -19086,7 +19098,9 @@ export interface QueryGenqlSelection{
     products?: (ProductQueryResultGenqlSelection & { __args?: {limit?: (Scalars['Int'] | null), localeProjection?: (Scalars['Locale'][] | null), offset?: (Scalars['Int'] | null), projectExpandedProducts?: (Scalars['Boolean'] | null), 
     /** Queries for products with specified SKUs */
     skus?: (Scalars['String'][] | null), sort?: (Scalars['String'][] | null), where?: (Scalars['String'] | null)} })
-    productsSearch?: (ProductPagedSearchResponseGenqlSelection & { __args?: {facets?: (ProductSearchFacetExpressionInput[] | null), limit?: (Scalars['Int'] | null), markMatchingVariants?: (Scalars['Boolean'] | null), offset?: (Scalars['Int'] | null), postFilter?: (SearchQueryInput | null), query?: (SearchQueryInput | null), sort?: (SearchSortingInput[] | null)} })
+    productsSearch?: (ProductPagedSearchResponseGenqlSelection & { __args: {facets?: (ProductSearchFacetExpressionInput[] | null), limit?: (Scalars['Int'] | null), markMatchingVariants?: (Scalars['Boolean'] | null), offset?: (Scalars['Int'] | null), postFilter?: (SearchQueryInput | null), query?: (SearchQueryInput | null), sort?: (SearchSortingInput[] | null), 
+    /** Search text entered by a shopper, matched using the selected search mode (`ProductSearchUserQueryMode`). The `semantic` and `hybrid` modes require the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on). The `lexical` mode works on every Project by default. You can combine `userQuery` with `query`, `postFilter`, `facets`, `sort`, and pagination. If `sort` is not set, the results are sorted by `userQuery` relevance. */
+    userQuery?: (ProductSearchUserQueryValueInput | null)} })
     project?: ProjectProjectionGenqlSelection
     quote?: (QuoteGenqlSelection & { __args?: {
     /** Queries with specified ID */
@@ -33011,6 +33025,12 @@ export const enumProductSearchFacetDistinctBucketSortBy = {
 export const enumProductSearchFacetScopeEnum = {
    all: 'all' as const,
    query: 'query' as const
+}
+
+export const enumProductSearchUserQueryMode = {
+   hybrid: 'hybrid' as const,
+   lexical: 'lexical' as const,
+   semantic: 'semantic' as const
 }
 
 export const enumProductSelectionMode = {

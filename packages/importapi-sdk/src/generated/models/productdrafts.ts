@@ -27,7 +27,7 @@ import { Attribute } from './productvariants'
 /**
  *	The representation of a Product Draft for the import purpose.
  *
- *	When updating an existing Product, `variants`, Embedded Prices, images, Assets, Attributes, `categories`, and `taxCategory` that are omitted from the import are removed from the Product. This includes the product-level `attributes`: omitting this field removes all product-level Attributes, and a partial list removes every Attribute that is not in the list. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/api/import-export/overview#omitted-values-are-removed-on-update).
+ *	When updating an existing Product, `variants`, Embedded Prices, images, Assets, Attributes, `categories`, and `taxCategory` that are omitted from the import are removed from the Product. This includes the product-level `attributes`: omitting this field removes all product-level Attributes, and a partial list removes every Attribute that is not in the list. Include all existing values you want to keep. For more information, see [Omitted values are removed on update](/import-api/overview#omitted-values-are-removed-on-update).
  *
  */
 export interface ProductDraftImport extends ImportResource {
@@ -128,7 +128,7 @@ export interface ProductDraftImport extends ImportResource {
    */
   readonly state?: StateKeyReference
   /**
-   *	Determines the published status and current/staged projection of the Product. For more information, see [Managing the published state of Products](/import-export/best-practices#manage-published-state-of-products).
+   *	Determines the published status and current/staged projection of the Product. For more information, see [Managing the published state of Products](/import-api/best-practices#manage-published-state-of-products).
    *
    *
    */
